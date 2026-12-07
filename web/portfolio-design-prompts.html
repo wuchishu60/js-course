@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集網頁設計指令庫</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-dark: #1a1a2e;
+            --text-dark: #16213e;
+            --text-light: #666;
+            --accent-yellow: #f9d423;
+            --accent-orange: #ff6b35;
+            --accent-purple: #6c63ff;
+            --accent-teal: #00d9c0;
+            --accent-pink: #ff6b9d;
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --card-hover-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Space Grotesk', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ========== 頂部導航 ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-yellow);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .nav-link {
+            padding: 10px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--text-dark);
+            background: rgba(0,0,0,0.03);
+        }
+
+        .nav-link.active {
+            color: var(--text-dark);
+            background: var(--accent-yellow);
+        }
+
+        .nav-link.btn-primary {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        .nav-link.btn-primary:hover {
+            background: #2a2a4a;
+        }
+
+        /* ========== Hero 區域 ========== */
+        .hero {
+            padding: 120px 50px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(249, 212, 35, 0.2);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #b8860b;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-dark {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(22, 33, 62, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--text-dark);
+            color: white;
+        }
+
+        .hero-image {
+            flex-shrink: 0;
+        }
+
+        .profile-circle {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-orange) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 180px;
+            position: relative;
+        }
+
+        .profile-circle::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px dashed rgba(0,0,0,0.1);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== 分類區塊 ========== */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 50px 80px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .section-title i {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .section-desc {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ========== 元件卡片 ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .card-preview {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .card-preview-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 15px;
+        }
+
+        .card:hover .card-preview-overlay {
+            opacity: 1;
+        }
+
+        .preview-tag {
+            background: white;
+            color: var(--text-dark);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .new-badge {
+            background: var(--accent-orange);
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(0,0,0,0.04);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .tag.featured {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* ========== 完整頁面指令區 ========== */
+        .full-page-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 24px;
+            padding: 50px;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .full-page-section .section-title {
+            color: white;
+        }
+
+        .full-page-section .section-title i {
+            background: var(--accent-yellow);
+            color: var(--text-dark);
+        }
+
+        .full-page-section .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .full-page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .full-page-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .full-page-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .full-page-card .card-emoji {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .full-page-card .card-title {
+            color: white;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .full-page-card .card-desc {
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .full-page-card .card-pages {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 12px;
+            color: var(--accent-yellow);
+        }
+
+        /* ========== Modal ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 850px;
+            max-height: 90vh;
+            overflow: hidden;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fafafa;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-title span:first-child {
+            font-size: 28px;
+        }
+
+        .close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: white;
+            border: 1px solid rgba(0,0,0,0.1);
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #ff4444;
+            color: white;
+            border-color: #ff4444;
+        }
+
+        .modal-body {
+            padding: 30px;
+            overflow-y: auto;
+            max-height: calc(90vh - 100px);
+        }
+
+        /* 變體選擇 */
+        .variants-section {
+            margin-bottom: 25px;
+        }
+
+        .variants-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .variants-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .variant-btn {
+            padding: 12px 16px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .variant-btn:hover {
+            background: #efefef;
+        }
+
+        .variant-btn.active {
+            border-color: var(--accent-purple);
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .variant-btn .v-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .variant-btn .v-desc {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* 指令區塊 */
+        .prompt-section {
+            margin-top: 25px;
+        }
+
+        .prompt-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .prompt-box {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .prompt-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            white-space: pre-wrap;
+            font-family: 'Noto Sans TC', monospace;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 10px 18px;
+            background: var(--accent-yellow);
+            border: none;
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #e8c320;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: var(--accent-teal);
+            color: white;
+        }
+
+        /* ========== 頁尾 ========== */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-light);
+            font-size: 14px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ========== RWD ========== */
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-circle {
+                width: 250px;
+                height: 250px;
+                font-size: 120px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .hero, .main-content {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .full-page-section {
+                padding: 30px 20px;
+                border-radius: 16px;
+                margin: 40px 0;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                max-height: 95vh;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+
+            .variants-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 動畫 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .full-page-card {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .card:nth-child(1), .full-page-card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2), .full-page-card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3), .full-page-card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4), .full-page-card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5), .full-page-card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6), .full-page-card:nth-child(6) { animation-delay: 0.6s; }
+    
+.langsw{position:fixed;right:16px;bottom:16px;z-index:3000;display:flex;background:#fff;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.15);overflow:hidden;font-family:inherit}
+.langsw a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:14px;font-weight:700;color:#1a1a2e;text-decoration:none}
+.langsw a.on{background:#1a1a2e;color:#fff}
+</style>
+
+  <meta name="description" content="收錄開發者、設計師作品集網頁的各種元件設計指令。從Hero區塊到專案卡片，一鍵複製，快速建立專業作品集。 — 樹哥學習天地">
+  <meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地">
+  <meta name="author" content="樹哥">
+  <link rel="canonical" href="https://cc5.ocu.edu.tw/wu/web/portfolio-design-prompts.html">
+  <meta property="og:site_name" content="樹哥學習天地">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="作品集網頁設計指令庫">
+  <meta property="og:description" content="作品集網頁設計指令庫">
+  <meta property="og:url" content="https://cc5.ocu.edu.tw/wu/web/portfolio-design-prompts.html">
+  <meta property="og:image" content="https://cc5.ocu.edu.tw/wu/web/tree_bro.jpg">
+</head>
+<body>
+    <!-- 導航欄 -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">🎨</div>
+            作品集設計指令庫
+        </a>
+        <ul class="nav-menu">
+            <li><a href="#components" class="nav-link active">元件庫</a></li>
+            <li><a href="#fullpage" class="nav-link">完整頁面</a></li>
+            <li><a href="#multipage" class="nav-link">多頁網站</a></li>
+            <li><a href="web-design-prompts2.html" class="nav-link btn-primary">通用指令庫 <i class="fas fa-arrow-right"></i></a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 區域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    專為作品集網頁設計
+                </div>
+                <h1 class="hero-title">
+                    打造令人印象深刻的<br>
+                    <span>個人作品集</span>
+                </h1>
+                <p class="hero-desc">
+                    收錄開發者、設計師作品集網頁的各種元件設計指令。
+                    從 Hero 區塊到專案卡片，一鍵複製，快速建立專業作品集。
+                </p>
+                <div class="hero-buttons">
+                    <a href="#components" class="btn btn-dark">
+                        <i class="fas fa-code"></i>
+                        瀏覽元件
+                    </a>
+                    <a href="#fullpage" class="btn btn-outline">
+                        <i class="fas fa-file-code"></i>
+                        完整頁面指令
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-circle">👨‍💻</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要內容 -->
+    <main class="main-content" id="components">
+        
+        <!-- Hero / 首屏區塊 -->
+        <section class="section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i>
+                        Hero 首屏區塊
+                    </h2>
+                    <p class="section-desc">作品集的第一印象，展示個人特色</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('hero-intro')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            👋
+                        </div>
+                        <div class="card-preview-overlay">
+                            <span class="preview-tag">最常用</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            個人介紹 Hero
+                            <span class="new-badge">熱門</span>
+                        </h3>
+                        <p class="card-desc">「Hi, I'm XXX」經典開場，含頭像、職稱、簡介、CTA 按鈕</p>
+                        <div class="card-tags">
+                            <span class="tag featured">經典款</span>
+                            <span class="tag">左右佈局</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('hero-typing')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+                            ⌨️
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">打字機效果 Hero</h3>
+                        <p class="card-desc">文字逐字顯示動畫，展示多重身份：開發者 / 設計師 / 創作者</p>
+                        <div class="card-tags">
+                            <span class="tag">動態效果</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('hero-minimal')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #1a1a2e;">
+                            ✨
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">極簡全螢幕 Hero</h3>
+                        <p class="card-desc">大字體名字 + 一句話定位，視覺震撼、乾淨俐落</p>
+                        <div class="card-tags">
+                            <span class="tag">極簡風</span>
+                            <span class="tag">100vh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 導航欄 -->
+        <section class="section" style="margin-top: 60px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-bars"></i>
+                        導航欄
+                    </h2>
+                    <p class="section-desc">作品集的導航系統</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('nav-simple')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #fff; border-bottom: 2px solid #f0f0f0;">
+                            <div style="font-size: 24px; color: #333;">Logo | 選單</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">簡約導航欄</h3>
+                        <p class="card-desc">Logo + 導航連結 + CTA 按鈕，乾淨俐落的經典款式</p>
+                        <div class="card-tags">
+                            <span class="tag featured">推薦</span>
+                            <span class="tag">響應式</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('nav-transparent')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #232526, #414345);">
+                            <div style="font-size: 20px; color: rgba(255,255,255,0.9);">透明導航</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">透明/滾動變色導航</h3>
+                        <p class="card-desc">初始透明，滾動後變實色背景，適合有大圖 Hero 的頁面</p>
+                        <div class="card-tags">
+                            <span class="tag">滾動偵測</span>
+                            <span class="tag">動態效果</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 專案展示 -->
+        <section class="section" style="margin-top: 60px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-folder-open"></i>
+                        專案展示
+                    </h2>
+                    <p class="section-desc">作品集的核心 — 展示你的作品</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('project-grid')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #f5f5f5; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 20px;">
+                            <div style="background: #ddd; border-radius: 8px; height: 50px;"></div>
+                            <div style="background: #ddd; border-radius: 8px; height: 50px;"></div>
+                            <div style="background: #ddd; border-radius: 8px; height: 50px;"></div>
+                        </div>
+                        <div class="card-preview-overlay">
+                            <span class="preview-tag">最常用</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            專案卡片網格
+                            <span class="new-badge">熱門</span>
+                        </h3>
+                        <p class="card-desc">截圖 + 專案名稱 + 技術標籤 + GitHub/Live 連結</p>
+                        <div class="card-tags">
+                            <span class="tag featured">經典款</span>
+                            <span class="tag">3 欄網格</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('project-hover')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            🖱️
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">懸停揭示卡片</h3>
+                        <p class="card-desc">預設只顯示圖片，滑鼠懸停時顯示專案資訊和連結</p>
+                        <div class="card-tags">
+                            <span class="tag">Hover 效果</span>
+                            <span class="tag">Overlay</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('project-featured')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            ⭐
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">精選專案大卡片</h3>
+                        <p class="card-desc">重點專案使用大面積展示，含詳細描述和多個連結</p>
+                        <div class="card-tags">
+                            <span class="tag">突顯重點</span>
+                            <span class="tag">左右佈局</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('project-filter')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #1a1a2e;">
+                            <div style="font-size: 16px; color: #fff;">全部 | 網站 | App | 設計</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">可篩選專案區</h3>
+                        <p class="card-desc">依類型篩選：全部、網站、App、設計、其他</p>
+                        <div class="card-tags">
+                            <span class="tag">分類篩選</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能展示 -->
+        <section class="section" style="margin-top: 60px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-tools"></i>
+                        技能展示
+                    </h2>
+                    <p class="section-desc">展示你的專業技能和工具</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('skill-bars')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #f8f9fa; flex-direction: column; gap: 10px; padding: 30px;">
+                            <div style="width: 90%; height: 10px; background: linear-gradient(90deg, #6c63ff, #6c63ff 90%, #eee 90%); border-radius: 10px;"></div>
+                            <div style="width: 90%; height: 10px; background: linear-gradient(90deg, #00d9c0, #00d9c0 75%, #eee 75%); border-radius: 10px;"></div>
+                            <div style="width: 90%; height: 10px; background: linear-gradient(90deg, #f9d423, #f9d423 85%, #eee 85%); border-radius: 10px;"></div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">技能進度條</h3>
+                        <p class="card-desc">技能名稱 + 進度條動畫，清楚展示熟練程度</p>
+                        <div class="card-tags">
+                            <span class="tag featured">常用</span>
+                            <span class="tag">動畫載入</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('skill-icons')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #fff; gap: 15px;">
+                            <span style="font-size: 40px;">⚛️</span>
+                            <span style="font-size: 40px;">🟨</span>
+                            <span style="font-size: 40px;">🐍</span>
+                            <span style="font-size: 40px;">🎨</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">技能圖標牆</h3>
+                        <p class="card-desc">使用圖標/Logo 展示技術棧，視覺化且一目瞭然</p>
+                        <div class="card-tags">
+                            <span class="tag">圖標展示</span>
+                            <span class="tag">Hover 效果</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('skill-cards')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+                            📦
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">技能分類卡片</h3>
+                        <p class="card-desc">按類別分組：前端、後端、設計工具、其他</p>
+                        <div class="card-tags">
+                            <span class="tag">分類展示</span>
+                            <span class="tag">卡片式</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 關於我 / 聯絡 -->
+        <section class="section" style="margin-top: 60px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        關於我 / 聯絡
+                    </h2>
+                    <p class="section-desc">個人介紹與聯絡方式</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('about-section')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">
+                            🙋
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">關於我區塊</h3>
+                        <p class="card-desc">個人照片 + 詳細自我介紹 + 經歷背景</p>
+                        <div class="card-tags">
+                            <span class="tag">左右佈局</span>
+                            <span class="tag">個人化</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('contact-section')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            📧
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">聯絡區塊</h3>
+                        <p class="card-desc">Email、社群連結、聯絡表單三合一</p>
+                        <div class="card-tags">
+                            <span class="tag featured">必備</span>
+                            <span class="tag">表單</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('footer-social')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: #1a1a2e;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-size: 24px;">📘</span>
+                                <span style="font-size: 24px;">🐦</span>
+                                <span style="font-size: 24px;">💼</span>
+                                <span style="font-size: 24px;">🐙</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">社群連結頁尾</h3>
+                        <p class="card-desc">Email + 社群圖標列 + 版權聲明</p>
+                        <div class="card-tags">
+                            <span class="tag">頁尾</span>
+                            <span class="tag">社群連結</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 完整頁面指令 -->
+        <section class="full-page-section" id="fullpage">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-file-code"></i>
+                        完整作品集頁面指令
+                    </h2>
+                    <p class="section-desc">一個指令生成完整的作品集網頁</p>
+                </div>
+            </div>
+            <div class="full-page-grid">
+                <div class="full-page-card" onclick="openModal('full-developer')">
+                    <span class="card-emoji">👨‍💻</span>
+                    <h3 class="card-title">開發者作品集</h3>
+                    <p class="card-desc">前端/後端/全端工程師專用，突顯技術能力和專案經驗</p>
+                    <div class="card-pages">Hero + 專案 + 技能 + 關於 + 聯絡</div>
+                </div>
+
+                <div class="full-page-card" onclick="openModal('full-designer')">
+                    <span class="card-emoji">🎨</span>
+                    <h3 class="card-title">設計師作品集</h3>
+                    <p class="card-desc">UI/UX/平面設計師專用，視覺導向、創意展示</p>
+                    <div class="card-pages">視覺 Hero + 作品畫廊 + 設計流程 + 聯絡</div>
+                </div>
+
+                <div class="full-page-card" onclick="openModal('full-minimal')">
+                    <span class="card-emoji">✨</span>
+                    <h3 class="card-title">極簡風作品集</h3>
+                    <p class="card-desc">Less is more，乾淨俐落、專注內容</p>
+                    <div class="card-pages">極簡 Hero + 精選作品 + 簡短介紹</div>
+                </div>
+
+                <div class="full-page-card" onclick="openModal('full-creative')">
+                    <span class="card-emoji">🚀</span>
+                    <h3 class="card-title">創意風作品集</h3>
+                    <p class="card-desc">大膽配色、動畫豐富、展現個人風格</p>
+                    <div class="card-pages">動態 Hero + 互動作品展示 + 創意元素</div>
+                </div>
+
+                <div class="full-page-card" onclick="openModal('full-dark')">
+                    <span class="card-emoji">🌙</span>
+                    <h3 class="card-title">深色主題作品集</h3>
+                    <p class="card-desc">科技感深色設計，適合開發者和科技領域</p>
+                    <div class="card-pages">深色 Hero + 發光效果 + 科技風格</div>
+                </div>
+
+                <div class="full-page-card" onclick="openModal('full-freelancer')">
+                    <span class="card-emoji">💼</span>
+                    <h3 class="card-title">自由工作者作品集</h3>
+                    <p class="card-desc">強調服務項目、客戶評價、聯絡轉換</p>
+                    <div class="card-pages">服務介紹 + 作品 + 評價 + CTA</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 多頁網站 -->
+        <section class="section" id="multipage" style="margin-top: 60px;">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">
+                        <i class="fas fa-sitemap"></i>
+                        多頁作品集網站
+                    </h2>
+                    <p class="section-desc">完整的多頁面作品集網站架構</p>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="card" onclick="openModal('multi-portfolio-full')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #f9d423, #ff6b35);">
+                            📁
+                        </div>
+                        <div class="card-preview-overlay">
+                            <span class="preview-tag">4 頁完整</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            完整作品集網站（4頁）
+                            <span class="new-badge">推薦</span>
+                        </h3>
+                        <p class="card-desc">首頁 + 作品列表 + 作品詳情 + 關於/聯絡</p>
+                        <div class="card-tags">
+                            <span class="tag featured">完整架構</span>
+                            <span class="tag">4 頁</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="openModal('multi-portfolio-blog')">
+                    <div class="card-preview">
+                        <div class="card-preview-bg" style="background: linear-gradient(135deg, #6c63ff, #f093fb);">
+                            📝
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">作品集 + 部落格（5頁）</h3>
+                        <p class="card-desc">作品集基礎上加入部落格功能，分享技術文章</p>
+                        <div class="card-tags">
+                            <span class="tag">含部落格</span>
+                            <span class="tag">5 頁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <p>🎨 作品集網頁設計指令庫 | 專為開發者與設計師打造</p>
+    </footer>
+
+    <div class="langsw" role="group" aria-label="語言 Language"><a href="../web/portfolio-design-prompts.html" lang="zh-TW" class="on" aria-current="page">中文</a><a href="../web_en/portfolio-design-prompts.html">中英 EN</a></div>
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span id="modalEmoji">👋</span>
+                    <span id="modalTitle">元件名稱</span>
+                </div>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="variants-section">
+                    <div class="variants-label">
+                        <i class="fas fa-palette"></i>
+                        選擇樣式變體
+                    </div>
+                    <div class="variants-list" id="variantsList"></div>
+                </div>
+                <div class="prompt-section">
+                    <div class="prompt-label">
+                        <i class="fas fa-terminal"></i>
+                        AI 設計指令
+                    </div>
+                    <div class="prompt-box">
+                        <button class="copy-btn" onclick="copyPrompt()">
+                            <i class="fas fa-copy"></i>
+                            複製指令
+                        </button>
+                        <div class="prompt-text" id="promptText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 資料庫
+        const componentsData = {
+            // Hero
+            'hero-intro': {
+                emoji: '👋',
+                title: '個人介紹 Hero',
+                variants: [
+                    { icon: '📐', name: '左文右圖', desc: '經典佈局', prompt: `請設計一個作品集的個人介紹 Hero 區塊：
+
+【佈局】左側文字、右側頭像（Flexbox 左右排列）
+
+【左側內容】
+1. 小標籤：「👋 歡迎來到我的作品集」（帶背景色的 badge）
+2. 主標題：「Hi, I'm [名字]」（大字體 48-56px）
+3. 副標題：「Building digital products, brands, and experience.」
+4. 職稱描述：「A Frontend Developer and Visual Designer with experience in web design, brand identity and product design.」（約 20-30 字）
+5. 兩個按鈕：
+   - 「Connect With Me」（主要按鈕，深色背景）
+   - 「View Projects」（次要按鈕，線框樣式）
+
+【右側內容】
+- 大型圓形頭像區域
+- 可放照片或插圖
+- 加入裝飾元素（虛線圓圈、小圖標等）
+
+【設計風格】
+- 背景：淺色（#fafafa）
+- 主色：深藍黑色（#1a1a2e）
+- 強調色：黃色（#f9d423）
+- 字體清晰、層次分明
+
+【響應式】
+- 手機版變成上下排列（圖片在上）
+- 文字置中對齊
+
+請用 HTML + CSS 製作，不需要 JavaScript。` },
+                    { icon: '🖼️', name: '背景大圖版', desc: '全幅背景圖', prompt: `請設計一個背景大圖的 Hero 區塊：
+
+【佈局】全螢幕背景圖 + 內容覆蓋在上方
+
+【內容】
+- 半透明遮罩確保文字可讀
+- 內容置中顯示
+- 姓名、職稱、簡介、按鈕
+
+【特效】
+- 背景圖輕微縮放動畫
+- 文字漸入動畫
+
+適合有專業照片的設計師` }
+                ]
+            },
+            'hero-typing': {
+                emoji: '⌨️',
+                title: '打字機效果 Hero',
+                variants: [
+                    { icon: '💻', name: '多重身份輪播', desc: '展示多個身份', prompt: `請設計一個有打字機效果的 Hero 區塊：
+
+【內容結構】
+- 「Hi, I'm [名字]」（靜態）
+- 「I'm a [角色]」（打字機動態切換）
+
+【打字機輪播內容】
+1. Frontend Developer
+2. UI/UX Designer  
+3. Creative Coder
+4. Problem Solver
+
+【打字機效果】
+1. 逐字打出文字
+2. 停留 2 秒
+3. 逐字刪除
+4. 切換到下一個身份
+5. 無限循環
+
+【游標效果】
+- 文字後方有閃爍的游標 |
+- 使用 CSS animation 製作
+
+【其他元素】
+- 簡短介紹文字
+- 社群連結圖標列
+- CTA 按鈕
+
+請用 HTML + CSS + JavaScript 製作。` }
+                ]
+            },
+            'hero-minimal': {
+                emoji: '✨',
+                title: '極簡全螢幕 Hero',
+                variants: [
+                    { icon: '⬛', name: '深色極簡', desc: '黑底白字', prompt: `請設計一個極簡風格的全螢幕 Hero：
+
+【佈局】
+- 高度 100vh
+- 內容完全置中
+- 大量留白
+
+【內容】
+- 名字（超大字體 72-96px）
+- 一句話定位（18-20px）
+- 向下滾動的箭頭提示
+
+【設計】
+- 背景：純黑 #0a0a0a
+- 文字：白色
+- 字體：粗體、現代感
+
+【動畫】
+- 文字淡入
+- 箭頭上下浮動
+
+極度簡約，讓名字成為焦點` }
+                ]
+            },
+
+            // 導航
+            'nav-simple': {
+                emoji: '📍',
+                title: '簡約導航欄',
+                variants: [
+                    { icon: '⬜', name: '白色背景版', desc: '經典簡約', prompt: `請設計一個簡約的作品集導航欄：
+
+【結構】
+- 固定在頂部（position: fixed）
+- 高度約 60-70px
+- 左側：Logo（文字或圖片）
+- 右側：導航連結
+
+【導航連結】
+- PROJECTS（專案）
+- ABOUT（關於）
+- CONTACT（聯絡）
+- RESUME（履歷）← 這個做成按鈕樣式，帶箭頭圖標
+
+【樣式】
+- 背景：白色
+- 底部細線或陰影
+- 連結 hover 效果
+
+【響應式】
+- 768px 以下顯示漢堡選單
+- 選單從側邊滑入或下拉
+
+請用 HTML + CSS + JavaScript 製作。` }
+                ]
+            },
+            'nav-transparent': {
+                emoji: '🌫️',
+                title: '透明/滾動變色導航',
+                variants: [
+                    { icon: '🔄', name: '滾動變色', desc: '初始透明', prompt: `請設計一個滾動變色的導航欄：
+
+【初始狀態】（頁面頂部）
+- 背景完全透明
+- 文字白色（適合深色 Hero 背景）
+- 無陰影
+
+【滾動後狀態】（滾動超過 100px）
+- 背景變白色
+- 文字變深色
+- 加入陰影
+
+【實作方式】
+- JavaScript 監聽 scroll 事件
+- 切換 CSS class
+- 使用 transition 平滑過渡
+
+適合有大圖或深色 Hero 區塊的作品集` }
+                ]
+            },
+
+            // 專案展示
+            'project-grid': {
+                emoji: '📦',
+                title: '專案卡片網格',
+                variants: [
+                    { icon: '🖼️', name: '圖片背景卡片', desc: '截圖當背景', prompt: `請設計作品集的專案卡片網格區塊：
+
+【區塊標題】
+- 「Check out some of my work」或「Featured Projects」
+- 可加入「查看全部」連結
+
+【卡片網格】
+- 使用 CSS Grid
+- 桌面 3 欄、平板 2 欄、手機 1 欄
+- 間距 20-25px
+
+【單張卡片結構】
+- 整張卡片是專案截圖背景
+- 右上角懸浮：GitHub 圖標 + Live 圖標
+- 左下角懸浮：專案名稱 + 技術標籤
+
+【卡片樣式】
+- 高度約 250-300px
+- 圓角 12-16px
+- 預設狀態圖標和文字半透明
+- hover 時完全顯示 + 圖片微放大
+
+【技術標籤範例】
+- React, Redux, SASS
+- Node.js, MongoDB
+- Figma, Photoshop
+
+【連結圖標】
+- GitHub：fab fa-github
+- Live：fas fa-external-link-alt 或 fas fa-globe
+
+請提供 6 張卡片的 HTML 結構。` },
+                    { icon: '📋', name: '白底資訊卡片', desc: '圖片+下方資訊', prompt: `請設計白底樣式的專案卡片：
+
+【卡片結構】
+- 上方：專案截圖
+- 下方白底區域：
+  - 專案名稱
+  - 簡短描述
+  - 技術標籤
+  - 連結按鈕
+
+【樣式】
+- 白色背景
+- 圓角 + 陰影
+- hover 整張上移 + 陰影加深
+
+更適合需要詳細說明的專案` }
+                ]
+            },
+            'project-hover': {
+                emoji: '🖱️',
+                title: '懸停揭示卡片',
+                variants: [
+                    { icon: '🎭', name: 'Overlay 揭示', desc: '滑入顯示資訊', prompt: `請設計懸停揭示效果的專案卡片：
+
+【預設狀態】
+- 只顯示專案截圖
+- 乾淨、視覺導向
+
+【Hover 狀態】
+- 暗色 overlay 從底部滑入
+- 顯示：專案名稱、描述、技術、連結按鈕
+- 圖片輕微放大
+
+【動畫】
+- overlay 使用 transform: translateY
+- 過渡時間 0.3-0.4s
+- ease-out 緩動函數
+
+【程式碼重點】
+- overflow: hidden 裁切
+- position: relative/absolute
+- 偽元素或獨立 div 做 overlay` }
+                ]
+            },
+            'project-featured': {
+                emoji: '⭐',
+                title: '精選專案大卡片',
+                variants: [
+                    { icon: '📰', name: '左右交錯排列', desc: '重點專案突顯', prompt: `請設計精選專案的大卡片展示：
+
+【佈局】
+- 一個專案佔整行
+- 左圖右文 / 右圖左文 交錯排列
+- 圖片區域較大（約 60%）
+
+【內容】
+- 大型專案截圖（帶陰影和裝飾）
+- 專案名稱（大標題）
+- 詳細描述（2-3 段）
+- 技術標籤列表
+- 多個連結：GitHub、Live Demo、Case Study
+
+【設計】
+- 留白充足
+- 圖片可加入瀏覽器框架裝飾
+- 背景可加入淡色區塊
+
+適合展示 2-3 個重點專案` }
+                ]
+            },
+            'project-filter': {
+                emoji: '🔍',
+                title: '可篩選專案區',
+                variants: [
+                    { icon: '🏷️', name: '標籤篩選', desc: '點擊分類篩選', prompt: `請設計可篩選的專案展示區：
+
+【篩選按鈕列】
+- All（全部）← 預設選中
+- Web（網站）
+- App（應用）
+- Design（設計）
+- Other（其他）
+
+【篩選按鈕樣式】
+- 橫向排列
+- 選中狀態：深色背景
+- 未選中：透明背景
+- hover 效果
+
+【篩選邏輯】
+- 每張卡片有 data-category 屬性
+- 點擊按鈕篩選對應類別
+- 使用淡入淡出動畫
+- 可用 CSS 或 JavaScript 實現
+
+【卡片】
+- 使用前面設計的專案卡片樣式
+- 加入 data-category="web" 等屬性` }
+                ]
+            },
+
+            // 技能
+            'skill-bars': {
+                emoji: '📊',
+                title: '技能進度條',
+                variants: [
+                    { icon: '📈', name: '水平進度條', desc: '條狀顯示熟練度', prompt: `請設計技能進度條展示區：
+
+【結構】
+每個技能項目包含：
+- 技能名稱（左）
+- 百分比數字（右）
+- 進度條
+
+【技能範例】
+- HTML/CSS - 95%
+- JavaScript - 90%
+- React - 85%
+- Node.js - 75%
+- UI/UX Design - 80%
+
+【進度條樣式】
+- 背景：淺灰色軌道
+- 填充：漸層色或主題色
+- 圓角設計
+- 高度約 8-12px
+
+【動畫效果】
+- 頁面載入時進度條從 0 填充到目標值
+- 使用 CSS animation 或 JavaScript
+- 可加入數字跳動效果
+
+【佈局選項】
+- 單欄全寬
+- 或雙欄並排` }
+                ]
+            },
+            'skill-icons': {
+                emoji: '🎯',
+                title: '技能圖標牆',
+                variants: [
+                    { icon: '🔷', name: '圖標網格', desc: '技術 Logo 展示', prompt: `請設計技能圖標牆：
+
+【佈局】
+- 網格排列
+- 每個圖標間距適當
+- 響應式調整欄數
+
+【單個技能項目】
+- 技術 Logo/圖標
+- 技能名稱（圖標下方）
+- 可選：熟練度指示
+
+【圖標來源建議】
+- Devicon（devicon.dev）
+- Simple Icons
+- Font Awesome
+- 或使用 SVG
+
+【Hover 效果】
+- 放大
+- 顏色變化
+- 加入陰影
+- 顯示更多資訊
+
+【技能範例】
+HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
+                ]
+            },
+            'skill-cards': {
+                emoji: '📦',
+                title: '技能分類卡片',
+                variants: [
+                    { icon: '📂', name: '分類展示', desc: '按領域分組', prompt: `請設計技能分類卡片：
+
+【分類】
+1. Frontend（前端）
+   - HTML, CSS, JavaScript
+   - React, Vue, Angular
+   - Tailwind, SASS
+
+2. Backend（後端）
+   - Node.js, Python
+   - Express, Django
+   - MongoDB, PostgreSQL
+
+3. Design（設計）
+   - Figma, Sketch
+   - Photoshop, Illustrator
+   - UI/UX Design
+
+4. Tools（工具）
+   - Git, GitHub
+   - VS Code, Terminal
+   - Webpack, Vite
+
+【卡片樣式】
+- 標題 + 圖標
+- 技能標籤列表
+- 不同分類可用不同顏色
+
+四張卡片網格排列` }
+                ]
+            },
+
+            // 關於/聯絡
+            'about-section': {
+                emoji: '🙋',
+                title: '關於我區塊',
+                variants: [
+                    { icon: '📝', name: '圖文並排', desc: '照片+詳細介紹', prompt: `請設計「關於我」區塊：
+
+【佈局】
+- 左側：個人照片（方形或圓形）
+- 右側：詳細自我介紹
+
+【右側內容】
+1. 區塊標題：「About Me」
+2. 詳細介紹（3-4 段）：
+   - 誰是你、做什麼的
+   - 背景經歷
+   - 興趣愛好
+   - 職涯目標
+3. 快速資訊列表：
+   - 📍 Location: Taiwan
+   - 💼 Experience: 3+ years
+   - 📧 Email: xxx@gmail.com
+4. 下載履歷按鈕
+
+【設計】
+- 背景可用淺色區分
+- 照片加入邊框或陰影裝飾
+- 文字行高舒適、易讀` }
+                ]
+            },
+            'contact-section': {
+                emoji: '📧',
+                title: '聯絡區塊',
+                variants: [
+                    { icon: '✉️', name: '表單+資訊', desc: '完整聯絡方式', prompt: `請設計聯絡區塊：
+
+【佈局】
+- 左側：聯絡資訊
+- 右側：聯絡表單
+
+【左側內容】
+1. 標題：「Let's Connect」或「Get In Touch」
+2. 說明文字：歡迎合作、諮詢等
+3. 聯絡方式：
+   - 📧 Email: xxx@gmail.com
+   - 📍 Location: Taiwan
+   - 📱 Phone: (可選)
+4. 社群連結圖標
+
+【右側表單】
+- 姓名輸入框
+- Email 輸入框
+- 主旨輸入框
+- 訊息多行輸入框
+- 送出按鈕
+
+【表單樣式】
+- 輸入框圓角、淡邊框
+- focus 時邊框變色
+- 按鈕使用主題色` }
+                ]
+            },
+            'footer-social': {
+                emoji: '🔗',
+                title: '社群連結頁尾',
+                variants: [
+                    { icon: '📱', name: '社群圖標列', desc: '簡約社群連結', prompt: `請設計作品集頁尾：
+
+【內容】
+1. Email 連結（可點擊發送郵件）
+2. 社群圖標列：
+   - GitHub
+   - LinkedIn
+   - Twitter
+   - Dribbble（設計師）
+   - Instagram（可選）
+3. 版權聲明：© 2024 Your Name. All rights reserved.
+
+【社群圖標樣式】
+- 使用 SVG 或 Font Awesome
+- 排列整齊、間距一致
+- hover 效果：顏色變化或上移
+
+【整體設計】
+- 背景：深色或淺色皆可
+- 內容置中
+- 簡約不複雜
+
+參考 CommunityPro portfolio 的頁尾設計` }
+                ]
+            },
+
+            // 完整頁面
+            'full-developer': {
+                emoji: '👨‍💻',
+                title: '開發者作品集',
+                variants: [
+                    { icon: '💻', name: '完整單頁版', desc: '一頁式作品集', prompt: `請設計一個完整的開發者作品集單頁網站：
+
+【設計風格】
+- 現代、專業、技術感
+- 配色：深藍黑(#1a1a2e) + 黃色強調(#f9d423)
+- 字體清晰、程式碼風格
+
+【頁面結構】
+
+1️⃣ 導航欄
+- Logo（文字）
+- 選單：Projects, Skills, About, Contact
+- Resume 按鈕
+
+2️⃣ Hero 區塊
+- 「Hi, I'm [Name]」
+- 「Frontend Developer & UI Designer」
+- 簡短介紹（2-3 行）
+- 兩個按鈕：View Projects / Contact Me
+- 右側：開發者插圖或抽象圖形
+
+3️⃣ 專案展示區
+- 區塊標題：「Featured Projects」
+- 6 張專案卡片（3x2 網格）
+- 每張卡片：截圖背景、專案名、技術標籤、GitHub/Live 連結
+
+4️⃣ 技能區塊
+- 區塊標題：「Skills & Tools」
+- 技能圖標牆或分類卡片
+- 涵蓋：前端、後端、工具、設計
+
+5️⃣ 關於我
+- 照片 + 詳細自我介紹
+- 背景經歷
+- 下載履歷按鈕
+
+6️⃣ 聯絡區塊
+- 聯絡表單
+- 或直接顯示 Email + 社群連結
+
+7️⃣ 頁尾
+- Email
+- 社群圖標（GitHub, LinkedIn, Twitter）
+- 版權聲明
+
+【響應式設計】
+- 完整支援手機、平板、桌面
+- 導航變漢堡選單
+- 網格調整欄數
+
+【動畫效果】
+- 滾動漸入動畫
+- 按鈕 hover 效果
+- 卡片 hover 效果
+
+請用 HTML + CSS + JavaScript 製作單一檔案。` }
+                ]
+            },
+            'full-designer': {
+                emoji: '🎨',
+                title: '設計師作品集',
+                variants: [
+                    { icon: '🖼️', name: '視覺導向版', desc: '強調作品視覺', prompt: `請設計一個設計師作品集網站：
+
+【設計風格】
+- 視覺導向、創意大膽
+- 大量留白、圖片為主
+- 配色可較活潑或優雅
+- 展現設計品味
+
+【頁面結構】
+
+1️⃣ 導航欄（極簡）
+- Logo
+- Work / About / Contact
+
+2️⃣ Hero 區塊
+- 大型作品輪播或拼貼
+- 簡短標語
+- 「View Work」按鈕
+
+3️⃣ 精選作品
+- 大面積作品圖展示
+- Hover 顯示專案名稱
+- 點擊查看詳情
+- Masonry 或大圖排列
+
+4️⃣ 設計流程（可選）
+- Research → Design → Test → Deliver
+- 圖標 + 說明
+
+5️⃣ 關於我
+- 大頭照
+- 設計理念
+- 使用工具
+
+6️⃣ 聯絡
+- 大型 CTA 區塊
+- 「Let's work together」
+
+作品圖片是重點，文字精簡` }
+                ]
+            },
+            'full-minimal': {
+                emoji: '✨',
+                title: '極簡風作品集',
+                variants: [
+                    { icon: '⬜', name: '極簡白', desc: 'Less is more', prompt: `請設計一個極簡風格的作品集：
+
+【設計原則】
+- Less is more
+- 大量留白
+- 只保留必要元素
+- 排版優雅、字體講究
+
+【頁面內容】（精簡）
+
+1️⃣ 導航（極簡）
+- 名字
+- 三個連結
+
+2️⃣ Hero（極簡）
+- 名字（大）
+- 一句話定位
+- 無多餘裝飾
+
+3️⃣ 精選作品（3-4 個）
+- 只有圖片和名稱
+- 大面積展示
+
+4️⃣ 聯絡
+- Email
+- 社群連結
+
+【配色】
+- 黑白灰為主
+- 最多一個強調色
+
+【字體】
+- 選用優雅的字體
+- 字重變化產生層次` }
+                ]
+            },
+            'full-creative': {
+                emoji: '🚀',
+                title: '創意風作品集',
+                variants: [
+                    { icon: '🎪', name: '大膽創意版', desc: '展現個人風格', prompt: `請設計一個創意風格的作品集：
+
+【設計風格】
+- 大膽、獨特、有個性
+- 打破常規排版
+- 豐富的動畫和互動
+- 強烈的視覺衝擊
+
+【創意元素建議】
+- 不對稱佈局
+- 大膽的顏色組合
+- 創意的滑鼠游標
+- 文字動畫效果
+- 3D 或視差效果
+- 獨特的 loading 動畫
+
+【頁面結構】
+可以打破傳統，但要有：
+- 個人介紹
+- 作品展示
+- 聯絡方式
+
+【技術】
+- 可使用 GSAP 動畫
+- CSS 進階效果
+- Canvas 或 WebGL（可選）
+
+展現你的創意和技術能力` }
+                ]
+            },
+            'full-dark': {
+                emoji: '🌙',
+                title: '深色主題作品集',
+                variants: [
+                    { icon: '⬛', name: '科技深色版', desc: '暗黑科技風', prompt: `請設計一個深色主題的作品集：
+
+【配色方案】
+- 背景：#0a0a0f 或 #1a1a2e
+- 文字：#e0e0e0（主）#888（次）
+- 強調：青色 #00d9c0 或紫色 #6c63ff
+- 漸層：紫色到青色
+
+【視覺效果】
+- 玻璃擬態卡片
+- 發光效果（glow）
+- 微粒子或星空背景
+- 霓虹風格強調
+
+【頁面結構】
+標準作品集結構：
+- 導航、Hero、專案、技能、關於、聯絡
+
+【特殊效果】
+- 滑鼠追蹤光暈
+- 卡片邊框發光
+- 按鈕發光 hover
+
+適合開發者、科技領域` }
+                ]
+            },
+            'full-freelancer': {
+                emoji: '💼',
+                title: '自由工作者作品集',
+                variants: [
+                    { icon: '🤝', name: '接案導向版', desc: '強調轉換', prompt: `請設計一個自由工作者的作品集：
+
+【目標】
+- 吸引潛在客戶
+- 展示服務項目
+- 建立信任感
+- 促進聯絡轉換
+
+【頁面結構】
+
+1️⃣ Hero
+- 標語強調價值：「I help businesses build beautiful websites」
+- CTA：「Hire Me」或「Get a Quote」
+
+2️⃣ 服務項目
+- 網站設計
+- 前端開發
+- UI/UX 設計
+- 品牌識別
+每項服務配圖標和說明
+
+3️⃣ 精選作品
+- 作品配客戶名稱
+- 可放成果數據
+
+4️⃣ 客戶評價
+- 3-5 則推薦
+- 頭像、姓名、公司、評價內容
+- 輪播或網格
+
+5️⃣ 工作流程
+- 諮詢 → 報價 → 設計 → 交付
+
+6️⃣ CTA 區塊
+- 「Ready to start your project?」
+- 聯絡按鈕
+
+7️⃣ 聯絡表單
+- 姓名、Email、專案描述、預算範圍` }
+                ]
+            },
+
+            // 多頁網站
+            'multi-portfolio-full': {
+                emoji: '📁',
+                title: '完整作品集網站（4頁）',
+                variants: [
+                    { icon: '📄', name: '4 頁完整架構', desc: '專業多頁網站', prompt: `請設計一套完整的作品集網站，包含 4 個頁面：
+
+【共用元素】
+- 統一的導航欄
+- 統一的頁尾
+- 一致的設計風格
+- 響應式設計
+
+📄 第 1 頁：首頁 (index.html)
+─────────────────────
+- 導航欄
+- Hero：姓名、職稱、簡介、CTA 按鈕
+- 精選作品（3-4 個）+ 查看全部連結
+- 技能概覽
+- CTA 區塊：聯絡邀請
+- 頁尾
+
+📄 第 2 頁：作品列表 (works.html)
+─────────────────────
+- 頁面標題：「My Work」
+- 分類篩選按鈕
+- 所有作品卡片網格（可 6-12 個）
+- 點擊進入作品詳情
+
+📄 第 3 頁：作品詳情 (work-detail.html)
+─────────────────────
+- 返回按鈕
+- 作品大圖展示
+- 專案名稱
+- 專案資訊：類型、時間、角色、技術
+- 專案描述（詳細）
+- 更多截圖
+- GitHub / Live Demo 連結
+- 上一個 / 下一個專案導航
+
+📄 第 4 頁：關於/聯絡 (about.html)
+─────────────────────
+- 頁面標題：「About Me」
+- 大頭照 + 詳細自我介紹
+- 經歷時間軸
+- 技能詳細列表
+- 聯絡表單
+- 社群連結
+
+請為每個頁面生成獨立的 HTML 檔案。` }
+                ]
+            },
+            'multi-portfolio-blog': {
+                emoji: '📝',
+                title: '作品集 + 部落格（5頁）',
+                variants: [
+                    { icon: '✍️', name: '含部落格功能', desc: '分享技術文章', prompt: `請設計一套含部落格的作品集網站，包含 5 個頁面：
+
+【基礎架構】
+同「完整作品集網站（4頁）」
+
+【新增：部落格功能】
+
+📄 第 5 頁：部落格列表 (blog.html)
+─────────────────────
+- 頁面標題：「Blog」
+- 文章卡片列表
+- 每張卡片：封面圖、標題、摘要、日期、標籤
+- 分頁或載入更多
+
+📄 第 6 頁：文章內頁 (blog-post.html)
+─────────────────────
+- 文章標題
+- 發布日期、閱讀時間
+- 封面大圖
+- 文章內容（良好排版）
+- 標籤
+- 分享按鈕
+- 相關文章推薦
+
+【導航更新】
+- 加入 Blog 連結
+
+適合想分享技術文章的開發者` }
+                ]
+            }
+        };
+
+        // 功能函式
+        let currentComponentId = '';
+        let currentVariantIndex = 0;
+
+        function openModal(componentId) {
+            const data = componentsData[componentId];
+            if (!data) return;
+
+            currentComponentId = componentId;
+            currentVariantIndex = 0;
+
+            document.getElementById('modalEmoji').textContent = data.emoji;
+            document.getElementById('modalTitle').textContent = data.title;
+
+            // 生成變體按鈕
+            const variantsList = document.getElementById('variantsList');
+            variantsList.innerHTML = data.variants.map((v, i) => `
+                <button class="variant-btn ${i === 0 ? 'active' : ''}" onclick="selectVariant(${i})">
+                    <div class="v-name">${v.icon} ${v.name}</div>
+                    <div class="v-desc">${v.desc}</div>
+                </button>
+            `).join('');
+
+            // 顯示第一個變體的指令
+            document.getElementById('promptText').textContent = data.variants[0].prompt;
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function selectVariant(index) {
+            currentVariantIndex = index;
+            const data = componentsData[currentComponentId];
+
+            // 更新按鈕狀態
+            document.querySelectorAll('.variant-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            // 更新指令
+            document.getElementById('promptText').textContent = data.variants[index].prompt;
+        }
+
+        function closeModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function copyPrompt() {
+            const text = document.getElementById('promptText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fas fa-check"></i> 已複製！';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<i class="fas fa-copy"></i> 複製指令';
+                }, 2000);
+            });
+        }
+
+        // 導航滾動效果
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ESC 關閉 Modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
