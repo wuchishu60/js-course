@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-bi="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JS 補充課 JavaScript 的三種寫法 Three Ways to Add JavaScript | 樹哥學習天地</title>
+<meta name="description" content="JavaScript 基礎補充課：行內、內部、外部三種寫法，&lt;script src&gt; 連結外部 .js 檔，&lt;script&gt; 放在哪裡，常見錯誤與小測驗。">
+<meta name="keywords" content="JavaScript教學,JS入門,JavaScript 基礎,網頁設計教學,樹哥,樹哥學習天地,樹哥學習平台,樹哥教學平台">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/w3c_html/web/js02b_en.html">
+<meta property="og:title" content="JS 補充課 JavaScript 的三種寫法 Three Ways to Add JavaScript">
+<meta property="og:description" content="JavaScript 基礎補充課：行內、內部、外部三種寫法，&lt;script src&gt; 連結外部 .js 檔，&lt;script&gt; 放在哪裡，常見錯誤與小測驗。">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/w3c_html/images/shuge-portrait.png">
+<link rel="icon" type="image/png" href="../images/shuge-portrait.png">
+<style>
+:root{--navy:#1F3A5F;--orange:#E34F26;--ink:#2B2F38;--muted:#5b6478;--bg:#F4F5F7;--line:#e2e5ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;line-height:1.7;font-size:17px}
+a{color:var(--navy)}
+.en{display:block;color:var(--muted);font-weight:400}
+.en-i{color:var(--muted);font-weight:400;margin-left:.35em}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:6px 16px;flex-wrap:wrap}
+.top .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.top .brand img{width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:#fff}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:0 12px;border-radius:6px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.top nav a.on{background:var(--orange);font-weight:700}.top nav a:hover{background:rgba(255,255,255,.18)}
+header.hero{background:linear-gradient(135deg,#1F3A5F,#2C5282 60%,#2F6B8F);color:#fff;padding:clamp(22px,4vw,44px) 16px}
+header.hero .in,main{max-width:900px;margin:0 auto}
+header.hero .tag{display:inline-block;background:var(--orange);font-size:14px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:10px}
+header.hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 4px;line-height:1.25}
+header.hero .h1en{font-size:clamp(20px,3.6vw,28px);opacity:.9;font-style:italic;margin-bottom:12px}
+header.hero .goal{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+header.hero .en{color:#d6e2f0}
+main{padding:16px}
+section.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+h2{font-size:22px;color:var(--navy);margin:0 0 10px;padding-left:12px;border-left:5px solid var(--orange);line-height:1.35}
+h2 .en{font-size:1em}
+p{margin:8px 0}ul,ol{margin:8px 0;padding-left:26px}li{margin-bottom:8px}
+.note{background:#FFF7ED;border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}th .en{color:#d6e2f0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+code,pre,textarea.ed{font-family:Consolas,'Courier New',monospace}
+pre.code{background:#1F2430;color:#E6EDF3;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px;line-height:1.6;margin:10px 0;white-space:pre}
+.try{border:2px solid #cfd8e3;border-radius:12px;margin:14px 0;overflow:hidden;background:#fafbfc}
+.try .hd{background:#eef2f7;padding:10px 14px;font-weight:700;color:var(--navy)}
+.try .hd .en{font-weight:400}
+textarea.ed{display:block;width:100%;border:0;border-top:1px solid #cfd8e3;border-bottom:1px solid #cfd8e3;background:#1F2430;color:#E6EDF3;padding:14px;font-size:16px;line-height:1.6;resize:vertical;min-height:120px;tab-size:2}
+.try .bar{display:flex;gap:8px;padding:10px 14px;flex-wrap:wrap}
+button.b{font:inherit;font-weight:700;border:0;border-radius:8px;padding:0 18px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff}
+button.b.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}button.b .en-i{color:inherit;opacity:.9}
+.try .lab{font-size:14px;font-weight:700;color:var(--muted);padding:4px 14px 0}
+iframe.pv{display:block;width:100%;height:150px;border:0;border-top:1px solid #cfd8e3;background:#fff}
+pre.con{margin:0;background:#0d1117;color:#7ee787;padding:10px 14px;min-height:44px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+video{display:block;width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.vnote{font-size:15px;color:var(--muted);margin-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid #cfd8e3;border-radius:8px;padding:10px 12px;min-height:44px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.q button.ok{background:#e8f7ee;border-color:#2e9e5b}.q button.no{background:#fdecec;border-color:#d64545}
+.q .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5f9}
+.q .fb.show{display:block}
+.pn{display:flex;gap:10px;margin:8px 0 24px;flex-wrap:wrap}
+.pn a{flex:1 1 220px;background:#fff;border-radius:12px;padding:14px;text-decoration:none;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.07);min-height:44px}
+.pn a.next{text-align:right;background:var(--navy);color:#fff}.pn a.next .en{color:#d6e2f0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.lc{display:block;background:#fff;border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
+.lc b{display:block;font-size:19px;color:var(--navy)}.lc .no{color:var(--orange);font-weight:700}
+footer{background:#1F2430;color:#AEB4C0;text-align:center;padding:22px 16px;font-size:15px}
+@media(max-width:700px){.top{position:static}}
+@media(max-width:600px){body{font-size:16px}section.card{padding:14px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="js-index.html"><img src="../images/shuge-portrait.png" alt="樹哥" onerror="this.style.display='none'">樹哥學習天地</a><nav aria-label="課程 Lessons"><a href="js-index_en.html">JS 課程 Index</a><a href="js01_en.html">1</a><a href="js02_en.html">2</a><a href="js02b_en.html" class="on" aria-current="page">2b</a><a href="js03_en.html">3</a><a href="js04_en.html">4</a><a href="js05_en.html">5</a><a href="js02b.html">中文</a><a href="js02b_en.html" class="on">中英 EN</a></nav></div><header class="hero"><div class="in"><span class="tag">JavaScript 基礎 · 補充課 2b</span><h1>JavaScript 的三種寫法</h1><div class="h1en" lang="en">Lesson 2b: Three Ways to Add JavaScript</div><div class="goal">🎯 這一課學 JavaScript 可以寫在哪三個地方：行內、內部、外部。<span class="en" lang="en">In this lesson you learn the three places to write JavaScript: inline, internal and external.</span></div></div></header>
+<main>
+<section class="card">
+<h2>先看整體：三種寫法<span class="en" lang="en">The big picture: three ways</span></h2>
+<p>和 CSS 一樣，JavaScript 也有三種寫法，差別只在「程式寫在哪裡」。程式做的事情可以完全一樣。<span class="en" lang="en">Just like CSS, JavaScript can be written in three places. The only difference is where the code lives. The code itself can do exactly the same thing.</span></p>
+<div class="tw"><table><tr><th>寫法<span class="en" lang="en">Way</span></th><th>寫在哪裡<span class="en" lang="en">Where the code goes</span></th><th>很像 CSS 的<span class="en" lang="en">Similar to CSS</span></th></tr><tr><td>行內 Inline</td><td>寫在標籤的 onclick 屬性裡<span class="en" lang="en">Inside a tag&#x27;s onclick attribute</span></td><td>行內樣式 style=&quot;...&quot;<span class="en" lang="en">Inline style: style=&quot;...&quot;</span></td></tr><tr><td>內部 Internal</td><td>寫在同一頁的 &lt;script&gt; 標籤裡<span class="en" lang="en">Inside a &lt;script&gt; tag on the same page</span></td><td>&lt;style&gt; 標籤<span class="en" lang="en">The &lt;style&gt; tag</span></td></tr><tr><td>外部 External</td><td>另外存成 .js 檔，再用 &lt;script src&gt; 連進來<span class="en" lang="en">In a separate .js file, linked with &lt;script src&gt;</span></td><td>&lt;link&gt; 連外部 CSS 檔<span class="en" lang="en">&lt;link&gt; to an external CSS file</span></td></tr></table></div>
+</section>
+<section class="card">
+<h2>寫法一：行內（Inline）<span class="en" lang="en">Way 1: Inline</span></h2>
+<p>把程式直接寫在標籤的 onclick 屬性裡。使用者按下這個按鈕，就執行引號裡的程式。<span class="en" lang="en">Write the code directly inside the tag&#x27;s onclick attribute. When the user clicks the button, the code inside the quotes runs.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：按「按我」，看下面的文字有沒有變。<span class="en" lang="en">Try it: Click the button and watch the text below change.</span></div><textarea class="ed" rows="3" spellcheck="false" aria-label="程式碼 Code">&lt;button onclick=&quot;document.getElementById(&#x27;msg&#x27;).innerHTML = &#x27;你按了按鈕！&#x27;&quot;&gt;按我&lt;/button&gt;
+&lt;p id=&quot;msg&quot;&gt;還沒按&lt;/p&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+<div class="note">行內寫法只適合很短的程式。程式一長，HTML 會變得很亂，也很難修改。注意外面用雙引號，裡面的文字就要用單引號。<span class="en" lang="en">Inline code is only good for very short code. Longer code makes the HTML messy and hard to change. Note: the outside uses double quotes, so the text inside must use single quotes.</span></div>
+</section>
+<section class="card">
+<h2>寫法二：內部（Internal）<span class="en" lang="en">Way 2: Internal</span></h2>
+<p>把程式集中寫在同一頁的 &lt;script&gt; 標籤裡。按鈕的 onclick 只要寫函式的名字，真正的程式放在 &lt;script&gt; 裡面。第 2 課到第 5 課用的都是這種寫法。<span class="en" lang="en">Put the code together inside a &lt;script&gt; tag on the same page. The button&#x27;s onclick only needs the function name; the real code lives inside &lt;script&gt;. Lessons 2 to 5 all use this way.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：這段程式做的事和上一個一樣，但是程式搬到 &lt;script&gt; 裡了。<span class="en" lang="en">Try it: This does the same thing as the last one, but the code has moved into &lt;script&gt;.</span></div><textarea class="ed" rows="9" spellcheck="false" aria-label="程式碼 Code">&lt;button onclick=&quot;sayHi()&quot;&gt;按我&lt;/button&gt;
+&lt;p id=&quot;msg&quot;&gt;還沒按&lt;/p&gt;
+
+&lt;script&gt;
+function sayHi() {
+  document.getElementById(&quot;msg&quot;).innerHTML = &quot;你按了按鈕！&quot;;
+}
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+<div class="note">內部寫法適合只有一頁的練習和作業。HTML 和 JavaScript 分開了，比較好讀。<span class="en" lang="en">Internal code is good for one-page practice and homework. HTML and JavaScript are separated, so it is easier to read.</span></div>
+</section>
+<section class="card">
+<h2>寫法三：外部（External）<span class="en" lang="en">Way 3: External</span></h2>
+<p>把 JavaScript 另外存成一個 .js 檔，再用 &lt;script src=&quot;檔名&quot;&gt; 把它連進網頁。這樣需要兩個檔案，放在同一個資料夾。<span class="en" lang="en">Save the JavaScript in a separate .js file, then link it to the page with &lt;script src=&quot;filename&quot;&gt;. You need two files, kept in the same folder.</span></p>
+<p>第一個檔案：js02b-demo.html（網頁）<span class="en" lang="en">File 1: js02b-demo.html (the web page)</span></p>
+<pre class="code" aria-label="HTML">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-Hant&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;外部寫法&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;button onclick=&quot;sayHi()&quot;&gt;按我&lt;/button&gt;
+  &lt;p id=&quot;msg&quot;&gt;還沒按&lt;/p&gt;
+
+  &lt;script src=&quot;js02b-demo.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>第二個檔案：js02b-demo.js（只放 JavaScript）<span class="en" lang="en">File 2: js02b-demo.js (JavaScript only)</span></p>
+<pre class="code" aria-label="JavaScript">function sayHi() {
+  document.getElementById(&quot;msg&quot;).innerHTML = &quot;你按了按鈕！&quot;;
+}</pre>
+<p><a href="js02b-demo.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;font-weight:700">▶ 打開做好的範例（新分頁） <span class="en-i" lang="en">Open the finished example (new tab)</span></a></p>
+<ul><li>.js 檔裡面只寫 JavaScript，不要寫 &lt;script&gt; 標籤。<span class="en" lang="en">A .js file contains only JavaScript. Do not write &lt;script&gt; tags inside it.</span></li><li>src 後面寫的是檔案的路徑，和圖片 &lt;img src&gt; 的寫法一樣。檔名的大小寫要完全相同。<span class="en" lang="en">The value after src is the file path, written the same way as &lt;img src&gt;. Upper and lower case in the file name must match exactly.</span></li><li>同一個 .js 檔可以給很多個網頁用。改一次，所有網頁一起更新。<span class="en" lang="en">Many pages can share one .js file. Change it once and every page is updated.</span></li></ul>
+<div class="note">也可以連到別人放在網路上的 .js 檔，這時 src 寫的是完整網址，例如 https://example.com/tool.js 。作法和連到外部網站的圖片一樣。<span class="en" lang="en">You can also link to a .js file that someone else hosts online. Then src is a full web address, for example https://example.com/tool.js . This works like using an image from another website.</span></div>
+</section>
+<section class="card">
+<h2>三種寫法比一比<span class="en" lang="en">Comparing the three ways</span></h2>
+<div class="tw"><table><tr><th>寫法<span class="en" lang="en">Way</span></th><th>優點<span class="en" lang="en">Good points</span></th><th>缺點<span class="en" lang="en">Weak points</span></th><th>什麼時候用<span class="en" lang="en">When to use it</span></th></tr><tr><td>行內 Inline</td><td>最快，不用另外寫<span class="en" lang="en">Fastest, nothing extra to write</span></td><td>HTML 很亂，不能重複使用<span class="en" lang="en">Messy HTML, cannot be reused</span></td><td>只有一行的小測試<span class="en" lang="en">A one-line quick test</span></td></tr><tr><td>內部 Internal</td><td>一個檔案就完成<span class="en" lang="en">Everything in one file</span></td><td>只有這一頁能用<span class="en" lang="en">Only this page can use it</span></td><td>單頁的練習和作業<span class="en" lang="en">One-page practice and homework</span></td></tr><tr><td>外部 External</td><td>很多頁共用，最好維護<span class="en" lang="en">Shared by many pages, easiest to maintain</span></td><td>要多管理一個檔案<span class="en" lang="en">One more file to manage</span></td><td>正式的網站<span class="en" lang="en">Real websites</span></td></tr></table></div>
+</section>
+<section class="card">
+<h2>&lt;script&gt; 要放在哪裡？<span class="en" lang="en">Where should &lt;script&gt; go?</span></h2>
+<p>建議放在 &lt;/body&gt; 的前面，也就是網頁內容的最後面。瀏覽器是從上往下讀的，如果程式放在最上面，執行的時候按鈕和段落還沒出現，程式會找不到它們。<span class="en" lang="en">Put it just before &lt;/body&gt;, at the very end of the page content. The browser reads from top to bottom. If the script is at the top, the buttons and paragraphs do not exist yet when it runs, so the script cannot find them.</span></p>
+<div class="try"><div class="hd">✏️ 動手試試：試試看：把整段 &lt;script&gt; 搬到 &lt;p&gt; 的上面再按「執行」，主控台會出現錯誤。<span class="en" lang="en">Try it: Try this: move the whole &lt;script&gt; block above the &lt;p&gt; and press Run. An error appears in the console.</span></div><textarea class="ed" rows="6" spellcheck="false" aria-label="程式碼 Code">&lt;p id=&quot;demo&quot;&gt;原本的文字&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById(&quot;demo&quot;).innerHTML = &quot;找到了，文字換掉了！&quot;;
+&lt;/script&gt;</textarea><div class="bar"><button class="b" type="button" data-act="run">▶ 執行 <span class="en-i" lang="en">Run</span></button><button class="b alt" type="button" data-act="reset">還原 <span class="en-i" lang="en">Reset</span></button></div><div class="lab">網頁預覽 <span class="en-i" lang="en">Page preview</span></div><iframe class="pv" title="預覽 Preview"></iframe><div class="lab">主控台 console.log <span class="en-i" lang="en">Console</span></div><pre class="con" aria-live="polite"></pre></div>
+</section>
+<section class="card">
+<h2>常見錯誤<span class="en" lang="en">Common mistakes</span></h2>
+<p>錯誤一：同一個 &lt;script&gt; 又寫 src 又寫程式。有 src 的時候，標籤裡面的程式不會執行，要分成兩個 &lt;script&gt;。<span class="en" lang="en">Mistake 1: one &lt;script&gt; has both src and code inside it. When src is used, the code inside the tag does not run. Use two &lt;script&gt; tags.</span></p>
+<pre class="code" aria-label="HTML">&lt;!-- 錯誤 Wrong --&gt;
+&lt;script src=&quot;main.js&quot;&gt;
+  alert(&quot;Hello&quot;);
+&lt;/script&gt;
+
+&lt;!-- 正確 Correct --&gt;
+&lt;script src=&quot;main.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  alert(&quot;Hello&quot;);
+&lt;/script&gt;</pre>
+<p>錯誤二：在 .js 檔裡面寫了 &lt;script&gt; 標籤。<span class="en" lang="en">Mistake 2: writing &lt;script&gt; tags inside the .js file.</span></p>
+<pre class="code" aria-label="JavaScript">// 錯誤 Wrong：main.js 裡面不要寫 &lt;script&gt;
+&lt;script&gt;
+function sayHi() { }
+&lt;/script&gt;
+
+// 正確 Correct：main.js 裡面只寫 JavaScript
+function sayHi() { }</pre>
+<ul><li>錯誤三：檔名或路徑打錯，例如把 main.js 打成 mian.js。網頁不會顯示錯誤，只是按鈕沒有反應。按 F12 看 Console，會看到找不到檔案的訊息。<span class="en" lang="en">Mistake 3: a wrong file name or path, such as mian.js instead of main.js. The page shows no error; the button just does nothing. Press F12 and look at the Console to see a &quot;file not found&quot; message.</span></li><li>錯誤四：忘了寫結尾的 &lt;/script&gt;。&lt;script&gt; 一定要成對出現，就算裡面是空的也一樣。<span class="en" lang="en">Mistake 4: forgetting the closing &lt;/script&gt;. The &lt;script&gt; tag always needs a closing tag, even when it is empty.</span></li></ul>
+</section>
+<section class="card">
+<h2>重點整理<span class="en" lang="en">Summary</span></h2>
+<ul><li>行內：程式寫在 onclick 裡，只適合很短的程式。<span class="en" lang="en">Inline: code goes inside onclick. Only for very short code.</span></li><li>內部：程式寫在同一頁的 &lt;script&gt; 裡，適合單頁練習。<span class="en" lang="en">Internal: code goes inside &lt;script&gt; on the same page. Good for one-page practice.</span></li><li>外部：程式存成 .js 檔，用 &lt;script src=&quot;檔名&quot;&gt;&lt;/script&gt; 連進來，適合正式網站。<span class="en" lang="en">External: code is saved in a .js file and linked with &lt;script src=&quot;filename&quot;&gt;&lt;/script&gt;. Best for real websites.</span></li><li>&lt;script&gt; 建議放在 &lt;/body&gt; 前面。<span class="en" lang="en">Put &lt;script&gt; just before &lt;/body&gt;.</span></li><li>.js 檔裡面不要寫 &lt;script&gt; 標籤；有 src 的 &lt;script&gt; 裡面不要再寫程式。<span class="en" lang="en">Do not write &lt;script&gt; tags inside a .js file. Do not put code inside a &lt;script&gt; that has src.</span></li></ul>
+</section>
+<section class="card">
+<h2>小測驗<span class="en" lang="en">Quick quiz</span></h2>
+<div class="q" data-a="1"><div class="qt">1. 要把另外存的 main.js 連進網頁，哪一個寫法正確？<span class="en" lang="en">Which one correctly links a separate file called main.js?</span></div><button type="button" data-i="0">A. &lt;script href=&quot;main.js&quot;&gt;&lt;/script&gt;</button><button type="button" data-i="1">B. &lt;script src=&quot;main.js&quot;&gt;&lt;/script&gt;</button><button type="button" data-i="2">C. &lt;link src=&quot;main.js&quot;&gt;</button><button type="button" data-i="3">D. &lt;js src=&quot;main.js&quot;&gt;</button><div class="fb"><b class="r"></b><div class="x">連外部 JavaScript 用的是 &lt;script&gt; 標籤加上 src 屬性。<span class="en" lang="en">An external JavaScript file is linked with the &lt;script&gt; tag and the src attribute.</span></div></div></div>
+<div class="q" data-a="2"><div class="qt">2. 一個網站有 20 個網頁都要用同一段程式，用哪一種寫法最好？<span class="en" lang="en">A website has 20 pages that all need the same code. Which way is best?</span></div><button type="button" data-i="0">A. 行內 <span class="en-i" lang="en">Inline</span></button><button type="button" data-i="1">B. 內部 <span class="en-i" lang="en">Internal</span></button><button type="button" data-i="2">C. 外部 <span class="en-i" lang="en">External</span></button><button type="button" data-i="3">D. 三種都一樣 <span class="en-i" lang="en">All the same</span></button><div class="fb"><b class="r"></b><div class="x">外部檔案可以給很多頁共用，改一次全部更新。<span class="en" lang="en">An external file can be shared by many pages. Change it once and all pages update.</span></div></div></div>
+<div class="q" data-a="2"><div class="qt">3. &lt;script&gt; 建議放在網頁的哪裡？<span class="en" lang="en">Where is the best place for &lt;script&gt;?</span></div><button type="button" data-i="0">A. &lt;html&gt; 的上面 <span class="en-i" lang="en">Above &lt;html&gt;</span></button><button type="button" data-i="1">B. &lt;title&gt; 裡面 <span class="en-i" lang="en">Inside &lt;title&gt;</span></button><button type="button" data-i="2">C. &lt;/body&gt; 的前面 <span class="en-i" lang="en">Just before &lt;/body&gt;</span></button><button type="button" data-i="3">D. &lt;/html&gt; 的後面 <span class="en-i" lang="en">After &lt;/html&gt;</span></button><div class="fb"><b class="r"></b><div class="x">放在最後面，程式執行時網頁的元素都已經出現，才找得到它們。<span class="en" lang="en">At the end, all the page elements already exist when the code runs, so the code can find them.</span></div></div></div>
+</section>
+<div class="pn"><a href="js02_en.html">← 第 2 課 寫第一個程式：三種輸出方法<span class="en" lang="en">Lesson 2: Your First Program: Three Ways to Output</span></a><a class="next" href="js03_en.html">第 3 課 變數、函式與資料型態<span class="en" lang="en">Lesson 3: Variables, Functions and Data Types</span> →</a></div>
+</main>
+<footer>樹哥學習天地 · JavaScript 基礎課程 © 2026</footer>
+<script>
+function runTry(box){
+  var code=box.querySelector('textarea').value, con=box.querySelector('pre.con'), old=box.querySelector('iframe');
+  con.textContent='';
+  var f=document.createElement('iframe'); f.className='pv'; f.setAttribute('sandbox','allow-scripts allow-modals'); f.title='預覽 Preview';
+  var id='t'+Math.random().toString(36).slice(2);
+  var pre='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:"Microsoft JhengHei",sans-serif;font-size:17px;padding:10px;margin:0}button{font-size:16px;padding:8px 14px;margin:2px}</style><script>(function(){function s(k,a){parent.postMessage({id:"'+id+'",k:k,t:Array.prototype.map.call(a,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}console.log=function(){s("log",arguments)};console.error=function(){s("err",arguments)};window.onerror=function(m,u,l){s("err",["錯誤 Error: "+m+(l?"（第 "+l+" 行）":"")])}})();<\/script>';
+  f.srcdoc=pre+code; box.dataset.id=id; old.parentNode.replaceChild(f,old);
+}
+window.addEventListener('message',function(e){
+  var d=e.data; if(!d||!d.id) return;
+  var box=document.querySelector('.try[data-id="'+d.id+'"]'); if(!box) return;
+  var con=box.querySelector('pre.con'); con.textContent+=(d.k==='err'?'⚠ ':'')+d.t+'\n';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(b){var box=b.closest('.try');
+    if(b.dataset.act==='run') runTry(box);
+    if(b.dataset.act==='reset'){box.querySelector('textarea').value=box.dataset.src; runTry(box);} return;}
+  var o=e.target.closest('.q button'); if(o){var q=o.closest('.q'), ok=o.dataset.i===q.dataset.a;
+    q.querySelectorAll('button').forEach(function(x){x.classList.remove('ok','no')});
+    o.classList.add(ok?'ok':'no'); var fb=q.querySelector('.fb'); fb.classList.add('show');
+    fb.querySelector('.r').textContent=ok?'✔ 答對了！ Correct!':'✘ 再想想 Try again'; fb.querySelector('.x').style.display=ok?'':'none';}
+});
+document.querySelectorAll('.try').forEach(function(b){b.dataset.src=b.querySelector('textarea').value; if(!/alert\(/.test(b.dataset.src)) runTry(b);});
+</script>
+</body>
+</html>
