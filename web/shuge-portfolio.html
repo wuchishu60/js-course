@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樹哥的作品集 | 樹哥學習天地</title>
+<meta name="description" content="樹哥（吳季樹）的作品集：僑光科技大學網頁設計老師，製作 HTML、CSS、JavaScript、GitHub 與 AI 工具的中英對照教材，讓每個人都做得出自己的網頁。— 樹哥學習天地">
+<meta name="keywords" content="樹哥, 吳季樹, 樹哥學習天地, 樹哥學習平台, 樹哥教學平台, 網頁設計教學, 僑光科技大學, HTML CSS JavaScript 教學, AI 網頁設計">
+<meta name="author" content="樹哥">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/web/shuge-portfolio.html">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="樹哥的作品集 | 樹哥學習天地">
+<meta property="og:description" content="把網頁設計教到每個人都做得出來。HTML、CSS、JavaScript、GitHub 與 AI 工具的中英對照教材。">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/web/shuge-portfolio.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/web/images/shuge/shuge-portrait.jpg">
+<link rel="icon" href="images/shuge/shuge-portrait.jpg">
+<style>
+:root{--ink:#1a1a2e;--muted:#5d6475;--bg:#fafafa;--card:#fff;--line:#e6e8ee;--yellow:#f9d423;--yellow-soft:#fff6c9;--purple:#6c63ff;--teal:#0a9d8c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;font-size:17px;line-height:1.8}
+img{max-width:100%;height:auto;display:block}
+a{color:#3b35c9}
+.en{display:block;color:var(--muted);font-weight:400;font-size:1em}
+.en-i{color:var(--muted);font-weight:400;font-size:1em;margin-left:.35em}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:6px;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:var(--ink);text-decoration:none;min-height:44px}
+.logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.menu{margin-left:auto;display:flex;align-items:center;gap:2px;list-style:none;padding:0;margin-top:0;margin-bottom:0;flex-wrap:wrap;justify-content:flex-end}
+.menu a{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;line-height:1.3}
+.menu a:hover{background:#f1f2f6}
+.menu a.lang{border:1.5px solid var(--ink);margin-left:6px}
+.menu a.lang.on{background:var(--ink);color:#fff}
+.menu .en-i{margin:0}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:20px;color:var(--ink);cursor:pointer}
+/* hero */
+.hero{padding:120px 0 64px}
+.hero .wrap{display:flex;align-items:center;gap:56px}
+.hero-text{flex:1;min-width:0}
+.badge{display:inline-block;background:var(--yellow-soft);color:#7a5c00;font-weight:800;font-size:15px;padding:6px 16px;border-radius:999px;margin-bottom:18px}
+.badge .en-i{color:inherit}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.15;margin:0 0 14px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(135deg,#ff6b35,#6c63ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1en{font-size:clamp(38px,6.4vw,64px);line-height:1.15;font-weight:900;color:var(--muted);margin:-6px 0 14px}
+.sub{font-size:clamp(20px,2.6vw,24px);font-weight:800;margin:0 0 12px;line-height:1.5}
+.lead{color:var(--muted);margin:0 0 26px;max-width:34rem}
+.lead .en{margin-top:6px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:8px 26px;border-radius:12px;font-weight:800;text-decoration:none;line-height:1.3;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark .en-i{color:#c9cfdd}
+.btn.line{color:var(--ink);background:transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(26,26,46,.18)}
+.btn .en-i{margin:0}
+.hero-photo{flex:0 0 auto;position:relative;width:min(40vw,400px);aspect-ratio:1}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;border:8px solid #fff;box-shadow:0 20px 50px rgba(26,26,46,.18)}
+.hero-photo::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:3px dashed rgba(26,26,46,.18);animation:spin 40s linear infinite}
+.hero-photo::after{content:"";position:absolute;right:4%;bottom:6%;width:22%;aspect-ratio:1;border-radius:50%;background:var(--yellow);z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+section{padding:64px 0}
+.kicker{font-weight:800;color:var(--purple);letter-spacing:.04em;margin:0 0 4px}
+.kicker .en-i{color:inherit;opacity:.8}
+h2{font-size:clamp(28px,4.2vw,40px);line-height:1.25;margin:0 0 10px;font-weight:900}
+.intro{color:var(--muted);max-width:44rem;margin:0 0 28px}
+.stats{background:var(--ink);color:#fff;padding:28px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:center}
+.stats b{display:block;font-size:clamp(30px,5vw,44px);line-height:1.1;color:var(--yellow)}
+.stats .en-i,.stats .en{color:#c9cfdd}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+.about img{border-radius:20px;box-shadow:0 20px 50px rgba(26,26,46,.14);aspect-ratio:4/5;object-fit:cover;width:100%}
+.points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;padding:0;list-style:none}
+.points li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.points b{display:block;font-size:18px}
+.points span.d{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:22px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(26,26,46,.14)}
+.pcard .pic{height:150px;display:grid;place-items:center;font-size:58px}
+.pcard .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{margin:0;font-size:20px;line-height:1.35}
+.pcard p{margin:0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tags span{background:#f1f2f6;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700}
+.pcard a.go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--yellow);color:var(--ink);font-weight:800;text-decoration:none;padding:6px 14px;text-align:center}
+.pcard a.go .en-i{color:inherit;opacity:.8}
+.stage{position:relative;padding:0;color:#fff;background:#0d1b3d}
+.stage img{width:100%;height:min(70vh,560px);object-fit:cover;object-position:70% 30%}
+.stage .cap{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,16,40,.88) 0%,rgba(8,16,40,.6) 45%,rgba(8,16,40,0) 75%)}
+.stage blockquote{margin:0;max-width:30rem;font-size:clamp(22px,3.4vw,34px);font-weight:900;line-height:1.5}
+.stage .en{color:#d5dbea;font-weight:500;margin-top:10px}
+.stage cite{display:block;margin-top:14px;font-style:normal;font-size:17px;font-weight:700;color:var(--yellow)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gallery figcaption{padding:12px 16px 14px;font-weight:800}
+.gallery figcaption .d{display:block;font-weight:400;color:var(--muted)}
+.ai-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.ai-list div{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:14px;padding:14px 18px}
+.ai-list b{display:block;font-size:18px}
+.ai-list p{margin:4px 0 0;color:var(--muted)}
+.skills{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sgrid>div{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.sgrid h3{margin:0 0 10px;font-size:20px}
+.sgrid .tags span{background:#fff;border:1px solid var(--line);font-size:16px;padding:4px 12px}
+.contact{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;text-align:center}
+.contact .en,.contact .en-i{color:#c9cfdd}
+.contact h2{margin-bottom:8px}
+.contact p{max-width:38rem;margin:0 auto 24px}
+.contact .btns{justify-content:center}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.dark{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}.contact .btn.dark .en-i{color:inherit;opacity:.8}
+footer{background:#11111f;color:#aeb4c4;text-align:center;padding:24px 16px;font-size:15px}
+footer a{color:#fff}
+@media (max-width:900px){
+  .burger{display:inline-grid;place-items:center}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(0,0,0,.08);flex-direction:column;align-items:stretch;padding:10px 20px 16px;gap:4px}
+  .menu.open{display:flex}
+  .menu a{flex-direction:row;justify-content:flex-start;gap:8px;font-size:17px;min-height:48px}
+  .menu a.lang{margin-left:0;justify-content:center}
+  .hero{padding-top:100px}
+  .hero .wrap{flex-direction:column-reverse;text-align:center;gap:32px}
+  .hero-photo{width:min(70vw,300px)}
+  .lead{margin-left:auto;margin-right:auto}
+  .btns{justify-content:center}
+  .about .wrap{grid-template-columns:1fr;gap:28px}
+  .about img{aspect-ratio:4/3;object-position:50% 25%}
+  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:1fr 1fr}
+  .stage img{object-position:78% 30%}
+  .stage .cap{background:linear-gradient(0deg,rgba(8,16,40,.92) 0%,rgba(8,16,40,.55) 55%,rgba(8,16,40,.1) 100%);align-items:flex-end;padding-bottom:28px}
+}
+@media (max-width:560px){body{font-size:16px}section{padding:48px 0}.points{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.gallery img{aspect-ratio:1}.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="主選單 Main"><div class="wrap">
+  <a class="logo" href="#top"><img src="images/shuge/shuge-portrait.jpg" alt="">樹哥</a>
+  <button class="burger" id="burger" type="button" aria-label="選單 Menu" aria-expanded="false">☰</button>
+  <ul class="menu" id="menu">
+    <li><a href="#about">關於</a></li>
+    <li><a href="#work">課程作品</a></li>
+    <li><a href="#ai">AI 創作</a></li>
+    <li><a href="#skills">技能</a></li>
+    <li><a href="#contact">聯絡</a></li>
+    <li><a class="lang on" aria-current="page" href="../web/shuge-portfolio.html" lang="zh-Hant">中文</a></li>
+    <li><a class="lang" href="../web_en/shuge-portfolio.html">中英 EN</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-text">
+    <span class="badge">👋 歡迎來到樹哥的作品集</span>
+    <h1>Hi, 我是<em>樹哥</em></h1>
+    
+    <p class="sub">把網頁設計教到每個人都做得出來</p>
+    <p class="lead">我是吳季樹，在僑光科技大學教網頁設計。我把 HTML、CSS、JavaScript 和 AI 工具做成一步一步的教材，中文和英文對照，讓本地生和外籍生都能照著做出自己的網頁。</p>
+    <div class="btns">
+      <a class="btn dark" href="#work">看課程作品</a>
+      <a class="btn line" href="#contact">聯絡我</a>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="images/shuge/shuge-portrait.jpg" width="1000" height="800" alt="樹哥的形象照：戴眼鏡、穿深藍色西裝外套 Portrait of Shu-Ge in glasses and a navy blazer"></div>
+</div></header>
+
+<div class="stats" aria-label="課程數量 Course numbers"><div class="wrap">
+  <div><b>31</b>HTML 課程</div>
+  <div><b>36</b>CSS 課程</div>
+  <div><b>6</b>JavaScript 課程</div>
+  <div><b>100+</b>JS 專案練習指令</div>
+</div></div>
+
+<section class="about" id="about"><div class="wrap">
+  <img src="images/shuge/shuge-talk.jpg" width="800" height="1000" loading="lazy" alt="樹哥在書架前和學生討論 Shu-Ge talking with a student in front of bookshelves">
+  <div>
+    <p class="kicker">關於我</p>
+    <h2>我熱愛教學，更喜歡看學生做出自己的網站</h2>
+    <p>我相信每個人都有創造力。只要有好的引導和足夠的練習，沒有程式背景的人也能做出像樣的網頁。所以我的教材不要求背語法，而是讓學生先做出東西，再回頭理解為什麼。</p>
+    <ul class="points">
+      <li><b>🎯 簡單易懂</b><span class="d">用最白話的方式解釋複雜的概念</span></li>
+      <li><b>🛠️ 動手實作</b><span class="d">每個概念都搭配可以馬上做的練習</span></li>
+      <li><b>📈 循序漸進</b><span class="d">一頁只加一件事，從基礎走到進階</span></li>
+      <li><b>🌏 中英對照</b><span class="d">外籍生和本地生用同一份教材</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <p class="kicker">課程作品</p>
+  <h2>我做的教材，全部免費開放</h2>
+  <p class="intro">每一套都可以直接在瀏覽器打開，手機也能看。</p>
+  <div class="grid">
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#667eea,#764ba2)">🎨</div><div class="body">
+      <h3>CSS 課程 36 講</h3>
+      <p>左邊寫程式、右邊看結果，一頁只加一件事。每一講都有投影片和完成的範例檔。</p>
+      <div class="tags"><span>CSS</span><span>投影片</span><span>中英對照</span></div>
+      <a class="go" href="https://wuchishu60.github.io/css-course/" target="_blank" rel="noopener">打開課程</a></div></article>
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#f9d423,#ff6b35)">⚡</div><div class="body">
+      <h3>JavaScript 基礎課程</h3>
+      <p>每一課都有教學影片、可以直接修改並執行的練習區和小測驗，最後做出一個計數器。</p>
+      <div class="tags"><span>JavaScript</span><span>影片</span><span>線上練習</span></div>
+      <a class="go" href="https://wuchishu60.github.io/js-course/" target="_blank" rel="noopener">打開課程</a></div></article>
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#1a1a2e,#3a6ea5)">🐙</div><div class="body">
+      <h3>GitHub 新手教學</h3>
+      <p>六個單元的配音動畫，教學生把自己的網頁放上網路，變成一個可以分享的網址。</p>
+      <div class="tags"><span>GitHub Pages</span><span>教學動畫</span><span>中文與英文</span></div>
+      <a class="go" href="https://wuchishu60.github.io/github-guide/" target="_blank" rel="noopener">打開教學</a></div></article>
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#11998e,#38ef7d)">🧩</div><div class="body">
+      <h3>作品集實作課</h3>
+      <p>學生填入自己的名字和作品，指令自動產生，用 AI 一段一段做出自己的作品集。</p>
+      <div class="tags"><span>AI 指令</span><span>HTML</span><span>CSS</span></div>
+      <a class="go" href="portfolio-lesson.html">打開課程</a></div></article>
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#f093fb,#f5576c)">📚</div><div class="body">
+      <h3>作品集設計指令庫</h3>
+      <p>23 種作品集區塊的設計指令，從 Hero 到多頁網站，複製就能貼給 AI 使用。</p>
+      <div class="tags"><span>指令庫</span><span>懶人包</span></div>
+      <a class="go" href="portfolio-design-prompts.html">打開指令庫</a></div></article>
+    <article class="pcard"><div class="pic" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">🕹️</div><div class="body">
+      <h3>JavaScript 實戰專案</h3>
+      <p>數位時鐘、待辦清單、天氣查詢等 18 個附完整程式碼的專案，分入門、中級、進階三級。</p>
+      <div class="tags"><span>JavaScript</span><span>完整程式碼</span><span>API</span></div>
+      <a class="go" href="js-projects-learning.html">打開專案</a></div></article>
+  </div>
+</div></section>
+
+<section class="stage" aria-label="教學理念 Teaching belief">
+  <img src="images/shuge/shuge-stage.jpg" width="1400" height="788" loading="lazy" alt="樹哥拿著麥克風在台上分享 Shu-Ge speaking on stage with a microphone">
+  <div class="cap"><div class="wrap"><blockquote>學會的標準不是看得懂，是做得出來。<cite>樹哥</cite></blockquote></div></div>
+</section>
+
+<section id="ai"><div class="wrap">
+  <p class="kicker">AI 創作</p>
+  <h2>我把 AI 當成教學的夥伴</h2>
+  <p class="intro">我自己先玩過、踩過坑，再把做法整理成學生複製就能用的指令。</p>
+  <div class="gallery">
+    <figure><img src="images/shuge/shuge-campus.jpg" width="800" height="1000" loading="lazy" alt="樹哥在校園的樹蔭下，穿米色毛衣 Shu-Ge on campus under the trees in a beige sweater"><figcaption>校園裡的樹哥<span class="d">下課後最常出現的地方</span></figcaption></figure>
+    <figure><img src="images/shuge/shuge-cartoon.jpg" width="1000" height="1000" loading="lazy" alt="3D 卡通風格的樹哥，一手拿手機一手比讚 A 3D cartoon version of Shu-Ge holding a phone and giving a thumbs-up"><figcaption>卡通版樹哥<span class="d">用 AI 把自己變成動畫角色</span></figcaption></figure>
+    <figure><img src="images/shuge/shuge-style.jpg" width="806" height="1000" loading="lazy" alt="戴墨鏡、穿皮衣的樹哥造型照 Shu-Ge styled in sunglasses and a leather jacket"><figcaption>換個造型的樹哥<span class="d">AI 影像創作的課堂示範</span></figcaption></figure>
+  </div>
+  <div class="ai-list">
+    <div><b>🎵 用 AI 做音樂</b><p>帶學生用 Suno 寫歌詞、選曲風、做出自己的歌，還做了一首〈青年人之歌〉和它的 MV。</p></div>
+    <div><b>📝 用 AI 寫網站文案</b><p>把「開一家店要寫哪些文案」拆成訪談式的指令，學生回答問題就能得到整套文案。</p></div>
+    <div><b>🎬 用 AI 做教學動畫</b><p>GitHub 教學的六部配音動畫，從腳本、畫面到配音都是和 AI 一起完成的。</p></div>
+  </div>
+</div></section>
+
+<section class="skills" id="skills"><div class="wrap">
+  <p class="kicker">技能</p>
+  <h2>我會的，也是我教的</h2>
+  <div class="sgrid" style="margin-top:22px">
+    <div><h3>🌐 網頁技術</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>響應式設計</span><span>GitHub Pages</span></div></div>
+    <div><h3>🤖 AI 工具</h3><div class="tags"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Suno</span><span>NotebookLM</span></div></div>
+    <div><h3>🧑‍🏫 教學設計</h3><div class="tags"><span>中英對照教材</span><span>懶人包指令</span><span>教學動畫</span><span>線上測驗</span></div></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>一起讓更多人學會做網頁</h2>
+  <p>歡迎老師、學生和對教材有興趣的朋友和我交流。教材都放在 GitHub，可以直接使用。</p>
+  <!-- 想放 Email 的話，把下面這一行的註解拿掉，並換成自己的信箱：
+  <p><a class="btn dark" href="mailto:your-email@example.com">寫信給我</a></p> -->
+  <div class="btns">
+    <a class="btn dark" href="https://github.com/wuchishu60" target="_blank" rel="noopener">我的 GitHub</a>
+    <a class="btn line" href="https://suno.com/invite/@wuchishu" target="_blank" rel="noopener">一起玩 Suno</a>
+  </div>
+</div></section>
+
+<footer>© 2026 吳季樹（樹哥）· 樹哥學習天地 · <a href="#top">回到最上面</a></footer>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('menu');
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'}
+b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();
+</script>
+</body>
+</html>

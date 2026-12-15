@@ -758,6 +758,17 @@
 .langsw{position:fixed;right:16px;bottom:16px;z-index:3000;display:flex;background:#fff;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.15);overflow:hidden;font-family:inherit}
 .langsw a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:14px;font-weight:700;color:#1a1a2e;text-decoration:none}
 .langsw a.on{background:#1a1a2e;color:#fff}
+
+/* v2: 手機選單、鍵盤操作 */
+.main-content,#fullpage,#multipage{scroll-margin-top:90px}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;color:var(--text-dark);font-size:18px;cursor:pointer;align-items:center;justify-content:center}
+.card:focus-visible,.full-page-card:focus-visible,.variant-btn:focus-visible,.copy-btn:focus-visible,.close-btn:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--accent-purple);outline-offset:3px}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 20px 16px;background:var(--bg-secondary);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav-menu.open{display:flex}
+  .nav-menu .nav-link{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px}
+}
 </style>
 
   <meta name="description" content="收錄開發者、設計師作品集網頁的各種元件設計指令。從Hero區塊到專案卡片，一鍵複製，快速建立專業作品集。 — 樹哥學習天地">
@@ -778,6 +789,7 @@
             <div class="logo-icon">🎨</div>
             作品集設計指令庫
         </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="選單 Menu" aria-expanded="false">☰</button>
         <ul class="nav-menu">
             <li><a href="#components" class="nav-link active">元件庫</a></li>
             <li><a href="#fullpage" class="nav-link">完整頁面</a></li>
@@ -791,7 +803,7 @@
         <div class="hero-content">
             <div class="hero-text">
                 <div class="hero-badge">
-                    <i class="fas fa-sparkles"></i>
+                    <i class="fas fa-wand-magic-sparkles"></i>
                     專為作品集網頁設計
                 </div>
                 <h1 class="hero-title">
@@ -1253,11 +1265,11 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <h3 class="card-title">作品集 + 部落格（5頁）</h3>
+                        <h3 class="card-title">作品集 + 部落格（6頁）</h3>
                         <p class="card-desc">作品集基礎上加入部落格功能，分享技術文章</p>
                         <div class="card-tags">
                             <span class="tag">含部落格</span>
-                            <span class="tag">5 頁</span>
+                            <span class="tag">6 頁</span>
                         </div>
                     </div>
                 </div>
@@ -1280,7 +1292,7 @@
                     <span id="modalEmoji">👋</span>
                     <span id="modalTitle">元件名稱</span>
                 </div>
-                <button class="close-btn" onclick="closeModal()">
+                <button class="close-btn" onclick="closeModal()" aria-label="關閉 Close">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -1345,21 +1357,34 @@
 - 手機版變成上下排列（圖片在上）
 - 文字置中對齊
 
-請用 HTML + CSS 製作，不需要 JavaScript。` },
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` },
                     { icon: '🖼️', name: '背景大圖版', desc: '全幅背景圖', prompt: `請設計一個背景大圖的 Hero 區塊：
 
-【佈局】全螢幕背景圖 + 內容覆蓋在上方
+【佈局】
+- 全螢幕背景圖（高度 100vh，background-size: cover）
+- 內容覆蓋在背景圖上方，水平垂直置中
 
 【內容】
-- 半透明遮罩確保文字可讀
-- 內容置中顯示
-- 姓名、職稱、簡介、按鈕
+1. 姓名（大字體 48-64px）
+2. 職稱（20-24px）
+3. 一到兩行的自我介紹
+4. 兩個按鈕：「View Projects」（主要按鈕）、「Contact Me」（線框按鈕）
+
+【背景圖】
+- 先用漸層色塊或佔位圖片，並在註解標明要換成自己的照片
+- 加上半透明深色遮罩，確保白色文字清楚可讀
 
 【特效】
-- 背景圖輕微縮放動畫
-- 文字漸入動畫
+- 背景圖輕微縮放動畫（約 20 秒，慢慢放大）
+- 文字由下往上漸入
 
-適合有專業照片的設計師` }
+【響應式】
+- 手機版標題縮小到 32-36px
+- 按鈕改成上下排列
+
+適合有專業照片的設計師。
+
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` }
                 ]
             },
             'hero-typing': {
@@ -1394,7 +1419,7 @@
 - 社群連結圖標列
 - CTA 按鈕
 
-請用 HTML + CSS + JavaScript 製作。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'hero-minimal': {
@@ -1422,7 +1447,13 @@
 - 文字淡入
 - 箭頭上下浮動
 
-極度簡約，讓名字成為焦點` }
+【響應式】
+- 手機版名字縮小到 40-48px
+- 左右保留 20px 邊距
+
+極度簡約，讓名字成為焦點
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1454,7 +1485,7 @@
 - 768px 以下顯示漢堡選單
 - 選單從側邊滑入或下拉
 
-請用 HTML + CSS + JavaScript 製作。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'nav-transparent': {
@@ -1478,7 +1509,17 @@
 - 切換 CSS class
 - 使用 transition 平滑過渡
 
-適合有大圖或深色 Hero 區塊的作品集` }
+【導航內容】
+- 左側：Logo（文字）
+- 右側：Projects、About、Contact 三個連結
+- 下方放一個深色的 Hero 區塊和足夠長的內容，方便測試滾動效果
+
+【響應式】
+- 768px 以下顯示漢堡選單
+
+適合有大圖或深色 Hero 區塊的作品集
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1518,23 +1559,35 @@
 - GitHub：fab fa-github
 - Live：fas fa-external-link-alt 或 fas fa-globe
 
-請提供 6 張卡片的 HTML 結構。` },
-                    { icon: '📋', name: '白底資訊卡片', desc: '圖片+下方資訊', prompt: `請設計白底樣式的專案卡片：
+請提供 6 張卡片的 HTML 結構。
 
-【卡片結構】
-- 上方：專案截圖
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` },
+                    { icon: '📋', name: '白底資訊卡片', desc: '圖片+下方資訊', prompt: `請設計白底樣式的專案卡片區塊：
+
+【區塊標題】
+- 「Featured Projects」
+
+【卡片網格】
+- 使用 CSS Grid
+- 桌面 3 欄、平板 2 欄、手機 1 欄
+- 間距 20-25px
+
+【單張卡片結構】
+- 上方：專案截圖（高度約 180-200px，先用佔位色塊）
 - 下方白底區域：
   - 專案名稱
-  - 簡短描述
-  - 技術標籤
-  - 連結按鈕
+  - 簡短描述（2-3 行）
+  - 技術標籤（例如 HTML、CSS、JavaScript）
+  - 兩個連結按鈕：GitHub、Live Demo
 
 【樣式】
 - 白色背景
-- 圓角 + 陰影
-- hover 整張上移 + 陰影加深
+- 圓角 12-16px + 淡陰影
+- hover 時整張卡片上移 + 陰影加深
 
-更適合需要詳細說明的專案` }
+請提供 6 張卡片。更適合需要詳細說明的專案。
+
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` }
                 ]
             },
             'project-hover': {
@@ -1560,7 +1613,9 @@
 【程式碼重點】
 - overflow: hidden 裁切
 - position: relative/absolute
-- 偽元素或獨立 div 做 overlay` }
+- 偽元素或獨立 div 做 overlay
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'project-featured': {
@@ -1586,7 +1641,12 @@
 - 圖片可加入瀏覽器框架裝飾
 - 背景可加入淡色區塊
 
-適合展示 2-3 個重點專案` }
+【響應式】
+- 手機版改成上下排列：圖片在上、文字在下
+
+適合展示 2-3 個重點專案
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'project-filter': {
@@ -1616,7 +1676,9 @@
 
 【卡片】
 - 使用前面設計的專案卡片樣式
-- 加入 data-category="web" 等屬性` }
+- 加入 data-category="web" 等屬性
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1653,7 +1715,9 @@
 
 【佈局選項】
 - 單欄全寬
-- 或雙欄並排` }
+- 或雙欄並排
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'skill-icons': {
@@ -1685,7 +1749,9 @@
 - 顯示更多資訊
 
 【技能範例】
-HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
+HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'skill-cards': {
@@ -1720,7 +1786,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 技能標籤列表
 - 不同分類可用不同顏色
 
-四張卡片網格排列` }
+四張卡片網格排列
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1751,7 +1819,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 【設計】
 - 背景可用淺色區分
 - 照片加入邊框或陰影裝飾
-- 文字行高舒適、易讀` }
+- 文字行高舒適、易讀
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'contact-section': {
@@ -1783,7 +1853,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 【表單樣式】
 - 輸入框圓角、淡邊框
 - focus 時邊框變色
-- 按鈕使用主題色` }
+- 按鈕使用主題色
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'footer-social': {
@@ -1800,7 +1872,7 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
    - Twitter
    - Dribbble（設計師）
    - Instagram（可選）
-3. 版權聲明：© 2024 Your Name. All rights reserved.
+3. 版權聲明：© [今年年份] Your Name. All rights reserved.
 
 【社群圖標樣式】
 - 使用 SVG 或 Font Awesome
@@ -1812,7 +1884,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 內容置中
 - 簡約不複雜
 
-參考 CommunityPro portfolio 的頁尾設計` }
+參考 CommunityPro portfolio 的頁尾設計
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1876,7 +1950,7 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 按鈕 hover 效果
 - 卡片 hover 效果
 
-請用 HTML + CSS + JavaScript 製作單一檔案。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-designer': {
@@ -1921,7 +1995,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 大型 CTA 區塊
 - 「Let's work together」
 
-作品圖片是重點，文字精簡` }
+作品圖片是重點，文字精簡
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-minimal': {
@@ -1961,7 +2037,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 
 【字體】
 - 選用優雅的字體
-- 字重變化產生層次` }
+- 字重變化產生層次
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-creative': {
@@ -1995,7 +2073,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - CSS 進階效果
 - Canvas 或 WebGL（可選）
 
-展現你的創意和技術能力` }
+展現你的創意和技術能力
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案。` }
                 ]
             },
             'full-dark': {
@@ -2025,7 +2105,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 卡片邊框發光
 - 按鈕發光 hover
 
-適合開發者、科技領域` }
+適合開發者、科技領域
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-freelancer': {
@@ -2070,7 +2152,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 聯絡按鈕
 
 7️⃣ 聯絡表單
-- 姓名、Email、專案描述、預算範圍` }
+- 姓名、Email、專案描述、預算範圍
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -2123,19 +2207,26 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 聯絡表單
 - 社群連結
 
-請為每個頁面生成獨立的 HTML 檔案。` }
+請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。` }
                 ]
             },
             'multi-portfolio-blog': {
                 emoji: '📝',
-                title: '作品集 + 部落格（5頁）',
+                title: '作品集 + 部落格（6頁）',
                 variants: [
-                    { icon: '✍️', name: '含部落格功能', desc: '分享技術文章', prompt: `請設計一套含部落格的作品集網站，包含 5 個頁面：
+                    { icon: '✍️', name: '含部落格功能', desc: '分享技術文章', prompt: `請設計一套含部落格的作品集網站，包含 6 個頁面：
 
-【基礎架構】
-同「完整作品集網站（4頁）」
+【共用元素】
+- 統一的導航欄（含 Blog 連結）和頁尾
+- 一致的設計風格、響應式設計
 
-【新增：部落格功能】
+【基本的 4 個頁面】
+📄 第 1 頁：首頁 (index.html)：Hero、精選作品、技能概覽、聯絡邀請
+📄 第 2 頁：作品列表 (works.html)：分類篩選 + 作品卡片網格
+📄 第 3 頁：作品詳情 (work-detail.html)：大圖、專案資訊、描述、連結
+📄 第 4 頁：關於/聯絡 (about.html)：自我介紹、經歷、技能、聯絡表單
+
+【新增：部落格的 2 個頁面】
 
 📄 第 5 頁：部落格列表 (blog.html)
 ─────────────────────
@@ -2154,10 +2245,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 分享按鈕
 - 相關文章推薦
 
-【導航更新】
-- 加入 Blog 連結
+適合想分享技術文章的開發者
 
-適合想分享技術文章的開發者` }
+請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。` }
                 ]
             }
         };
@@ -2213,15 +2303,23 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 
         function copyPrompt() {
             const text = document.getElementById('promptText').textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = document.querySelector('.copy-btn');
+            const btn = document.querySelector('.copy-btn');
+            const done = () => {
                 btn.classList.add('copied');
                 btn.innerHTML = '<i class="fas fa-check"></i> 已複製！';
                 setTimeout(() => {
                     btn.classList.remove('copied');
                     btn.innerHTML = '<i class="fas fa-copy"></i> 複製指令';
                 }, 2000);
-            });
+            };
+            const fallback = () => {
+                const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { if (document.execCommand('copy')) done(); } catch (e) {}
+                ta.remove();
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+            else fallback();
         }
 
         // 導航滾動效果
@@ -2232,6 +2330,20 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
             } else {
                 navbar.classList.remove('scrolled');
             }
+        });
+
+
+        // v2: 手機選單
+        (function () {
+            const t = document.getElementById('navToggle'), m = document.querySelector('.nav-menu');
+            const set = o => { m.classList.toggle('open', o); t.setAttribute('aria-expanded', o); t.innerHTML = o ? '✕' : '☰'; };
+            t.addEventListener('click', () => set(!m.classList.contains('open')));
+            m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+        })();
+        // v2: 卡片可用鍵盤操作（Tab 選取，Enter 或空白鍵開啟）
+        document.querySelectorAll('.card, .full-page-card').forEach(c => {
+            c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+            c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
         });
 
         // ESC 關閉 Modal

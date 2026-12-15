@@ -767,13 +767,26 @@
 .card-title .new-badge{margin-top:3px;white-space:nowrap}
 .hero-en{font-size:30px;font-weight:700;line-height:1.3;margin:-6px 0 20px;background:linear-gradient(135deg,var(--accent-orange),var(--accent-purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .nav-menu{gap:6px}.nav-link{display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;padding:6px 14px}
-.nav-link .en-i{margin:0;font-size:.8em}.nav-link.btn-primary i{display:none}
-.logo .bt{line-height:1.2}.logo .en{font-size:.62em;font-weight:500}
+.nav-link .en-i{margin:0;font-size:1em}.nav-link.btn-primary i{display:none}
+.logo .bt{line-height:1.2}.logo .en{font-size:1em;font-weight:500}
 .copy-btn .en-i,.nav-link .en-i,.btn .en-i{opacity:.85}
 .prompt-box.en-box{background:#1e293b}
 .prompt-box .prompt-text{padding-top:44px}
 .preview-tag .en-i,.tag .en-i,.new-badge .en-i{margin-left:.25em}
 @media (max-width:900px){.hero-en{font-size:22px}}
+
+/* v2: 手機選單、鍵盤操作 */
+.main-content,#fullpage,#multipage{scroll-margin-top:90px}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:#fff;color:var(--text-dark);font-size:18px;cursor:pointer;align-items:center;justify-content:center}
+.card:focus-visible,.full-page-card:focus-visible,.variant-btn:focus-visible,.copy-btn:focus-visible,.close-btn:focus-visible,.nav-toggle:focus-visible{outline:3px solid var(--accent-purple);outline-offset:3px}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 20px 16px;background:var(--bg-secondary);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+  .nav-menu.open{display:flex}
+  .nav-menu .nav-link{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px}
+}
+@media (min-width:769px){.navbar{height:auto;min-height:70px;padding-top:8px;padding-bottom:8px;gap:16px}.nav-menu{flex-wrap:wrap;justify-content:flex-end;gap:4px}.nav-link{padding:8px 12px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3}.logo{font-size:17px}}
+@media (min-width:769px) and (max-width:1000px){.hero{padding-top:170px}}
 </style>
 
   <meta name="description" content="收錄開發者、設計師作品集網頁的各種元件設計指令。從Hero區塊到專案卡片，一鍵複製，快速建立專業作品集。 — 樹哥學習天地">
@@ -794,6 +807,7 @@
             <div class="logo-icon">🎨</div>
             <span class="bt">作品集設計指令庫<span class="en">Portfolio Design Prompts</span></span>
         </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="選單 Menu" aria-expanded="false">☰</button>
         <ul class="nav-menu">
             <li><a href="#components" class="nav-link active">元件庫 <span class="en-i">Components</span></a></li>
             <li><a href="#fullpage" class="nav-link">完整頁面 <span class="en-i">Full Pages</span></a></li>
@@ -807,7 +821,7 @@
         <div class="hero-content">
             <div class="hero-text">
                 <div class="hero-badge">
-                    <i class="fas fa-sparkles"></i>
+                    <i class="fas fa-wand-magic-sparkles"></i>
                     專為作品集網頁設計 <span class="en-i">Made for portfolio websites</span>
                 </div>
                 <h1 class="hero-title">
@@ -1270,11 +1284,11 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <h3 class="card-title"><span class="bt">作品集 + 部落格（5頁）<span class="en">Portfolio + Blog (5 pages)</span></span></h3>
+                        <h3 class="card-title"><span class="bt">作品集 + 部落格（6頁）<span class="en">Portfolio + Blog (6 pages)</span></span></h3>
                         <p class="card-desc">作品集基礎上加入部落格功能，分享技術文章<span class="en">A portfolio plus a blog for sharing tech articles</span></p>
                         <div class="card-tags">
                             <span class="tag">含部落格 <span class="en-i">With blog</span></span>
-                            <span class="tag">5 頁 <span class="en-i">5 pages</span></span>
+                            <span class="tag">6 頁 <span class="en-i">6 pages</span></span>
                         </div>
                     </div>
                 </div>
@@ -1297,7 +1311,7 @@
                     <span id="modalEmoji">👋</span>
                     <span id="modalTitle">元件名稱</span>
                 </div>
-                <button class="close-btn" onclick="closeModal()">
+                <button class="close-btn" onclick="closeModal()" aria-label="關閉 Close">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -1333,7 +1347,7 @@
 
     <script>
         // 英文對照 English lookup
-        const EN = {"簡約社群連結": "Simple Social Links", "滾動變色": "Color Change on Scroll", "設計師作品集": "Designer Portfolio", "社群連結頁尾": "Social Links Footer", "分類展示": "Category Display", "展示多個身份": "Show multiple roles", "專案卡片網格": "Project Card Grid", "圖片+下方資訊": "Image + Info Below", "懸停揭示卡片": "Hover Reveal Card", "圖文並排": "Side-by-Side Image & Text", "表單+資訊": "Form + Info", "黑底白字": "White on Black", "精選專案大卡片": "Featured Project Large Card", "白底資訊卡片": "White Info Card", "經典簡約": "Classic Minimal", "簡約導航欄": "Simple Navigation Bar", "技能進度條": "Skill Progress Bars", "關於我區塊": "About Me Section", "4 頁完整架構": "Full 4-page structure", "技能分類卡片": "Skill Category Cards", "含部落格功能": "With blog features", "視覺導向版": "Visual-Focused", "極簡全螢幕 Hero": "Minimal Fullscreen Hero", "極簡白": "Minimal White", "打字機效果 Hero": "Typewriter Effect Hero", "圖片背景卡片": "Image Background Card", "Overlay 揭示": "Overlay Reveal", "可篩選專案區": "Filterable Projects Section", "社群圖標列": "Social Icon Row", "條狀顯示熟練度": "Bars show proficiency", "技能圖標牆": "Skill Icon Wall", "按領域分組": "Grouped by Field", "深色主題作品集": "Dark Theme Portfolio", "點擊分類篩選": "Click a category to filter", "專業多頁網站": "Professional Multi-Page Site", "技術 Logo 展示": "Tech Logo Showcase", "白色背景版": "White Background", "左右交錯排列": "Alternating Left/Right", "暗黑科技風": "Dark Tech Style", "自由工作者作品集": "Freelancer Portfolio", "重點專案突顯": "Highlight Key Projects", "全幅背景圖": "Full-Width Background Image", "極簡風作品集": "Minimalist Portfolio", "水平進度條": "Horizontal Progress Bar", "左文右圖": "Text Left, Image Right", "開發者作品集": "Developer Portfolio", "完整聯絡方式": "Full Contact Info", "完整單頁版": "Full Single Page", "創意風作品集": "Creative Portfolio", "多重身份輪播": "Multi-Role Carousel", "背景大圖版": "Large Background Image", "強調作品視覺": "Emphasize visual work", "個人介紹 Hero": "Personal Intro Hero", "經典佈局": "Classic Layout", "截圖當背景": "Screenshot as Background", "強調轉換": "Conversion-focused", "大膽創意版": "Bold Creative", "完整作品集網站（4頁）": "Full Portfolio Site (4 pages)", "作品集 + 部落格（5頁）": "Portfolio + Blog (5 pages)", "照片+詳細介紹": "Photo + Detailed Bio", "分享技術文章": "Share tech articles", "深色極簡": "Dark Minimal", "圖標網格": "Icon Grid", "聯絡區塊": "Contact Section", "透明/滾動變色導航": "Transparent / Scroll Color-Change Nav", "初始透明": "Initially Transparent", "Less is more": "Less is more", "展現個人風格": "Show your personal style", "科技深色版": "Dark Tech", "一頁式作品集": "One-Page Portfolio", "滑入顯示資訊": "Slide-In Info", "接案導向版": "Freelance-Focused", "標籤篩選": "Tag Filter", "請設計一個作品集的個人介紹 Hero 區塊：\n\n【佈局】左側文字、右側頭像（Flexbox 左右排列）\n\n【左側內容】\n1. 小標籤：「👋 歡迎來到我的作品集」（帶背景色的 badge）\n2. 主標題：「Hi, I'm [名字]」（大字體 48-56px）\n3. 副標題：「Building digital products, brands, and experience.」\n4. 職稱描述：「A Frontend Developer and Visual Designer with experience in web design, brand identity and product design.」（約 20-30 字）\n5. 兩個按鈕：\n   - 「Connect With Me」（主要按鈕，深色背景）\n   - 「View Projects」（次要按鈕，線框樣式）\n\n【右側內容】\n- 大型圓形頭像區域\n- 可放照片或插圖\n- 加入裝飾元素（虛線圓圈、小圖標等）\n\n【設計風格】\n- 背景：淺色（#fafafa）\n- 主色：深藍黑色（#1a1a2e）\n- 強調色：黃色（#f9d423）\n- 字體清晰、層次分明\n\n【響應式】\n- 手機版變成上下排列（圖片在上）\n- 文字置中對齊\n\n請用 HTML + CSS 製作，不需要 JavaScript。": "Please design a personal intro Hero section for a portfolio:\n\n[Layout] Text on the left, avatar on the right (Flexbox, side by side)\n\n[Left side]\n1. Small label: \"👋 Welcome to my portfolio\" (a badge with a background color)\n2. Main heading: \"Hi, I'm [Name]\" (large, 48-56px)\n3. Subheading: \"Building digital products, brands, and experience.\"\n4. Job description: \"A Frontend Developer and Visual Designer with experience in web design, brand identity and product design.\" (about 20-30 words)\n5. Two buttons:\n   - \"Connect With Me\" (primary button, dark background)\n   - \"View Projects\" (secondary button, outline style)\n\n[Right side]\n- A large circular avatar area\n- Can hold a photo or an illustration\n- Add decorative elements (dashed circles, small icons, etc.)\n\n[Design style]\n- Background: light (#fafafa)\n- Main color: dark navy (#1a1a2e)\n- Accent color: yellow (#f9d423)\n- Clear fonts with a strong hierarchy\n\n[Responsive]\n- On mobile, stack vertically (image on top)\n- Center the text\n\nPlease build it with HTML + CSS; no JavaScript needed.", "請設計一個背景大圖的 Hero 區塊：\n\n【佈局】全螢幕背景圖 + 內容覆蓋在上方\n\n【內容】\n- 半透明遮罩確保文字可讀\n- 內容置中顯示\n- 姓名、職稱、簡介、按鈕\n\n【特效】\n- 背景圖輕微縮放動畫\n- 文字漸入動畫\n\n適合有專業照片的設計師": "Please design a Hero section with a large background image:\n\n[Layout] Fullscreen background image + content overlaid on top\n\n[Content]\n- Semi-transparent overlay to keep text readable\n- Centered content\n- Name, job title, bio, buttons\n\n[Effects]\n- Subtle zoom animation on the background image\n- Text fade-in animation\n\nIdeal for designers with professional photos", "請設計一個有打字機效果的 Hero 區塊：\n\n【內容結構】\n- 「Hi, I'm [名字]」（靜態）\n- 「I'm a [角色]」（打字機動態切換）\n\n【打字機輪播內容】\n1. Frontend Developer\n2. UI/UX Designer  \n3. Creative Coder\n4. Problem Solver\n\n【打字機效果】\n1. 逐字打出文字\n2. 停留 2 秒\n3. 逐字刪除\n4. 切換到下一個身份\n5. 無限循環\n\n【游標效果】\n- 文字後方有閃爍的游標 |\n- 使用 CSS animation 製作\n\n【其他元素】\n- 簡短介紹文字\n- 社群連結圖標列\n- CTA 按鈕\n\n請用 HTML + CSS + JavaScript 製作。": "Please design a Hero section with a typewriter effect:\n\n[Content]\n- \"Hi, I'm [Name]\" (static)\n- \"I'm a [role]\" (switches with the typewriter effect)\n\n[Roles to rotate]\n1. Frontend Developer\n2. UI/UX Designer\n3. Creative Coder\n4. Problem Solver\n\n[Typewriter effect]\n1. Type the text letter by letter\n2. Pause for 2 seconds\n3. Delete it letter by letter\n4. Switch to the next role\n5. Loop forever\n\n[Cursor]\n- A blinking cursor | after the text\n- Made with CSS animation\n\n[Other elements]\n- A short introduction\n- A row of social media icons\n- CTA buttons\n\nPlease build it with HTML + CSS + JavaScript.", "請設計一個極簡風格的全螢幕 Hero：\n\n【佈局】\n- 高度 100vh\n- 內容完全置中\n- 大量留白\n\n【內容】\n- 名字（超大字體 72-96px）\n- 一句話定位（18-20px）\n- 向下滾動的箭頭提示\n\n【設計】\n- 背景：純黑 #0a0a0a\n- 文字：白色\n- 字體：粗體、現代感\n\n【動畫】\n- 文字淡入\n- 箭頭上下浮動\n\n極度簡約，讓名字成為焦點": "Please design a minimal fullscreen Hero:\n\n[Layout]\n- Height 100vh\n- Content perfectly centered\n- Lots of white space\n\n[Content]\n- Name (huge font, 72-96px)\n- A one-line tagline (18-20px)\n- A scroll-down arrow\n\n[Design]\n- Background: pure black #0a0a0a\n- Text: white\n- Font: bold and modern\n\n[Animation]\n- Text fades in\n- Arrow floats up and down\n\nKeep it extremely simple and let the name be the focus", "請設計一個簡約的作品集導航欄：\n\n【結構】\n- 固定在頂部（position: fixed）\n- 高度約 60-70px\n- 左側：Logo（文字或圖片）\n- 右側：導航連結\n\n【導航連結】\n- PROJECTS（專案）\n- ABOUT（關於）\n- CONTACT（聯絡）\n- RESUME（履歷）← 這個做成按鈕樣式，帶箭頭圖標\n\n【樣式】\n- 背景：白色\n- 底部細線或陰影\n- 連結 hover 效果\n\n【響應式】\n- 768px 以下顯示漢堡選單\n- 選單從側邊滑入或下拉\n\n請用 HTML + CSS + JavaScript 製作。": "Please design a simple portfolio navigation bar:\n\n[Structure]\n- Fixed to the top (position: fixed)\n- About 60-70px tall\n- Left: logo (text or image)\n- Right: navigation links\n\n[Navigation links]\n- PROJECTS\n- ABOUT\n- CONTACT\n- RESUME ← styled as a button with an arrow icon\n\n[Style]\n- Background: white\n- A thin bottom line or shadow\n- Hover effect on links\n\n[Responsive]\n- Show a hamburger menu below 768px\n- The menu slides in from the side or drops down\n\nPlease build it with HTML + CSS + JavaScript.", "請設計一個滾動變色的導航欄：\n\n【初始狀態】（頁面頂部）\n- 背景完全透明\n- 文字白色（適合深色 Hero 背景）\n- 無陰影\n\n【滾動後狀態】（滾動超過 100px）\n- 背景變白色\n- 文字變深色\n- 加入陰影\n\n【實作方式】\n- JavaScript 監聽 scroll 事件\n- 切換 CSS class\n- 使用 transition 平滑過渡\n\n適合有大圖或深色 Hero 區塊的作品集": "Please design a navigation bar that changes color on scroll:\n\n[Initial state] (top of the page)\n- Fully transparent background\n- White text (works on a dark Hero background)\n- No shadow\n\n[After scrolling] (more than 100px)\n- Background turns white\n- Text turns dark\n- Add a shadow\n\n[How to build it]\n- Listen for the scroll event in JavaScript\n- Toggle a CSS class\n- Use transition for a smooth change\n\nIdeal for portfolios with a large image or a dark Hero section", "請設計作品集的專案卡片網格區塊：\n\n【區塊標題】\n- 「Check out some of my work」或「Featured Projects」\n- 可加入「查看全部」連結\n\n【卡片網格】\n- 使用 CSS Grid\n- 桌面 3 欄、平板 2 欄、手機 1 欄\n- 間距 20-25px\n\n【單張卡片結構】\n- 整張卡片是專案截圖背景\n- 右上角懸浮：GitHub 圖標 + Live 圖標\n- 左下角懸浮：專案名稱 + 技術標籤\n\n【卡片樣式】\n- 高度約 250-300px\n- 圓角 12-16px\n- 預設狀態圖標和文字半透明\n- hover 時完全顯示 + 圖片微放大\n\n【技術標籤範例】\n- React, Redux, SASS\n- Node.js, MongoDB\n- Figma, Photoshop\n\n【連結圖標】\n- GitHub：fab fa-github\n- Live：fas fa-external-link-alt 或 fas fa-globe\n\n請提供 6 張卡片的 HTML 結構。": "Please design a project card grid section for a portfolio:\n\n[Section title]\n- \"Check out some of my work\" or \"Featured Projects\"\n- You may add a \"View all\" link\n\n[Card grid]\n- Use CSS Grid\n- 3 columns on desktop, 2 on tablet, 1 on mobile\n- 20-25px gap\n\n[Each card]\n- The whole card uses the project screenshot as its background\n- Top right: GitHub icon + Live icon\n- Bottom left: project name + tech tags\n\n[Card style]\n- About 250-300px tall\n- 12-16px rounded corners\n- Icons and text semi-transparent by default\n- Fully visible on hover, with the image zooming in slightly\n\n[Example tech tags]\n- React, Redux, SASS\n- Node.js, MongoDB\n- Figma, Photoshop\n\n[Link icons]\n- GitHub: fab fa-github\n- Live: fas fa-external-link-alt or fas fa-globe\n\nPlease provide the HTML for 6 cards.", "請設計白底樣式的專案卡片：\n\n【卡片結構】\n- 上方：專案截圖\n- 下方白底區域：\n  - 專案名稱\n  - 簡短描述\n  - 技術標籤\n  - 連結按鈕\n\n【樣式】\n- 白色背景\n- 圓角 + 陰影\n- hover 整張上移 + 陰影加深\n\n更適合需要詳細說明的專案": "Please design white-background project cards:\n\n[Card Structure]\n- Top: project screenshot\n- Bottom white area:\n  - Project name\n  - Short description\n  - Tech tags\n  - Link buttons\n\n[Style]\n- White background\n- Rounded corners + shadow\n- On hover, the whole card lifts + deeper shadow\n\nBetter suited for projects that need detailed descriptions", "請設計懸停揭示效果的專案卡片：\n\n【預設狀態】\n- 只顯示專案截圖\n- 乾淨、視覺導向\n\n【Hover 狀態】\n- 暗色 overlay 從底部滑入\n- 顯示：專案名稱、描述、技術、連結按鈕\n- 圖片輕微放大\n\n【動畫】\n- overlay 使用 transform: translateY\n- 過渡時間 0.3-0.4s\n- ease-out 緩動函數\n\n【程式碼重點】\n- overflow: hidden 裁切\n- position: relative/absolute\n- 偽元素或獨立 div 做 overlay": "Please design project cards with a hover reveal effect:\n\n[Default state]\n- Show only the project screenshot\n- Clean and visual\n\n[Hover state]\n- A dark overlay slides up from the bottom\n- Shows: project name, description, tech and link buttons\n- The image zooms in slightly\n\n[Animation]\n- Use transform: translateY for the overlay\n- 0.3-0.4s transition\n- ease-out timing function\n\n[Code tips]\n- overflow: hidden to clip\n- position: relative/absolute\n- Use a pseudo-element or a separate div for the overlay", "請設計精選專案的大卡片展示：\n\n【佈局】\n- 一個專案佔整行\n- 左圖右文 / 右圖左文 交錯排列\n- 圖片區域較大（約 60%）\n\n【內容】\n- 大型專案截圖（帶陰影和裝飾）\n- 專案名稱（大標題）\n- 詳細描述（2-3 段）\n- 技術標籤列表\n- 多個連結：GitHub、Live Demo、Case Study\n\n【設計】\n- 留白充足\n- 圖片可加入瀏覽器框架裝飾\n- 背景可加入淡色區塊\n\n適合展示 2-3 個重點專案": "Please design large feature cards for key projects:\n\n[Layout]\n- Each project takes a full row\n- Alternate image-left/text-right and image-right/text-left\n- The image area is larger (about 60%)\n\n[Content]\n- A large project screenshot (with shadow and decoration)\n- Project name (large heading)\n- Detailed description (2-3 paragraphs)\n- A list of tech tags\n- Several links: GitHub, Live Demo, Case Study\n\n[Design]\n- Plenty of white space\n- Images can sit in a browser-window frame\n- Light-colored background blocks are optional\n\nIdeal for showing 2-3 key projects", "請設計可篩選的專案展示區：\n\n【篩選按鈕列】\n- All（全部）← 預設選中\n- Web（網站）\n- App（應用）\n- Design（設計）\n- Other（其他）\n\n【篩選按鈕樣式】\n- 橫向排列\n- 選中狀態：深色背景\n- 未選中：透明背景\n- hover 效果\n\n【篩選邏輯】\n- 每張卡片有 data-category 屬性\n- 點擊按鈕篩選對應類別\n- 使用淡入淡出動畫\n- 可用 CSS 或 JavaScript 實現\n\n【卡片】\n- 使用前面設計的專案卡片樣式\n- 加入 data-category=\"web\" 等屬性": "Please design a filterable project section:\n\n[Filter buttons]\n- All ← selected by default\n- Web\n- App\n- Design\n- Other\n\n[Button style]\n- In one horizontal row\n- Selected: dark background\n- Not selected: transparent background\n- Hover effect\n\n[Filter logic]\n- Each card has a data-category attribute\n- Clicking a button shows that category\n- Use a fade in/out animation\n- Can be done with CSS or JavaScript\n\n[Cards]\n- Use the project card style designed earlier\n- Add attributes such as data-category=\"web\"", "請設計技能進度條展示區：\n\n【結構】\n每個技能項目包含：\n- 技能名稱（左）\n- 百分比數字（右）\n- 進度條\n\n【技能範例】\n- HTML/CSS - 95%\n- JavaScript - 90%\n- React - 85%\n- Node.js - 75%\n- UI/UX Design - 80%\n\n【進度條樣式】\n- 背景：淺灰色軌道\n- 填充：漸層色或主題色\n- 圓角設計\n- 高度約 8-12px\n\n【動畫效果】\n- 頁面載入時進度條從 0 填充到目標值\n- 使用 CSS animation 或 JavaScript\n- 可加入數字跳動效果\n\n【佈局選項】\n- 單欄全寬\n- 或雙欄並排": "Please design a skill progress bar section:\n\n[Structure]\nEach skill includes:\n- Skill name (left)\n- Percentage (right)\n- Progress bar\n\n[Example skills]\n- HTML/CSS - 95%\n- JavaScript - 90%\n- React - 85%\n- Node.js - 75%\n- UI/UX Design - 80%\n\n[Progress bar style]\n- Background: light gray track\n- Fill: gradient or theme color\n- Rounded corners\n- About 8-12px tall\n\n[Animation]\n- When the page loads, bars fill from 0 to their value\n- Use CSS animation or JavaScript\n- Optional counting-up numbers\n\n[Layout options]\n- One full-width column\n- Or two columns side by side", "請設計技能圖標牆：\n\n【佈局】\n- 網格排列\n- 每個圖標間距適當\n- 響應式調整欄數\n\n【單個技能項目】\n- 技術 Logo/圖標\n- 技能名稱（圖標下方）\n- 可選：熟練度指示\n\n【圖標來源建議】\n- Devicon（devicon.dev）\n- Simple Icons\n- Font Awesome\n- 或使用 SVG\n\n【Hover 效果】\n- 放大\n- 顏色變化\n- 加入陰影\n- 顯示更多資訊\n\n【技能範例】\nHTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop": "Please design a skill icon wall:\n\n[Layout]\n- Grid arrangement\n- Even spacing between icons\n- Number of columns adjusts to the screen\n\n[Each skill]\n- Tech logo/icon\n- Skill name (below the icon)\n- Optional: skill level\n\n[Suggested icon sources]\n- Devicon (devicon.dev)\n- Simple Icons\n- Font Awesome\n- Or SVG\n\n[Hover effect]\n- Zoom in\n- Color change\n- Add a shadow\n- Show more information\n\n[Example skills]\nHTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop", "請設計技能分類卡片：\n\n【分類】\n1. Frontend（前端）\n   - HTML, CSS, JavaScript\n   - React, Vue, Angular\n   - Tailwind, SASS\n\n2. Backend（後端）\n   - Node.js, Python\n   - Express, Django\n   - MongoDB, PostgreSQL\n\n3. Design（設計）\n   - Figma, Sketch\n   - Photoshop, Illustrator\n   - UI/UX Design\n\n4. Tools（工具）\n   - Git, GitHub\n   - VS Code, Terminal\n   - Webpack, Vite\n\n【卡片樣式】\n- 標題 + 圖標\n- 技能標籤列表\n- 不同分類可用不同顏色\n\n四張卡片網格排列": "Please design skill category cards:\n\n[Categories]\n1. Frontend\n   - HTML, CSS, JavaScript\n   - React, Vue, Angular\n   - Tailwind, SASS\n\n2. Backend\n   - Node.js, Python\n   - Express, Django\n   - MongoDB, PostgreSQL\n\n3. Design\n   - Figma, Sketch\n   - Photoshop, Illustrator\n   - UI/UX Design\n\n4. Tools\n   - Git, GitHub\n   - VS Code, Terminal\n   - Webpack, Vite\n\n[Card style]\n- Title + icon\n- A list of skill tags\n- A different color for each category\n\nArrange the four cards in a grid", "請設計「關於我」區塊：\n\n【佈局】\n- 左側：個人照片（方形或圓形）\n- 右側：詳細自我介紹\n\n【右側內容】\n1. 區塊標題：「About Me」\n2. 詳細介紹（3-4 段）：\n   - 誰是你、做什麼的\n   - 背景經歷\n   - 興趣愛好\n   - 職涯目標\n3. 快速資訊列表：\n   - 📍 Location: Taiwan\n   - 💼 Experience: 3+ years\n   - 📧 Email: xxx@gmail.com\n4. 下載履歷按鈕\n\n【設計】\n- 背景可用淺色區分\n- 照片加入邊框或陰影裝飾\n- 文字行高舒適、易讀": "Please design an \"About Me\" section:\n\n[Layout]\n- Left: your photo (square or round)\n- Right: a detailed self-introduction\n\n[Right side]\n1. Section title: \"About Me\"\n2. Detailed introduction (3-4 paragraphs):\n   - Who you are and what you do\n   - Your background\n   - Your interests\n   - Your career goals\n3. Quick facts:\n   - 📍 Location: Taiwan\n   - 💼 Experience: 3+ years\n   - 📧 Email: xxx@gmail.com\n4. A \"Download Resume\" button\n\n[Design]\n- A light background to set it apart\n- A border or shadow around the photo\n- Comfortable line height, easy to read", "請設計聯絡區塊：\n\n【佈局】\n- 左側：聯絡資訊\n- 右側：聯絡表單\n\n【左側內容】\n1. 標題：「Let's Connect」或「Get In Touch」\n2. 說明文字：歡迎合作、諮詢等\n3. 聯絡方式：\n   - 📧 Email: xxx@gmail.com\n   - 📍 Location: Taiwan\n   - 📱 Phone: (可選)\n4. 社群連結圖標\n\n【右側表單】\n- 姓名輸入框\n- Email 輸入框\n- 主旨輸入框\n- 訊息多行輸入框\n- 送出按鈕\n\n【表單樣式】\n- 輸入框圓角、淡邊框\n- focus 時邊框變色\n- 按鈕使用主題色": "Please design a contact section:\n\n[Layout]\n- Left: contact information\n- Right: contact form\n\n[Left side]\n1. Title: \"Let's Connect\" or \"Get In Touch\"\n2. A short note: open to collaboration, enquiries, etc.\n3. Contact details:\n   - 📧 Email: xxx@gmail.com\n   - 📍 Location: Taiwan\n   - 📱 Phone: (optional)\n4. Social media icons\n\n[Right side: form]\n- Name field\n- Email field\n- Subject field\n- Multi-line message field\n- Submit button\n\n[Form style]\n- Rounded fields with light borders\n- Border changes color on focus\n- Button uses the theme color", "請設計作品集頁尾：\n\n【內容】\n1. Email 連結（可點擊發送郵件）\n2. 社群圖標列：\n   - GitHub\n   - LinkedIn\n   - Twitter\n   - Dribbble（設計師）\n   - Instagram（可選）\n3. 版權聲明：© 2024 Your Name. All rights reserved.\n\n【社群圖標樣式】\n- 使用 SVG 或 Font Awesome\n- 排列整齊、間距一致\n- hover 效果：顏色變化或上移\n\n【整體設計】\n- 背景：深色或淺色皆可\n- 內容置中\n- 簡約不複雜\n\n參考 CommunityPro portfolio 的頁尾設計": "Please design a portfolio footer:\n\n[Content]\n1. Email link (opens an email when clicked)\n2. Social icons:\n   - GitHub\n   - LinkedIn\n   - Twitter\n   - Dribbble (for designers)\n   - Instagram (optional)\n3. Copyright: © 2024 Your Name. All rights reserved.\n\n[Social icon style]\n- Use SVG or Font Awesome\n- Neatly aligned with even spacing\n- Hover effect: color change or move up\n\n[Overall design]\n- Dark or light background\n- Centered content\n- Simple and uncluttered\n\nUse the footer of the CommunityPro portfolio as a reference", "請設計一個完整的開發者作品集單頁網站：\n\n【設計風格】\n- 現代、專業、技術感\n- 配色：深藍黑(#1a1a2e) + 黃色強調(#f9d423)\n- 字體清晰、程式碼風格\n\n【頁面結構】\n\n1️⃣ 導航欄\n- Logo（文字）\n- 選單：Projects, Skills, About, Contact\n- Resume 按鈕\n\n2️⃣ Hero 區塊\n- 「Hi, I'm [Name]」\n- 「Frontend Developer & UI Designer」\n- 簡短介紹（2-3 行）\n- 兩個按鈕：View Projects / Contact Me\n- 右側：開發者插圖或抽象圖形\n\n3️⃣ 專案展示區\n- 區塊標題：「Featured Projects」\n- 6 張專案卡片（3x2 網格）\n- 每張卡片：截圖背景、專案名、技術標籤、GitHub/Live 連結\n\n4️⃣ 技能區塊\n- 區塊標題：「Skills & Tools」\n- 技能圖標牆或分類卡片\n- 涵蓋：前端、後端、工具、設計\n\n5️⃣ 關於我\n- 照片 + 詳細自我介紹\n- 背景經歷\n- 下載履歷按鈕\n\n6️⃣ 聯絡區塊\n- 聯絡表單\n- 或直接顯示 Email + 社群連結\n\n7️⃣ 頁尾\n- Email\n- 社群圖標（GitHub, LinkedIn, Twitter）\n- 版權聲明\n\n【響應式設計】\n- 完整支援手機、平板、桌面\n- 導航變漢堡選單\n- 網格調整欄數\n\n【動畫效果】\n- 滾動漸入動畫\n- 按鈕 hover 效果\n- 卡片 hover 效果\n\n請用 HTML + CSS + JavaScript 製作單一檔案。": "Please design a complete one-page developer portfolio website:\n\n[Design style]\n- Modern, professional, technical\n- Colors: dark navy (#1a1a2e) + yellow accent (#f9d423)\n- Clear fonts with a code-like feel\n\n[Page structure]\n\n1️⃣ Navigation bar\n- Logo (text)\n- Menu: Projects, Skills, About, Contact\n- Resume button\n\n2️⃣ Hero section\n- \"Hi, I'm [Name]\"\n- \"Frontend Developer & UI Designer\"\n- A short introduction (2-3 lines)\n- Two buttons: View Projects / Contact Me\n- Right side: a developer illustration or abstract graphic\n\n3️⃣ Projects section\n- Section title: \"Featured Projects\"\n- 6 project cards (3x2 grid)\n- Each card: screenshot background, project name, tech tags, GitHub/Live links\n\n4️⃣ Skills section\n- Section title: \"Skills & Tools\"\n- A skill icon wall or category cards\n- Covering: frontend, backend, tools, design\n\n5️⃣ About me\n- Photo + detailed self-introduction\n- Background\n- \"Download Resume\" button\n\n6️⃣ Contact section\n- Contact form\n- Or show Email + social links directly\n\n7️⃣ Footer\n- Email\n- Social icons (GitHub, LinkedIn, Twitter)\n- Copyright notice\n\n[Responsive design]\n- Full support for mobile, tablet and desktop\n- Navigation becomes a hamburger menu\n- Grids change their number of columns\n\n[Animation]\n- Fade-in on scroll\n- Button hover effects\n- Card hover effects\n\nPlease build it as a single file with HTML + CSS + JavaScript.", "請設計一個設計師作品集網站：\n\n【設計風格】\n- 視覺導向、創意大膽\n- 大量留白、圖片為主\n- 配色可較活潑或優雅\n- 展現設計品味\n\n【頁面結構】\n\n1️⃣ 導航欄（極簡）\n- Logo\n- Work / About / Contact\n\n2️⃣ Hero 區塊\n- 大型作品輪播或拼貼\n- 簡短標語\n- 「View Work」按鈕\n\n3️⃣ 精選作品\n- 大面積作品圖展示\n- Hover 顯示專案名稱\n- 點擊查看詳情\n- Masonry 或大圖排列\n\n4️⃣ 設計流程（可選）\n- Research → Design → Test → Deliver\n- 圖標 + 說明\n\n5️⃣ 關於我\n- 大頭照\n- 設計理念\n- 使用工具\n\n6️⃣ 聯絡\n- 大型 CTA 區塊\n- 「Let's work together」\n\n作品圖片是重點，文字精簡": "Please design a designer portfolio website:\n\n[Design style]\n- Visual, creative and bold\n- Lots of white space, images first\n- Lively or elegant colors\n- Show your design taste\n\n[Page structure]\n\n1️⃣ Navigation bar (minimal)\n- Logo\n- Work / About / Contact\n\n2️⃣ Hero section\n- A large carousel or collage of work\n- A short tagline\n- \"View Work\" button\n\n3️⃣ Selected work\n- Large images of your work\n- Show the project name on hover\n- Click to see details\n- Masonry or large-image layout\n\n4️⃣ Design process (optional)\n- Research → Design → Test → Deliver\n- Icons + short explanations\n\n5️⃣ About me\n- Headshot\n- Design philosophy\n- Tools you use\n\n6️⃣ Contact\n- A large CTA section\n- \"Let's work together\"\n\nThe images are the focus; keep the text short", "請設計一個極簡風格的作品集：\n\n【設計原則】\n- Less is more\n- 大量留白\n- 只保留必要元素\n- 排版優雅、字體講究\n\n【頁面內容】（精簡）\n\n1️⃣ 導航（極簡）\n- 名字\n- 三個連結\n\n2️⃣ Hero（極簡）\n- 名字（大）\n- 一句話定位\n- 無多餘裝飾\n\n3️⃣ 精選作品（3-4 個）\n- 只有圖片和名稱\n- 大面積展示\n\n4️⃣ 聯絡\n- Email\n- 社群連結\n\n【配色】\n- 黑白灰為主\n- 最多一個強調色\n\n【字體】\n- 選用優雅的字體\n- 字重變化產生層次": "Please design a minimal portfolio:\n\n[Design principles]\n- Less is more\n- Lots of white space\n- Keep only what is essential\n- Elegant layout and carefully chosen fonts\n\n[Page content] (short)\n\n1️⃣ Navigation (minimal)\n- Your name\n- Three links\n\n2️⃣ Hero (minimal)\n- Your name (large)\n- A one-line tagline\n- No extra decoration\n\n3️⃣ Selected work (3-4 projects)\n- Only images and names\n- Shown large\n\n4️⃣ Contact\n- Email\n- Social links\n\n[Colors]\n- Mainly black, white and gray\n- At most one accent color\n\n[Fonts]\n- Choose an elegant font\n- Use font weights to create hierarchy", "請設計一個創意風格的作品集：\n\n【設計風格】\n- 大膽、獨特、有個性\n- 打破常規排版\n- 豐富的動畫和互動\n- 強烈的視覺衝擊\n\n【創意元素建議】\n- 不對稱佈局\n- 大膽的顏色組合\n- 創意的滑鼠游標\n- 文字動畫效果\n- 3D 或視差效果\n- 獨特的 loading 動畫\n\n【頁面結構】\n可以打破傳統，但要有：\n- 個人介紹\n- 作品展示\n- 聯絡方式\n\n【技術】\n- 可使用 GSAP 動畫\n- CSS 進階效果\n- Canvas 或 WebGL（可選）\n\n展現你的創意和技術能力": "Please design a creative portfolio:\n\n[Design style]\n- Bold, unique, full of personality\n- Break the usual layout rules\n- Rich animation and interaction\n- Strong visual impact\n\n[Creative ideas]\n- Asymmetric layout\n- Bold color combinations\n- A creative mouse cursor\n- Text animation\n- 3D or parallax effects\n- A unique loading animation\n\n[Page structure]\nYou can break the rules, but include:\n- An introduction\n- Your work\n- Contact details\n\n[Technology]\n- GSAP animation is welcome\n- Advanced CSS effects\n- Canvas or WebGL (optional)\n\nShow off your creativity and technical skill", "請設計一個深色主題的作品集：\n\n【配色方案】\n- 背景：#0a0a0f 或 #1a1a2e\n- 文字：#e0e0e0（主）#888（次）\n- 強調：青色 #00d9c0 或紫色 #6c63ff\n- 漸層：紫色到青色\n\n【視覺效果】\n- 玻璃擬態卡片\n- 發光效果（glow）\n- 微粒子或星空背景\n- 霓虹風格強調\n\n【頁面結構】\n標準作品集結構：\n- 導航、Hero、專案、技能、關於、聯絡\n\n【特殊效果】\n- 滑鼠追蹤光暈\n- 卡片邊框發光\n- 按鈕發光 hover\n\n適合開發者、科技領域": "Please design a dark-theme portfolio:\n\n[Color scheme]\n- Background: #0a0a0f or #1a1a2e\n- Text: #e0e0e0 (main), #888 (secondary)\n- Accent: cyan #00d9c0 or purple #6c63ff\n- Gradient: purple to cyan\n\n[Visual effects]\n- Glassmorphism cards\n- Glow effects\n- Particles or a starry background\n- Neon-style accents\n\n[Page structure]\nStandard portfolio structure:\n- Navigation, Hero, Projects, Skills, About, Contact\n\n[Special effects]\n- A glow that follows the mouse\n- Glowing card borders\n- Buttons that glow on hover\n\nIdeal for developers and tech fields", "請設計一個自由工作者的作品集：\n\n【目標】\n- 吸引潛在客戶\n- 展示服務項目\n- 建立信任感\n- 促進聯絡轉換\n\n【頁面結構】\n\n1️⃣ Hero\n- 標語強調價值：「I help businesses build beautiful websites」\n- CTA：「Hire Me」或「Get a Quote」\n\n2️⃣ 服務項目\n- 網站設計\n- 前端開發\n- UI/UX 設計\n- 品牌識別\n每項服務配圖標和說明\n\n3️⃣ 精選作品\n- 作品配客戶名稱\n- 可放成果數據\n\n4️⃣ 客戶評價\n- 3-5 則推薦\n- 頭像、姓名、公司、評價內容\n- 輪播或網格\n\n5️⃣ 工作流程\n- 諮詢 → 報價 → 設計 → 交付\n\n6️⃣ CTA 區塊\n- 「Ready to start your project?」\n- 聯絡按鈕\n\n7️⃣ 聯絡表單\n- 姓名、Email、專案描述、預算範圍": "Please design a freelancer portfolio:\n\n[Goals]\n- Attract potential clients\n- Show your services\n- Build trust\n- Turn visitors into enquiries\n\n[Page structure]\n\n1️⃣ Hero\n- A tagline that stresses value: \"I help businesses build beautiful websites\"\n- CTA: \"Hire Me\" or \"Get a Quote\"\n\n2️⃣ Services\n- Web design\n- Frontend development\n- UI/UX design\n- Brand identity\nGive each service an icon and a description\n\n3️⃣ Selected work\n- Show client names with each project\n- Add results or numbers if you have them\n\n4️⃣ Client reviews\n- 3-5 testimonials\n- Avatar, name, company and review\n- Carousel or grid\n\n5️⃣ Work process\n- Consultation → Quote → Design → Delivery\n\n6️⃣ CTA section\n- \"Ready to start your project?\"\n- Contact button\n\n7️⃣ Contact form\n- Name, Email, project description, budget range", "請設計一套完整的作品集網站，包含 4 個頁面：\n\n【共用元素】\n- 統一的導航欄\n- 統一的頁尾\n- 一致的設計風格\n- 響應式設計\n\n📄 第 1 頁：首頁 (index.html)\n─────────────────────\n- 導航欄\n- Hero：姓名、職稱、簡介、CTA 按鈕\n- 精選作品（3-4 個）+ 查看全部連結\n- 技能概覽\n- CTA 區塊：聯絡邀請\n- 頁尾\n\n📄 第 2 頁：作品列表 (works.html)\n─────────────────────\n- 頁面標題：「My Work」\n- 分類篩選按鈕\n- 所有作品卡片網格（可 6-12 個）\n- 點擊進入作品詳情\n\n📄 第 3 頁：作品詳情 (work-detail.html)\n─────────────────────\n- 返回按鈕\n- 作品大圖展示\n- 專案名稱\n- 專案資訊：類型、時間、角色、技術\n- 專案描述（詳細）\n- 更多截圖\n- GitHub / Live Demo 連結\n- 上一個 / 下一個專案導航\n\n📄 第 4 頁：關於/聯絡 (about.html)\n─────────────────────\n- 頁面標題：「About Me」\n- 大頭照 + 詳細自我介紹\n- 經歷時間軸\n- 技能詳細列表\n- 聯絡表單\n- 社群連結\n\n請為每個頁面生成獨立的 HTML 檔案。": "Please design a complete portfolio website with 4 pages:\n\n[Shared elements]\n- The same navigation bar\n- The same footer\n- A consistent design style\n- Responsive design\n\n📄 Page 1: Home (index.html)\n─────────────────────\n- Navigation bar\n- Hero: name, job title, bio, CTA buttons\n- Selected work (3-4 projects) + \"View all\" link\n- Skills overview\n- CTA section: invitation to get in touch\n- Footer\n\n📄 Page 2: Work list (works.html)\n─────────────────────\n- Page title: \"My Work\"\n- Category filter buttons\n- A grid of all project cards (6-12)\n- Click a card to open its details\n\n📄 Page 3: Project detail (work-detail.html)\n─────────────────────\n- Back button\n- Large project image\n- Project name\n- Project info: type, date, role, technology\n- Detailed description\n- More screenshots\n- GitHub / Live Demo links\n- Previous / next project navigation\n\n📄 Page 4: About / Contact (about.html)\n─────────────────────\n- Page title: \"About Me\"\n- Headshot + detailed self-introduction\n- Experience timeline\n- Detailed skills list\n- Contact form\n- Social links\n\nPlease create a separate HTML file for each page.", "請設計一套含部落格的作品集網站，包含 5 個頁面：\n\n【基礎架構】\n同「完整作品集網站（4頁）」\n\n【新增：部落格功能】\n\n📄 第 5 頁：部落格列表 (blog.html)\n─────────────────────\n- 頁面標題：「Blog」\n- 文章卡片列表\n- 每張卡片：封面圖、標題、摘要、日期、標籤\n- 分頁或載入更多\n\n📄 第 6 頁：文章內頁 (blog-post.html)\n─────────────────────\n- 文章標題\n- 發布日期、閱讀時間\n- 封面大圖\n- 文章內容（良好排版）\n- 標籤\n- 分享按鈕\n- 相關文章推薦\n\n【導航更新】\n- 加入 Blog 連結\n\n適合想分享技術文章的開發者": "Please design a portfolio website with a blog, 5 pages in total:\n\n[Base structure]\nSame as \"Full Portfolio Site (4 pages)\"\n\n[New: blog]\n\n📄 Page 5: Blog list (blog.html)\n─────────────────────\n- Page title: \"Blog\"\n- A list of article cards\n- Each card: cover image, title, summary, date, tags\n- Pagination or \"Load more\"\n\n📄 Page 6: Article page (blog-post.html)\n─────────────────────\n- Article title\n- Publish date and reading time\n- Large cover image\n- Article content (well formatted)\n- Tags\n- Share buttons\n- Related articles\n\n[Navigation update]\n- Add a Blog link\n\nIdeal for developers who want to share tech articles"};
+        const EN = {"簡約社群連結": "Simple Social Links", "滾動變色": "Color Change on Scroll", "設計師作品集": "Designer Portfolio", "社群連結頁尾": "Social Links Footer", "分類展示": "Category Display", "展示多個身份": "Show multiple roles", "專案卡片網格": "Project Card Grid", "圖片+下方資訊": "Image + Info Below", "懸停揭示卡片": "Hover Reveal Card", "圖文並排": "Side-by-Side Image & Text", "表單+資訊": "Form + Info", "黑底白字": "White on Black", "精選專案大卡片": "Featured Project Large Card", "白底資訊卡片": "White Info Card", "經典簡約": "Classic Minimal", "簡約導航欄": "Simple Navigation Bar", "技能進度條": "Skill Progress Bars", "關於我區塊": "About Me Section", "4 頁完整架構": "Full 4-page structure", "技能分類卡片": "Skill Category Cards", "含部落格功能": "With blog features", "視覺導向版": "Visual-Focused", "極簡全螢幕 Hero": "Minimal Fullscreen Hero", "極簡白": "Minimal White", "打字機效果 Hero": "Typewriter Effect Hero", "圖片背景卡片": "Image Background Card", "Overlay 揭示": "Overlay Reveal", "可篩選專案區": "Filterable Projects Section", "社群圖標列": "Social Icon Row", "條狀顯示熟練度": "Bars show proficiency", "技能圖標牆": "Skill Icon Wall", "按領域分組": "Grouped by Field", "深色主題作品集": "Dark Theme Portfolio", "點擊分類篩選": "Click a category to filter", "專業多頁網站": "Professional Multi-Page Site", "技術 Logo 展示": "Tech Logo Showcase", "白色背景版": "White Background", "左右交錯排列": "Alternating Left/Right", "暗黑科技風": "Dark Tech Style", "自由工作者作品集": "Freelancer Portfolio", "重點專案突顯": "Highlight Key Projects", "全幅背景圖": "Full-Width Background Image", "極簡風作品集": "Minimalist Portfolio", "水平進度條": "Horizontal Progress Bar", "左文右圖": "Text Left, Image Right", "開發者作品集": "Developer Portfolio", "完整聯絡方式": "Full Contact Info", "完整單頁版": "Full Single Page", "創意風作品集": "Creative Portfolio", "多重身份輪播": "Multi-Role Carousel", "背景大圖版": "Large Background Image", "強調作品視覺": "Emphasize visual work", "個人介紹 Hero": "Personal Intro Hero", "經典佈局": "Classic Layout", "截圖當背景": "Screenshot as Background", "強調轉換": "Conversion-focused", "大膽創意版": "Bold Creative", "完整作品集網站（4頁）": "Full Portfolio Site (4 pages)", "照片+詳細介紹": "Photo + Detailed Bio", "分享技術文章": "Share tech articles", "深色極簡": "Dark Minimal", "圖標網格": "Icon Grid", "聯絡區塊": "Contact Section", "透明/滾動變色導航": "Transparent / Scroll Color-Change Nav", "初始透明": "Initially Transparent", "Less is more": "Less is more", "展現個人風格": "Show your personal style", "科技深色版": "Dark Tech", "一頁式作品集": "One-Page Portfolio", "滑入顯示資訊": "Slide-In Info", "接案導向版": "Freelance-Focused", "標籤篩選": "Tag Filter", "請設計一個作品集的個人介紹 Hero 區塊：\n\n【佈局】左側文字、右側頭像（Flexbox 左右排列）\n\n【左側內容】\n1. 小標籤：「👋 歡迎來到我的作品集」（帶背景色的 badge）\n2. 主標題：「Hi, I'm [名字]」（大字體 48-56px）\n3. 副標題：「Building digital products, brands, and experience.」\n4. 職稱描述：「A Frontend Developer and Visual Designer with experience in web design, brand identity and product design.」（約 20-30 字）\n5. 兩個按鈕：\n   - 「Connect With Me」（主要按鈕，深色背景）\n   - 「View Projects」（次要按鈕，線框樣式）\n\n【右側內容】\n- 大型圓形頭像區域\n- 可放照片或插圖\n- 加入裝飾元素（虛線圓圈、小圖標等）\n\n【設計風格】\n- 背景：淺色（#fafafa）\n- 主色：深藍黑色（#1a1a2e）\n- 強調色：黃色（#f9d423）\n- 字體清晰、層次分明\n\n【響應式】\n- 手機版變成上下排列（圖片在上）\n- 文字置中對齊\n\n請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。": "Please design a personal intro Hero section for a portfolio:\n\n[Layout] Text on the left, avatar on the right (Flexbox, side by side)\n\n[Left side]\n1. Small label: \"👋 Welcome to my portfolio\" (a badge with a background color)\n2. Main heading: \"Hi, I'm [Name]\" (large, 48-56px)\n3. Subheading: \"Building digital products, brands, and experience.\"\n4. Job description: \"A Frontend Developer and Visual Designer with experience in web design, brand identity and product design.\" (about 20-30 words)\n5. Two buttons:\n   - \"Connect With Me\" (primary button, dark background)\n   - \"View Projects\" (secondary button, outline style)\n\n[Right side]\n- A large circular avatar area\n- Can hold a photo or an illustration\n- Add decorative elements (dashed circles, small icons, etc.)\n\n[Design style]\n- Background: light (#fafafa)\n- Main color: dark navy (#1a1a2e)\n- Accent color: yellow (#f9d423)\n- Clear fonts with a strong hierarchy\n\n[Responsive]\n- On mobile, stack vertically (image on top)\n- Center the text\n\nPlease build it as a single HTML file using HTML + CSS; no JavaScript needed.", "請設計一個背景大圖的 Hero 區塊：\n\n【佈局】\n- 全螢幕背景圖（高度 100vh，background-size: cover）\n- 內容覆蓋在背景圖上方，水平垂直置中\n\n【內容】\n1. 姓名（大字體 48-64px）\n2. 職稱（20-24px）\n3. 一到兩行的自我介紹\n4. 兩個按鈕：「View Projects」（主要按鈕）、「Contact Me」（線框按鈕）\n\n【背景圖】\n- 先用漸層色塊或佔位圖片，並在註解標明要換成自己的照片\n- 加上半透明深色遮罩，確保白色文字清楚可讀\n\n【特效】\n- 背景圖輕微縮放動畫（約 20 秒，慢慢放大）\n- 文字由下往上漸入\n\n【響應式】\n- 手機版標題縮小到 32-36px\n- 按鈕改成上下排列\n\n適合有專業照片的設計師。\n\n請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。": "Please design a Hero section with a large background image:\n\n[Layout]\n- Fullscreen background image (height 100vh, background-size: cover)\n- Content overlaid on the image, centered horizontally and vertically\n\n[Content]\n1. Name (large, 48-64px)\n2. Job title (20-24px)\n3. A one- or two-line introduction\n4. Two buttons: \"View Projects\" (primary) and \"Contact Me\" (outline)\n\n[Background image]\n- Start with a gradient block or a placeholder image, and add a comment saying to replace it with your own photo\n- Add a semi-transparent dark overlay so the white text stays readable\n\n[Effects]\n- Subtle zoom animation on the background image (about 20 seconds, slowly zooming in)\n- Text fades in from below\n\n[Responsive]\n- On mobile, reduce the heading to 32-36px\n- Stack the buttons vertically\n\nIdeal for designers with professional photos.\n\nPlease build it as a single HTML file using HTML + CSS; no JavaScript needed.", "請設計一個有打字機效果的 Hero 區塊：\n\n【內容結構】\n- 「Hi, I'm [名字]」（靜態）\n- 「I'm a [角色]」（打字機動態切換）\n\n【打字機輪播內容】\n1. Frontend Developer\n2. UI/UX Designer  \n3. Creative Coder\n4. Problem Solver\n\n【打字機效果】\n1. 逐字打出文字\n2. 停留 2 秒\n3. 逐字刪除\n4. 切換到下一個身份\n5. 無限循環\n\n【游標效果】\n- 文字後方有閃爍的游標 |\n- 使用 CSS animation 製作\n\n【其他元素】\n- 簡短介紹文字\n- 社群連結圖標列\n- CTA 按鈕\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a Hero section with a typewriter effect:\n\n[Content]\n- \"Hi, I'm [Name]\" (static)\n- \"I'm a [role]\" (switches with the typewriter effect)\n\n[Roles to rotate]\n1. Frontend Developer\n2. UI/UX Designer\n3. Creative Coder\n4. Problem Solver\n\n[Typewriter effect]\n1. Type the text letter by letter\n2. Pause for 2 seconds\n3. Delete it letter by letter\n4. Switch to the next role\n5. Loop forever\n\n[Cursor]\n- A blinking cursor | after the text\n- Made with CSS animation\n\n[Other elements]\n- A short introduction\n- A row of social media icons\n- CTA buttons\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個極簡風格的全螢幕 Hero：\n\n【佈局】\n- 高度 100vh\n- 內容完全置中\n- 大量留白\n\n【內容】\n- 名字（超大字體 72-96px）\n- 一句話定位（18-20px）\n- 向下滾動的箭頭提示\n\n【設計】\n- 背景：純黑 #0a0a0a\n- 文字：白色\n- 字體：粗體、現代感\n\n【動畫】\n- 文字淡入\n- 箭頭上下浮動\n\n【響應式】\n- 手機版名字縮小到 40-48px\n- 左右保留 20px 邊距\n\n極度簡約，讓名字成為焦點\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a minimal fullscreen Hero:\n\n[Layout]\n- Height 100vh\n- Content perfectly centered\n- Lots of white space\n\n[Content]\n- Name (huge font, 72-96px)\n- A one-line tagline (18-20px)\n- A scroll-down arrow\n\n[Design]\n- Background: pure black #0a0a0a\n- Text: white\n- Font: bold and modern\n\n[Animation]\n- Text fades in\n- Arrow floats up and down\n\n[Responsive]\n- On mobile, reduce the name to 40-48px\n- Keep 20px of padding on the left and right\n\nKeep it extremely simple and let the name be the focus\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個簡約的作品集導航欄：\n\n【結構】\n- 固定在頂部（position: fixed）\n- 高度約 60-70px\n- 左側：Logo（文字或圖片）\n- 右側：導航連結\n\n【導航連結】\n- PROJECTS（專案）\n- ABOUT（關於）\n- CONTACT（聯絡）\n- RESUME（履歷）← 這個做成按鈕樣式，帶箭頭圖標\n\n【樣式】\n- 背景：白色\n- 底部細線或陰影\n- 連結 hover 效果\n\n【響應式】\n- 768px 以下顯示漢堡選單\n- 選單從側邊滑入或下拉\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a simple portfolio navigation bar:\n\n[Structure]\n- Fixed to the top (position: fixed)\n- About 60-70px tall\n- Left: logo (text or image)\n- Right: navigation links\n\n[Navigation links]\n- PROJECTS\n- ABOUT\n- CONTACT\n- RESUME ← styled as a button with an arrow icon\n\n[Style]\n- Background: white\n- A thin bottom line or shadow\n- Hover effect on links\n\n[Responsive]\n- Show a hamburger menu below 768px\n- The menu slides in from the side or drops down\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個滾動變色的導航欄：\n\n【初始狀態】（頁面頂部）\n- 背景完全透明\n- 文字白色（適合深色 Hero 背景）\n- 無陰影\n\n【滾動後狀態】（滾動超過 100px）\n- 背景變白色\n- 文字變深色\n- 加入陰影\n\n【實作方式】\n- JavaScript 監聽 scroll 事件\n- 切換 CSS class\n- 使用 transition 平滑過渡\n\n【導航內容】\n- 左側：Logo（文字）\n- 右側：Projects、About、Contact 三個連結\n- 下方放一個深色的 Hero 區塊和足夠長的內容，方便測試滾動效果\n\n【響應式】\n- 768px 以下顯示漢堡選單\n\n適合有大圖或深色 Hero 區塊的作品集\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a navigation bar that changes color on scroll:\n\n[Initial state] (top of the page)\n- Fully transparent background\n- White text (works on a dark Hero background)\n- No shadow\n\n[After scrolling] (more than 100px)\n- Background turns white\n- Text turns dark\n- Add a shadow\n\n[How to build it]\n- Listen for the scroll event in JavaScript\n- Toggle a CSS class\n- Use transition for a smooth change\n\n[Navigation content]\n- Left: logo (text)\n- Right: three links: Projects, About, Contact\n- Below it, add a dark Hero section and enough content to test the scroll effect\n\n[Responsive]\n- Show a hamburger menu below 768px\n\nIdeal for portfolios with a large image or a dark Hero section\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計作品集的專案卡片網格區塊：\n\n【區塊標題】\n- 「Check out some of my work」或「Featured Projects」\n- 可加入「查看全部」連結\n\n【卡片網格】\n- 使用 CSS Grid\n- 桌面 3 欄、平板 2 欄、手機 1 欄\n- 間距 20-25px\n\n【單張卡片結構】\n- 整張卡片是專案截圖背景\n- 右上角懸浮：GitHub 圖標 + Live 圖標\n- 左下角懸浮：專案名稱 + 技術標籤\n\n【卡片樣式】\n- 高度約 250-300px\n- 圓角 12-16px\n- 預設狀態圖標和文字半透明\n- hover 時完全顯示 + 圖片微放大\n\n【技術標籤範例】\n- React, Redux, SASS\n- Node.js, MongoDB\n- Figma, Photoshop\n\n【連結圖標】\n- GitHub：fab fa-github\n- Live：fas fa-external-link-alt 或 fas fa-globe\n\n請提供 6 張卡片的 HTML 結構。\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a project card grid section for a portfolio:\n\n[Section title]\n- \"Check out some of my work\" or \"Featured Projects\"\n- You may add a \"View all\" link\n\n[Card grid]\n- Use CSS Grid\n- 3 columns on desktop, 2 on tablet, 1 on mobile\n- 20-25px gap\n\n[Each card]\n- The whole card uses the project screenshot as its background\n- Top right: GitHub icon + Live icon\n- Bottom left: project name + tech tags\n\n[Card style]\n- About 250-300px tall\n- 12-16px rounded corners\n- Icons and text semi-transparent by default\n- Fully visible on hover, with the image zooming in slightly\n\n[Example tech tags]\n- React, Redux, SASS\n- Node.js, MongoDB\n- Figma, Photoshop\n\n[Link icons]\n- GitHub: fab fa-github\n- Live: fas fa-external-link-alt or fas fa-globe\n\nPlease provide the HTML for 6 cards.\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計白底樣式的專案卡片區塊：\n\n【區塊標題】\n- 「Featured Projects」\n\n【卡片網格】\n- 使用 CSS Grid\n- 桌面 3 欄、平板 2 欄、手機 1 欄\n- 間距 20-25px\n\n【單張卡片結構】\n- 上方：專案截圖（高度約 180-200px，先用佔位色塊）\n- 下方白底區域：\n  - 專案名稱\n  - 簡短描述（2-3 行）\n  - 技術標籤（例如 HTML、CSS、JavaScript）\n  - 兩個連結按鈕：GitHub、Live Demo\n\n【樣式】\n- 白色背景\n- 圓角 12-16px + 淡陰影\n- hover 時整張卡片上移 + 陰影加深\n\n請提供 6 張卡片。更適合需要詳細說明的專案。\n\n請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。": "Please design a section of white-background project cards:\n\n[Section heading]\n- \"Featured Projects\"\n\n[Card grid]\n- Use CSS Grid\n- 3 columns on desktop, 2 on tablet, 1 on mobile\n- Gap of 20-25px\n\n[Single card structure]\n- Top: project screenshot (about 180-200px high; use a placeholder color block for now)\n- Bottom white area:\n  - Project name\n  - Short description (2-3 lines)\n  - Tech tags (for example HTML, CSS, JavaScript)\n  - Two link buttons: GitHub and Live Demo\n\n[Style]\n- White background\n- Rounded corners of 12-16px + a light shadow\n- On hover, the whole card lifts and the shadow gets deeper\n\nPlease provide 6 cards. Better suited for projects that need detailed descriptions.\n\nPlease build it as a single HTML file using HTML + CSS; no JavaScript needed.", "請設計懸停揭示效果的專案卡片：\n\n【預設狀態】\n- 只顯示專案截圖\n- 乾淨、視覺導向\n\n【Hover 狀態】\n- 暗色 overlay 從底部滑入\n- 顯示：專案名稱、描述、技術、連結按鈕\n- 圖片輕微放大\n\n【動畫】\n- overlay 使用 transform: translateY\n- 過渡時間 0.3-0.4s\n- ease-out 緩動函數\n\n【程式碼重點】\n- overflow: hidden 裁切\n- position: relative/absolute\n- 偽元素或獨立 div 做 overlay\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design project cards with a hover reveal effect:\n\n[Default state]\n- Show only the project screenshot\n- Clean and visual\n\n[Hover state]\n- A dark overlay slides up from the bottom\n- Shows: project name, description, tech and link buttons\n- The image zooms in slightly\n\n[Animation]\n- Use transform: translateY for the overlay\n- 0.3-0.4s transition\n- ease-out timing function\n\n[Code tips]\n- overflow: hidden to clip\n- position: relative/absolute\n- Use a pseudo-element or a separate div for the overlay\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計精選專案的大卡片展示：\n\n【佈局】\n- 一個專案佔整行\n- 左圖右文 / 右圖左文 交錯排列\n- 圖片區域較大（約 60%）\n\n【內容】\n- 大型專案截圖（帶陰影和裝飾）\n- 專案名稱（大標題）\n- 詳細描述（2-3 段）\n- 技術標籤列表\n- 多個連結：GitHub、Live Demo、Case Study\n\n【設計】\n- 留白充足\n- 圖片可加入瀏覽器框架裝飾\n- 背景可加入淡色區塊\n\n【響應式】\n- 手機版改成上下排列：圖片在上、文字在下\n\n適合展示 2-3 個重點專案\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design large feature cards for key projects:\n\n[Layout]\n- Each project takes a full row\n- Alternate image-left/text-right and image-right/text-left\n- The image area is larger (about 60%)\n\n[Content]\n- A large project screenshot (with shadow and decoration)\n- Project name (large heading)\n- Detailed description (2-3 paragraphs)\n- A list of tech tags\n- Several links: GitHub, Live Demo, Case Study\n\n[Design]\n- Plenty of white space\n- Images can sit in a browser-window frame\n- Light-colored background blocks are optional\n\n[Responsive]\n- On mobile, stack vertically: image on top, text below\n\nIdeal for showing 2-3 key projects\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計可篩選的專案展示區：\n\n【篩選按鈕列】\n- All（全部）← 預設選中\n- Web（網站）\n- App（應用）\n- Design（設計）\n- Other（其他）\n\n【篩選按鈕樣式】\n- 橫向排列\n- 選中狀態：深色背景\n- 未選中：透明背景\n- hover 效果\n\n【篩選邏輯】\n- 每張卡片有 data-category 屬性\n- 點擊按鈕篩選對應類別\n- 使用淡入淡出動畫\n- 可用 CSS 或 JavaScript 實現\n\n【卡片】\n- 使用前面設計的專案卡片樣式\n- 加入 data-category=\"web\" 等屬性\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a filterable project section:\n\n[Filter buttons]\n- All ← selected by default\n- Web\n- App\n- Design\n- Other\n\n[Button style]\n- In one horizontal row\n- Selected: dark background\n- Not selected: transparent background\n- Hover effect\n\n[Filter logic]\n- Each card has a data-category attribute\n- Clicking a button shows that category\n- Use a fade in/out animation\n- Can be done with CSS or JavaScript\n\n[Cards]\n- Use the project card style designed earlier\n- Add attributes such as data-category=\"web\"\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計技能進度條展示區：\n\n【結構】\n每個技能項目包含：\n- 技能名稱（左）\n- 百分比數字（右）\n- 進度條\n\n【技能範例】\n- HTML/CSS - 95%\n- JavaScript - 90%\n- React - 85%\n- Node.js - 75%\n- UI/UX Design - 80%\n\n【進度條樣式】\n- 背景：淺灰色軌道\n- 填充：漸層色或主題色\n- 圓角設計\n- 高度約 8-12px\n\n【動畫效果】\n- 頁面載入時進度條從 0 填充到目標值\n- 使用 CSS animation 或 JavaScript\n- 可加入數字跳動效果\n\n【佈局選項】\n- 單欄全寬\n- 或雙欄並排\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a skill progress bar section:\n\n[Structure]\nEach skill includes:\n- Skill name (left)\n- Percentage (right)\n- Progress bar\n\n[Example skills]\n- HTML/CSS - 95%\n- JavaScript - 90%\n- React - 85%\n- Node.js - 75%\n- UI/UX Design - 80%\n\n[Progress bar style]\n- Background: light gray track\n- Fill: gradient or theme color\n- Rounded corners\n- About 8-12px tall\n\n[Animation]\n- When the page loads, bars fill from 0 to their value\n- Use CSS animation or JavaScript\n- Optional counting-up numbers\n\n[Layout options]\n- One full-width column\n- Or two columns side by side\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計技能圖標牆：\n\n【佈局】\n- 網格排列\n- 每個圖標間距適當\n- 響應式調整欄數\n\n【單個技能項目】\n- 技術 Logo/圖標\n- 技能名稱（圖標下方）\n- 可選：熟練度指示\n\n【圖標來源建議】\n- Devicon（devicon.dev）\n- Simple Icons\n- Font Awesome\n- 或使用 SVG\n\n【Hover 效果】\n- 放大\n- 顏色變化\n- 加入陰影\n- 顯示更多資訊\n\n【技能範例】\nHTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a skill icon wall:\n\n[Layout]\n- Grid arrangement\n- Even spacing between icons\n- Number of columns adjusts to the screen\n\n[Each skill]\n- Tech logo/icon\n- Skill name (below the icon)\n- Optional: skill level\n\n[Suggested icon sources]\n- Devicon (devicon.dev)\n- Simple Icons\n- Font Awesome\n- Or SVG\n\n[Hover effect]\n- Zoom in\n- Color change\n- Add a shadow\n- Show more information\n\n[Example skills]\nHTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計技能分類卡片：\n\n【分類】\n1. Frontend（前端）\n   - HTML, CSS, JavaScript\n   - React, Vue, Angular\n   - Tailwind, SASS\n\n2. Backend（後端）\n   - Node.js, Python\n   - Express, Django\n   - MongoDB, PostgreSQL\n\n3. Design（設計）\n   - Figma, Sketch\n   - Photoshop, Illustrator\n   - UI/UX Design\n\n4. Tools（工具）\n   - Git, GitHub\n   - VS Code, Terminal\n   - Webpack, Vite\n\n【卡片樣式】\n- 標題 + 圖標\n- 技能標籤列表\n- 不同分類可用不同顏色\n\n四張卡片網格排列\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design skill category cards:\n\n[Categories]\n1. Frontend\n   - HTML, CSS, JavaScript\n   - React, Vue, Angular\n   - Tailwind, SASS\n\n2. Backend\n   - Node.js, Python\n   - Express, Django\n   - MongoDB, PostgreSQL\n\n3. Design\n   - Figma, Sketch\n   - Photoshop, Illustrator\n   - UI/UX Design\n\n4. Tools\n   - Git, GitHub\n   - VS Code, Terminal\n   - Webpack, Vite\n\n[Card style]\n- Title + icon\n- A list of skill tags\n- A different color for each category\n\nArrange the four cards in a grid\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計「關於我」區塊：\n\n【佈局】\n- 左側：個人照片（方形或圓形）\n- 右側：詳細自我介紹\n\n【右側內容】\n1. 區塊標題：「About Me」\n2. 詳細介紹（3-4 段）：\n   - 誰是你、做什麼的\n   - 背景經歷\n   - 興趣愛好\n   - 職涯目標\n3. 快速資訊列表：\n   - 📍 Location: Taiwan\n   - 💼 Experience: 3+ years\n   - 📧 Email: xxx@gmail.com\n4. 下載履歷按鈕\n\n【設計】\n- 背景可用淺色區分\n- 照片加入邊框或陰影裝飾\n- 文字行高舒適、易讀\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design an \"About Me\" section:\n\n[Layout]\n- Left: your photo (square or round)\n- Right: a detailed self-introduction\n\n[Right side]\n1. Section title: \"About Me\"\n2. Detailed introduction (3-4 paragraphs):\n   - Who you are and what you do\n   - Your background\n   - Your interests\n   - Your career goals\n3. Quick facts:\n   - 📍 Location: Taiwan\n   - 💼 Experience: 3+ years\n   - 📧 Email: xxx@gmail.com\n4. A \"Download Resume\" button\n\n[Design]\n- A light background to set it apart\n- A border or shadow around the photo\n- Comfortable line height, easy to read\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計聯絡區塊：\n\n【佈局】\n- 左側：聯絡資訊\n- 右側：聯絡表單\n\n【左側內容】\n1. 標題：「Let's Connect」或「Get In Touch」\n2. 說明文字：歡迎合作、諮詢等\n3. 聯絡方式：\n   - 📧 Email: xxx@gmail.com\n   - 📍 Location: Taiwan\n   - 📱 Phone: (可選)\n4. 社群連結圖標\n\n【右側表單】\n- 姓名輸入框\n- Email 輸入框\n- 主旨輸入框\n- 訊息多行輸入框\n- 送出按鈕\n\n【表單樣式】\n- 輸入框圓角、淡邊框\n- focus 時邊框變色\n- 按鈕使用主題色\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a contact section:\n\n[Layout]\n- Left: contact information\n- Right: contact form\n\n[Left side]\n1. Title: \"Let's Connect\" or \"Get In Touch\"\n2. A short note: open to collaboration, enquiries, etc.\n3. Contact details:\n   - 📧 Email: xxx@gmail.com\n   - 📍 Location: Taiwan\n   - 📱 Phone: (optional)\n4. Social media icons\n\n[Right side: form]\n- Name field\n- Email field\n- Subject field\n- Multi-line message field\n- Submit button\n\n[Form style]\n- Rounded fields with light borders\n- Border changes color on focus\n- Button uses the theme color\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計作品集頁尾：\n\n【內容】\n1. Email 連結（可點擊發送郵件）\n2. 社群圖標列：\n   - GitHub\n   - LinkedIn\n   - Twitter\n   - Dribbble（設計師）\n   - Instagram（可選）\n3. 版權聲明：© [今年年份] Your Name. All rights reserved.\n\n【社群圖標樣式】\n- 使用 SVG 或 Font Awesome\n- 排列整齊、間距一致\n- hover 效果：顏色變化或上移\n\n【整體設計】\n- 背景：深色或淺色皆可\n- 內容置中\n- 簡約不複雜\n\n參考 CommunityPro portfolio 的頁尾設計\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a portfolio footer:\n\n[Content]\n1. Email link (opens an email when clicked)\n2. Social icons:\n   - GitHub\n   - LinkedIn\n   - Twitter\n   - Dribbble (for designers)\n   - Instagram (optional)\n3. Copyright: © [current year] Your Name. All rights reserved.\n\n[Social icon style]\n- Use SVG or Font Awesome\n- Neatly aligned with even spacing\n- Hover effect: color change or move up\n\n[Overall design]\n- Dark or light background\n- Centered content\n- Simple and uncluttered\n\nUse the footer of the CommunityPro portfolio as a reference\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個完整的開發者作品集單頁網站：\n\n【設計風格】\n- 現代、專業、技術感\n- 配色：深藍黑(#1a1a2e) + 黃色強調(#f9d423)\n- 字體清晰、程式碼風格\n\n【頁面結構】\n\n1️⃣ 導航欄\n- Logo（文字）\n- 選單：Projects, Skills, About, Contact\n- Resume 按鈕\n\n2️⃣ Hero 區塊\n- 「Hi, I'm [Name]」\n- 「Frontend Developer & UI Designer」\n- 簡短介紹（2-3 行）\n- 兩個按鈕：View Projects / Contact Me\n- 右側：開發者插圖或抽象圖形\n\n3️⃣ 專案展示區\n- 區塊標題：「Featured Projects」\n- 6 張專案卡片（3x2 網格）\n- 每張卡片：截圖背景、專案名、技術標籤、GitHub/Live 連結\n\n4️⃣ 技能區塊\n- 區塊標題：「Skills & Tools」\n- 技能圖標牆或分類卡片\n- 涵蓋：前端、後端、工具、設計\n\n5️⃣ 關於我\n- 照片 + 詳細自我介紹\n- 背景經歷\n- 下載履歷按鈕\n\n6️⃣ 聯絡區塊\n- 聯絡表單\n- 或直接顯示 Email + 社群連結\n\n7️⃣ 頁尾\n- Email\n- 社群圖標（GitHub, LinkedIn, Twitter）\n- 版權聲明\n\n【響應式設計】\n- 完整支援手機、平板、桌面\n- 導航變漢堡選單\n- 網格調整欄數\n\n【動畫效果】\n- 滾動漸入動畫\n- 按鈕 hover 效果\n- 卡片 hover 效果\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a complete one-page developer portfolio website:\n\n[Design style]\n- Modern, professional, technical\n- Colors: dark navy (#1a1a2e) + yellow accent (#f9d423)\n- Clear fonts with a code-like feel\n\n[Page structure]\n\n1️⃣ Navigation bar\n- Logo (text)\n- Menu: Projects, Skills, About, Contact\n- Resume button\n\n2️⃣ Hero section\n- \"Hi, I'm [Name]\"\n- \"Frontend Developer & UI Designer\"\n- A short introduction (2-3 lines)\n- Two buttons: View Projects / Contact Me\n- Right side: a developer illustration or abstract graphic\n\n3️⃣ Projects section\n- Section title: \"Featured Projects\"\n- 6 project cards (3x2 grid)\n- Each card: screenshot background, project name, tech tags, GitHub/Live links\n\n4️⃣ Skills section\n- Section title: \"Skills & Tools\"\n- A skill icon wall or category cards\n- Covering: frontend, backend, tools, design\n\n5️⃣ About me\n- Photo + detailed self-introduction\n- Background\n- \"Download Resume\" button\n\n6️⃣ Contact section\n- Contact form\n- Or show Email + social links directly\n\n7️⃣ Footer\n- Email\n- Social icons (GitHub, LinkedIn, Twitter)\n- Copyright notice\n\n[Responsive design]\n- Full support for mobile, tablet and desktop\n- Navigation becomes a hamburger menu\n- Grids change their number of columns\n\n[Animation]\n- Fade-in on scroll\n- Button hover effects\n- Card hover effects\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個設計師作品集網站：\n\n【設計風格】\n- 視覺導向、創意大膽\n- 大量留白、圖片為主\n- 配色可較活潑或優雅\n- 展現設計品味\n\n【頁面結構】\n\n1️⃣ 導航欄（極簡）\n- Logo\n- Work / About / Contact\n\n2️⃣ Hero 區塊\n- 大型作品輪播或拼貼\n- 簡短標語\n- 「View Work」按鈕\n\n3️⃣ 精選作品\n- 大面積作品圖展示\n- Hover 顯示專案名稱\n- 點擊查看詳情\n- Masonry 或大圖排列\n\n4️⃣ 設計流程（可選）\n- Research → Design → Test → Deliver\n- 圖標 + 說明\n\n5️⃣ 關於我\n- 大頭照\n- 設計理念\n- 使用工具\n\n6️⃣ 聯絡\n- 大型 CTA 區塊\n- 「Let's work together」\n\n作品圖片是重點，文字精簡\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a designer portfolio website:\n\n[Design style]\n- Visual, creative and bold\n- Lots of white space, images first\n- Lively or elegant colors\n- Show your design taste\n\n[Page structure]\n\n1️⃣ Navigation bar (minimal)\n- Logo\n- Work / About / Contact\n\n2️⃣ Hero section\n- A large carousel or collage of work\n- A short tagline\n- \"View Work\" button\n\n3️⃣ Selected work\n- Large images of your work\n- Show the project name on hover\n- Click to see details\n- Masonry or large-image layout\n\n4️⃣ Design process (optional)\n- Research → Design → Test → Deliver\n- Icons + short explanations\n\n5️⃣ About me\n- Headshot\n- Design philosophy\n- Tools you use\n\n6️⃣ Contact\n- A large CTA section\n- \"Let's work together\"\n\nThe images are the focus; keep the text short\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個極簡風格的作品集：\n\n【設計原則】\n- Less is more\n- 大量留白\n- 只保留必要元素\n- 排版優雅、字體講究\n\n【頁面內容】（精簡）\n\n1️⃣ 導航（極簡）\n- 名字\n- 三個連結\n\n2️⃣ Hero（極簡）\n- 名字（大）\n- 一句話定位\n- 無多餘裝飾\n\n3️⃣ 精選作品（3-4 個）\n- 只有圖片和名稱\n- 大面積展示\n\n4️⃣ 聯絡\n- Email\n- 社群連結\n\n【配色】\n- 黑白灰為主\n- 最多一個強調色\n\n【字體】\n- 選用優雅的字體\n- 字重變化產生層次\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a minimal portfolio:\n\n[Design principles]\n- Less is more\n- Lots of white space\n- Keep only what is essential\n- Elegant layout and carefully chosen fonts\n\n[Page content] (short)\n\n1️⃣ Navigation (minimal)\n- Your name\n- Three links\n\n2️⃣ Hero (minimal)\n- Your name (large)\n- A one-line tagline\n- No extra decoration\n\n3️⃣ Selected work (3-4 projects)\n- Only images and names\n- Shown large\n\n4️⃣ Contact\n- Email\n- Social links\n\n[Colors]\n- Mainly black, white and gray\n- At most one accent color\n\n[Fonts]\n- Choose an elegant font\n- Use font weights to create hierarchy\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個創意風格的作品集：\n\n【設計風格】\n- 大膽、獨特、有個性\n- 打破常規排版\n- 豐富的動畫和互動\n- 強烈的視覺衝擊\n\n【創意元素建議】\n- 不對稱佈局\n- 大膽的顏色組合\n- 創意的滑鼠游標\n- 文字動畫效果\n- 3D 或視差效果\n- 獨特的 loading 動畫\n\n【頁面結構】\n可以打破傳統，但要有：\n- 個人介紹\n- 作品展示\n- 聯絡方式\n\n【技術】\n- 可使用 GSAP 動畫\n- CSS 進階效果\n- Canvas 或 WebGL（可選）\n\n展現你的創意和技術能力\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案。": "Please design a creative portfolio:\n\n[Design style]\n- Bold, unique, full of personality\n- Break the usual layout rules\n- Rich animation and interaction\n- Strong visual impact\n\n[Creative ideas]\n- Asymmetric layout\n- Bold color combinations\n- A creative mouse cursor\n- Text animation\n- 3D or parallax effects\n- A unique loading animation\n\n[Page structure]\nYou can break the rules, but include:\n- An introduction\n- Your work\n- Contact details\n\n[Technology]\n- GSAP animation is welcome\n- Advanced CSS effects\n- Canvas or WebGL (optional)\n\nShow off your creativity and technical skill\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript.", "請設計一個深色主題的作品集：\n\n【配色方案】\n- 背景：#0a0a0f 或 #1a1a2e\n- 文字：#e0e0e0（主）#888（次）\n- 強調：青色 #00d9c0 或紫色 #6c63ff\n- 漸層：紫色到青色\n\n【視覺效果】\n- 玻璃擬態卡片\n- 發光效果（glow）\n- 微粒子或星空背景\n- 霓虹風格強調\n\n【頁面結構】\n標準作品集結構：\n- 導航、Hero、專案、技能、關於、聯絡\n\n【特殊效果】\n- 滑鼠追蹤光暈\n- 卡片邊框發光\n- 按鈕發光 hover\n\n適合開發者、科技領域\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a dark-theme portfolio:\n\n[Color scheme]\n- Background: #0a0a0f or #1a1a2e\n- Text: #e0e0e0 (main), #888 (secondary)\n- Accent: cyan #00d9c0 or purple #6c63ff\n- Gradient: purple to cyan\n\n[Visual effects]\n- Glassmorphism cards\n- Glow effects\n- Particles or a starry background\n- Neon-style accents\n\n[Page structure]\nStandard portfolio structure:\n- Navigation, Hero, Projects, Skills, About, Contact\n\n[Special effects]\n- A glow that follows the mouse\n- Glowing card borders\n- Buttons that glow on hover\n\nIdeal for developers and tech fields\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一個自由工作者的作品集：\n\n【目標】\n- 吸引潛在客戶\n- 展示服務項目\n- 建立信任感\n- 促進聯絡轉換\n\n【頁面結構】\n\n1️⃣ Hero\n- 標語強調價值：「I help businesses build beautiful websites」\n- CTA：「Hire Me」或「Get a Quote」\n\n2️⃣ 服務項目\n- 網站設計\n- 前端開發\n- UI/UX 設計\n- 品牌識別\n每項服務配圖標和說明\n\n3️⃣ 精選作品\n- 作品配客戶名稱\n- 可放成果數據\n\n4️⃣ 客戶評價\n- 3-5 則推薦\n- 頭像、姓名、公司、評價內容\n- 輪播或網格\n\n5️⃣ 工作流程\n- 諮詢 → 報價 → 設計 → 交付\n\n6️⃣ CTA 區塊\n- 「Ready to start your project?」\n- 聯絡按鈕\n\n7️⃣ 聯絡表單\n- 姓名、Email、專案描述、預算範圍\n\n請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。": "Please design a freelancer portfolio:\n\n[Goals]\n- Attract potential clients\n- Show your services\n- Build trust\n- Turn visitors into enquiries\n\n[Page structure]\n\n1️⃣ Hero\n- A tagline that stresses value: \"I help businesses build beautiful websites\"\n- CTA: \"Hire Me\" or \"Get a Quote\"\n\n2️⃣ Services\n- Web design\n- Frontend development\n- UI/UX design\n- Brand identity\nGive each service an icon and a description\n\n3️⃣ Selected work\n- Show client names with each project\n- Add results or numbers if you have them\n\n4️⃣ Client reviews\n- 3-5 testimonials\n- Avatar, name, company and review\n- Carousel or grid\n\n5️⃣ Work process\n- Consultation → Quote → Design → Delivery\n\n6️⃣ CTA section\n- \"Ready to start your project?\"\n- Contact button\n\n7️⃣ Contact form\n- Name, Email, project description, budget range\n\nPlease build it as a single HTML file using HTML + CSS + JavaScript, with no frameworks.", "請設計一套完整的作品集網站，包含 4 個頁面：\n\n【共用元素】\n- 統一的導航欄\n- 統一的頁尾\n- 一致的設計風格\n- 響應式設計\n\n📄 第 1 頁：首頁 (index.html)\n─────────────────────\n- 導航欄\n- Hero：姓名、職稱、簡介、CTA 按鈕\n- 精選作品（3-4 個）+ 查看全部連結\n- 技能概覽\n- CTA 區塊：聯絡邀請\n- 頁尾\n\n📄 第 2 頁：作品列表 (works.html)\n─────────────────────\n- 頁面標題：「My Work」\n- 分類篩選按鈕\n- 所有作品卡片網格（可 6-12 個）\n- 點擊進入作品詳情\n\n📄 第 3 頁：作品詳情 (work-detail.html)\n─────────────────────\n- 返回按鈕\n- 作品大圖展示\n- 專案名稱\n- 專案資訊：類型、時間、角色、技術\n- 專案描述（詳細）\n- 更多截圖\n- GitHub / Live Demo 連結\n- 上一個 / 下一個專案導航\n\n📄 第 4 頁：關於/聯絡 (about.html)\n─────────────────────\n- 頁面標題：「About Me」\n- 大頭照 + 詳細自我介紹\n- 經歷時間軸\n- 技能詳細列表\n- 聯絡表單\n- 社群連結\n\n請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。": "Please design a complete portfolio website with 4 pages:\n\n[Shared elements]\n- The same navigation bar\n- The same footer\n- A consistent design style\n- Responsive design\n\n📄 Page 1: Home (index.html)\n─────────────────────\n- Navigation bar\n- Hero: name, job title, bio, CTA buttons\n- Selected work (3-4 projects) + \"View all\" link\n- Skills overview\n- CTA section: invitation to get in touch\n- Footer\n\n📄 Page 2: Work list (works.html)\n─────────────────────\n- Page title: \"My Work\"\n- Category filter buttons\n- A grid of all project cards (6-12)\n- Click a card to open its details\n\n📄 Page 3: Project detail (work-detail.html)\n─────────────────────\n- Back button\n- Large project image\n- Project name\n- Project info: type, date, role, technology\n- Detailed description\n- More screenshots\n- GitHub / Live Demo links\n- Previous / next project navigation\n\n📄 Page 4: About / Contact (about.html)\n─────────────────────\n- Page title: \"About Me\"\n- Headshot + detailed self-introduction\n- Experience timeline\n- Detailed skills list\n- Contact form\n- Social links\n\nPlease create a separate HTML file for each page. Put the CSS and JavaScript inside each HTML file, and do not use any frameworks.", "請設計一套含部落格的作品集網站，包含 6 個頁面：\n\n【共用元素】\n- 統一的導航欄（含 Blog 連結）和頁尾\n- 一致的設計風格、響應式設計\n\n【基本的 4 個頁面】\n📄 第 1 頁：首頁 (index.html)：Hero、精選作品、技能概覽、聯絡邀請\n📄 第 2 頁：作品列表 (works.html)：分類篩選 + 作品卡片網格\n📄 第 3 頁：作品詳情 (work-detail.html)：大圖、專案資訊、描述、連結\n📄 第 4 頁：關於/聯絡 (about.html)：自我介紹、經歷、技能、聯絡表單\n\n【新增：部落格的 2 個頁面】\n\n📄 第 5 頁：部落格列表 (blog.html)\n─────────────────────\n- 頁面標題：「Blog」\n- 文章卡片列表\n- 每張卡片：封面圖、標題、摘要、日期、標籤\n- 分頁或載入更多\n\n📄 第 6 頁：文章內頁 (blog-post.html)\n─────────────────────\n- 文章標題\n- 發布日期、閱讀時間\n- 封面大圖\n- 文章內容（良好排版）\n- 標籤\n- 分享按鈕\n- 相關文章推薦\n\n適合想分享技術文章的開發者\n\n請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。": "Please design a portfolio website with a blog, 6 pages in total:\n\n[Shared elements]\n- The same navigation bar (with a Blog link) and footer on every page\n- A consistent design style and responsive design\n\n[The 4 basic pages]\n📄 Page 1: Home (index.html): Hero, featured work, skills overview, contact invitation\n📄 Page 2: Work list (works.html): category filter + grid of work cards\n📄 Page 3: Work detail (work-detail.html): large image, project info, description, links\n📄 Page 4: About/Contact (about.html): bio, experience, skills, contact form\n\n[New: 2 blog pages]\n\n📄 Page 5: Blog list (blog.html)\n─────────────────────\n- Page title: \"Blog\"\n- A list of article cards\n- Each card: cover image, title, summary, date, tags\n- Pagination or \"Load more\"\n\n📄 Page 6: Article page (blog-post.html)\n─────────────────────\n- Article title\n- Publish date and reading time\n- Large cover image\n- Article content (well formatted)\n- Tags\n- Share buttons\n- Related articles\n\nIdeal for developers who want to share tech articles\n\nPlease create a separate HTML file for each page. Put the CSS and JavaScript inside each HTML file, and do not use any frameworks.", "作品集 + 部落格（6頁）": "Portfolio + Blog (6 pages)"};
         const en = t => EN[t] || t;
         // 資料庫
         const componentsData = {
@@ -1370,21 +1384,34 @@
 - 手機版變成上下排列（圖片在上）
 - 文字置中對齊
 
-請用 HTML + CSS 製作，不需要 JavaScript。` },
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` },
                     { icon: '🖼️', name: '背景大圖版', desc: '全幅背景圖', prompt: `請設計一個背景大圖的 Hero 區塊：
 
-【佈局】全螢幕背景圖 + 內容覆蓋在上方
+【佈局】
+- 全螢幕背景圖（高度 100vh，background-size: cover）
+- 內容覆蓋在背景圖上方，水平垂直置中
 
 【內容】
-- 半透明遮罩確保文字可讀
-- 內容置中顯示
-- 姓名、職稱、簡介、按鈕
+1. 姓名（大字體 48-64px）
+2. 職稱（20-24px）
+3. 一到兩行的自我介紹
+4. 兩個按鈕：「View Projects」（主要按鈕）、「Contact Me」（線框按鈕）
+
+【背景圖】
+- 先用漸層色塊或佔位圖片，並在註解標明要換成自己的照片
+- 加上半透明深色遮罩，確保白色文字清楚可讀
 
 【特效】
-- 背景圖輕微縮放動畫
-- 文字漸入動畫
+- 背景圖輕微縮放動畫（約 20 秒，慢慢放大）
+- 文字由下往上漸入
 
-適合有專業照片的設計師` }
+【響應式】
+- 手機版標題縮小到 32-36px
+- 按鈕改成上下排列
+
+適合有專業照片的設計師。
+
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` }
                 ]
             },
             'hero-typing': {
@@ -1419,7 +1446,7 @@
 - 社群連結圖標列
 - CTA 按鈕
 
-請用 HTML + CSS + JavaScript 製作。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'hero-minimal': {
@@ -1447,7 +1474,13 @@
 - 文字淡入
 - 箭頭上下浮動
 
-極度簡約，讓名字成為焦點` }
+【響應式】
+- 手機版名字縮小到 40-48px
+- 左右保留 20px 邊距
+
+極度簡約，讓名字成為焦點
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1479,7 +1512,7 @@
 - 768px 以下顯示漢堡選單
 - 選單從側邊滑入或下拉
 
-請用 HTML + CSS + JavaScript 製作。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'nav-transparent': {
@@ -1503,7 +1536,17 @@
 - 切換 CSS class
 - 使用 transition 平滑過渡
 
-適合有大圖或深色 Hero 區塊的作品集` }
+【導航內容】
+- 左側：Logo（文字）
+- 右側：Projects、About、Contact 三個連結
+- 下方放一個深色的 Hero 區塊和足夠長的內容，方便測試滾動效果
+
+【響應式】
+- 768px 以下顯示漢堡選單
+
+適合有大圖或深色 Hero 區塊的作品集
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1543,23 +1586,35 @@
 - GitHub：fab fa-github
 - Live：fas fa-external-link-alt 或 fas fa-globe
 
-請提供 6 張卡片的 HTML 結構。` },
-                    { icon: '📋', name: '白底資訊卡片', desc: '圖片+下方資訊', prompt: `請設計白底樣式的專案卡片：
+請提供 6 張卡片的 HTML 結構。
 
-【卡片結構】
-- 上方：專案截圖
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` },
+                    { icon: '📋', name: '白底資訊卡片', desc: '圖片+下方資訊', prompt: `請設計白底樣式的專案卡片區塊：
+
+【區塊標題】
+- 「Featured Projects」
+
+【卡片網格】
+- 使用 CSS Grid
+- 桌面 3 欄、平板 2 欄、手機 1 欄
+- 間距 20-25px
+
+【單張卡片結構】
+- 上方：專案截圖（高度約 180-200px，先用佔位色塊）
 - 下方白底區域：
   - 專案名稱
-  - 簡短描述
-  - 技術標籤
-  - 連結按鈕
+  - 簡短描述（2-3 行）
+  - 技術標籤（例如 HTML、CSS、JavaScript）
+  - 兩個連結按鈕：GitHub、Live Demo
 
 【樣式】
 - 白色背景
-- 圓角 + 陰影
-- hover 整張上移 + 陰影加深
+- 圓角 12-16px + 淡陰影
+- hover 時整張卡片上移 + 陰影加深
 
-更適合需要詳細說明的專案` }
+請提供 6 張卡片。更適合需要詳細說明的專案。
+
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。` }
                 ]
             },
             'project-hover': {
@@ -1585,7 +1640,9 @@
 【程式碼重點】
 - overflow: hidden 裁切
 - position: relative/absolute
-- 偽元素或獨立 div 做 overlay` }
+- 偽元素或獨立 div 做 overlay
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'project-featured': {
@@ -1611,7 +1668,12 @@
 - 圖片可加入瀏覽器框架裝飾
 - 背景可加入淡色區塊
 
-適合展示 2-3 個重點專案` }
+【響應式】
+- 手機版改成上下排列：圖片在上、文字在下
+
+適合展示 2-3 個重點專案
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'project-filter': {
@@ -1641,7 +1703,9 @@
 
 【卡片】
 - 使用前面設計的專案卡片樣式
-- 加入 data-category="web" 等屬性` }
+- 加入 data-category="web" 等屬性
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1678,7 +1742,9 @@
 
 【佈局選項】
 - 單欄全寬
-- 或雙欄並排` }
+- 或雙欄並排
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'skill-icons': {
@@ -1710,7 +1776,9 @@
 - 顯示更多資訊
 
 【技能範例】
-HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
+HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'skill-cards': {
@@ -1745,7 +1813,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 技能標籤列表
 - 不同分類可用不同顏色
 
-四張卡片網格排列` }
+四張卡片網格排列
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1776,7 +1846,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 【設計】
 - 背景可用淺色區分
 - 照片加入邊框或陰影裝飾
-- 文字行高舒適、易讀` }
+- 文字行高舒適、易讀
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'contact-section': {
@@ -1808,7 +1880,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 【表單樣式】
 - 輸入框圓角、淡邊框
 - focus 時邊框變色
-- 按鈕使用主題色` }
+- 按鈕使用主題色
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'footer-social': {
@@ -1825,7 +1899,7 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
    - Twitter
    - Dribbble（設計師）
    - Instagram（可選）
-3. 版權聲明：© 2024 Your Name. All rights reserved.
+3. 版權聲明：© [今年年份] Your Name. All rights reserved.
 
 【社群圖標樣式】
 - 使用 SVG 或 Font Awesome
@@ -1837,7 +1911,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 內容置中
 - 簡約不複雜
 
-參考 CommunityPro portfolio 的頁尾設計` }
+參考 CommunityPro portfolio 的頁尾設計
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -1901,7 +1977,7 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 按鈕 hover 效果
 - 卡片 hover 效果
 
-請用 HTML + CSS + JavaScript 製作單一檔案。` }
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-designer': {
@@ -1946,7 +2022,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 大型 CTA 區塊
 - 「Let's work together」
 
-作品圖片是重點，文字精簡` }
+作品圖片是重點，文字精簡
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-minimal': {
@@ -1986,7 +2064,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 
 【字體】
 - 選用優雅的字體
-- 字重變化產生層次` }
+- 字重變化產生層次
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-creative': {
@@ -2020,7 +2100,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - CSS 進階效果
 - Canvas 或 WebGL（可選）
 
-展現你的創意和技術能力` }
+展現你的創意和技術能力
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案。` }
                 ]
             },
             'full-dark': {
@@ -2050,7 +2132,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 卡片邊框發光
 - 按鈕發光 hover
 
-適合開發者、科技領域` }
+適合開發者、科技領域
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
             'full-freelancer': {
@@ -2095,7 +2179,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 聯絡按鈕
 
 7️⃣ 聯絡表單
-- 姓名、Email、專案描述、預算範圍` }
+- 姓名、Email、專案描述、預算範圍
+
+請用 HTML + CSS + JavaScript 製作成單一 HTML 檔案，不使用任何框架。` }
                 ]
             },
 
@@ -2148,19 +2234,26 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 聯絡表單
 - 社群連結
 
-請為每個頁面生成獨立的 HTML 檔案。` }
+請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。` }
                 ]
             },
             'multi-portfolio-blog': {
                 emoji: '📝',
-                title: '作品集 + 部落格（5頁）',
+                title: '作品集 + 部落格（6頁）',
                 variants: [
-                    { icon: '✍️', name: '含部落格功能', desc: '分享技術文章', prompt: `請設計一套含部落格的作品集網站，包含 5 個頁面：
+                    { icon: '✍️', name: '含部落格功能', desc: '分享技術文章', prompt: `請設計一套含部落格的作品集網站，包含 6 個頁面：
 
-【基礎架構】
-同「完整作品集網站（4頁）」
+【共用元素】
+- 統一的導航欄（含 Blog 連結）和頁尾
+- 一致的設計風格、響應式設計
 
-【新增：部落格功能】
+【基本的 4 個頁面】
+📄 第 1 頁：首頁 (index.html)：Hero、精選作品、技能概覽、聯絡邀請
+📄 第 2 頁：作品列表 (works.html)：分類篩選 + 作品卡片網格
+📄 第 3 頁：作品詳情 (work-detail.html)：大圖、專案資訊、描述、連結
+📄 第 4 頁：關於/聯絡 (about.html)：自我介紹、經歷、技能、聯絡表單
+
+【新增：部落格的 2 個頁面】
 
 📄 第 5 頁：部落格列表 (blog.html)
 ─────────────────────
@@ -2179,10 +2272,9 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
 - 分享按鈕
 - 相關文章推薦
 
-【導航更新】
-- 加入 Blog 連結
+適合想分享技術文章的開發者
 
-適合想分享技術文章的開發者` }
+請為每個頁面生成獨立的 HTML 檔案。每個 HTML 檔案都把 CSS 和 JavaScript 寫在同一個檔案裡，不使用任何框架。` }
                 ]
             }
         };
@@ -2260,6 +2352,20 @@ HTML5, CSS3, JavaScript, React, Vue, Node.js, Python, Git, Figma, Photoshop` }
             } else {
                 navbar.classList.remove('scrolled');
             }
+        });
+
+
+        // v2: 手機選單
+        (function () {
+            const t = document.getElementById('navToggle'), m = document.querySelector('.nav-menu');
+            const set = o => { m.classList.toggle('open', o); t.setAttribute('aria-expanded', o); t.innerHTML = o ? '✕' : '☰'; };
+            t.addEventListener('click', () => set(!m.classList.contains('open')));
+            m.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+        })();
+        // v2: 卡片可用鍵盤操作（Tab 選取，Enter 或空白鍵開啟）
+        document.querySelectorAll('.card, .full-page-card').forEach(c => {
+            c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+            c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
         });
 
         // ESC 關閉 Modal

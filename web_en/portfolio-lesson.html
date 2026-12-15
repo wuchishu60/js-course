@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-bi="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品集實作課：用 AI 一段一段做出作品集 Portfolio Lesson | 樹哥學習天地</title>
+<meta name="description" content="用 AI 一段一段做出自己的作品集網頁：填入姓名和作品，指令自動產生，複製貼給 AI，存成 index.html。含接續指令、常用修改指令與檢查清單。— 樹哥學習天地">
+<meta name="keywords" content="作品集網頁, AI 網頁設計, 作品集教學, HTML CSS, 樹哥, 樹哥學習天地, 樹哥學習平台, 樹哥教學平台">
+<meta name="author" content="樹哥">
+<link rel="canonical" href="https://cc5.ocu.edu.tw/wu/web_en/portfolio-lesson.html">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品集實作課：用 AI 一段一段做出作品集 Portfolio Lesson | 樹哥學習天地">
+<meta property="og:description" content="用 AI 一段一段做出自己的作品集網頁，指令自動產生，複製就能用。">
+<meta property="og:url" content="https://cc5.ocu.edu.tw/wu/web_en/portfolio-lesson.html">
+<meta property="og:image" content="https://cc5.ocu.edu.tw/wu/web/tree_bro.jpg">
+<style>
+:root{--ink:#1a1a2e;--muted:#5d6475;--bg:#fafafa;--card:#fff;--line:#e6e8ee;--yellow:#f9d423;--yellow-soft:#fff6c9;--purple:#6c63ff;--teal:#0a9d8c;--teal-soft:#e2f6f3;--red:#c8442f;--red-soft:#fdeeea;--code:#1a1a2e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC','Segoe UI',sans-serif;font-size:17px;line-height:1.75}
+a{color:#3b35c9}
+.en{display:block;color:var(--muted);font-weight:400;font-size:1em}
+.en-i{color:var(--muted);font-weight:400;font-size:1em;margin-left:.35em}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);text-decoration:none;min-height:44px}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+.top nav a:hover{background:#f1f2f6}
+.top nav a.on{background:var(--ink);color:#fff}
+.bar{height:6px;background:#eef0f4}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+header.hero{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;padding:clamp(28px,5vw,56px) 0}
+header.hero .en,header.hero .en-i{color:#c9cfdd}
+.badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:14px;padding:4px 14px;border-radius:999px;margin-bottom:14px}
+header.hero h1{font-size:clamp(28px,5.2vw,44px);line-height:1.25;margin:0 0 10px}
+header.hero p{margin:0;max-width:44rem}
+.badge .en-i,.blocks .now small .en-i{color:inherit}
+main{padding:20px 0 40px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:clamp(21px,3.4vw,26px);line-height:1.35;margin:0 0 10px;display:flex;gap:12px;align-items:flex-start}
+h2 .no{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:900;font-size:18px}
+h2 .mins{margin-left:auto;flex:0 0 auto;font-size:14px;font-weight:700;color:var(--muted);background:#f1f2f6;border-radius:999px;padding:2px 12px;align-self:center;white-space:nowrap}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+ol,ul{margin:8px 0;padding-left:26px}li{margin-bottom:6px}
+code,kbd{font-family:Consolas,'Courier New',monospace;font-size:.92em}
+code{background:#f1f2f6;border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+kbd{border:1px solid #cfd3dc;border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff}
+.tip,.warn{border-radius:10px;padding:10px 14px;margin:12px 0}
+.tip{background:var(--teal-soft)}.tip b{color:var(--teal)}
+.warn{background:var(--red-soft)}.warn b{color:var(--red)}
+.blocks{display:grid;gap:6px;max-width:600px;margin:12px 0}
+.blocks div{border:2px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;background:#fff;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.blocks div.now{background:var(--yellow)}
+.blocks small{font-weight:400;color:var(--muted);font-size:1em}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:460px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px}th .en{color:#c9cfdd}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.form{display:grid;gap:12px;margin:14px 0;background:#f7f8fb;border-radius:12px;padding:14px}
+.form label{display:grid;gap:4px;font-weight:700}
+.form input[type=text],.form textarea,.form select{font:inherit;font-size:17px;width:100%;min-height:46px;padding:9px 12px;border:1.5px solid #cfd3dc;border-radius:10px;background:#fff;color:var(--ink)}
+.form textarea{min-height:76px;resize:vertical}
+.row2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:700;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #cfd3dc;background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button[aria-pressed=true] .en-i{color:#c9cfdd}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.2)}
+.plabel{font-weight:800;margin:14px 0 6px}
+.pbox{position:relative;background:var(--code);border-radius:12px;padding:16px}
+.pbox pre{margin:0;color:#e6e8f0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Microsoft JhengHei','Noto Sans TC',Consolas,monospace;font-size:15px;line-height:1.7;max-height:340px;overflow:auto}
+.copy{font:inherit;font-weight:800;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--yellow);color:var(--ink);cursor:pointer;margin-bottom:10px}
+.copy.done{background:var(--teal);color:#fff}
+.copy .en-i{color:inherit;opacity:.85}
+.done-row{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-weight:800;min-height:44px;cursor:pointer}
+.done-row input{width:24px;height:24px;accent-color:var(--teal);flex:0 0 auto}
+.demo{background:var(--yellow-soft);border:2px dashed #d9b400;border-radius:12px;padding:6px 14px;margin:14px 0}
+.demo summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.demo[open]{padding-bottom:14px}
+.tree{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;font-weight:700}
+.tree .in{padding-left:28px;font-weight:400}
+.tree .later{color:var(--muted)}
+.tree small{font-size:1em;color:var(--muted);margin-left:.4em}
+.fix{display:grid;gap:10px}
+.fix .it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fix .q{font-weight:800;margin-bottom:6px}
+.fix pre{margin:0 0 8px;background:#f1f2f6;border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:16px}
+.fix .copy{margin:0}
+footer{background:#1a1a2e;color:#c9cfdd;text-align:center;padding:22px 16px;font-size:15px}
+@media (max-width:600px){body{font-size:16px}section.card{padding:16px}h2{flex-wrap:wrap}h2 .mins{margin-left:52px}.top nav a{padding:0 9px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="../web/tree_bro.jpg" alt="樹哥" onerror="this.style.display='none'">作品集實作課 <span class="en-i" lang="en">Portfolio Lesson</span></a>
+  <nav aria-label="語言 Language"><a href="../web/portfolio-lesson.html" lang="zh-Hant">中文</a><a href="../web_en/portfolio-lesson.html" class="on" aria-current="page">中英 EN</a></nav>
+</div><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+
+<header class="hero" id="top"><div class="wrap">
+  <span class="badge">實作課 · 約 100 分鐘 <span class="en-i" lang="en">Hands-on · about 100 minutes</span></span>
+  <h1>用 AI 一段一段做出自己的作品集<span class="en" lang="en">Build your own portfolio with AI, one block at a time</span></h1>
+  <p>照著步驟做：在每一步填入自己的資料，指令會自動產生。複製指令貼給 AI，把 AI 給的程式碼存成 index.html，就會看到網頁一段一段長出來。<span class="en" lang="en">Follow the steps: fill in your own details in each step and the prompt is written for you. Copy it to an AI, save the code the AI gives you as index.html, and watch your page grow block by block.</span></p>
+</div></header>
+
+<main><div class="wrap">
+
+<section class="card" id="s0">
+  <h2><span class="no">0</span><span>上課前先看懂三件事<span class="en" lang="en">Three things to understand first</span></span><span class="mins">5 分鐘 <span class="en-i" lang="en">5 min</span></span></h2>
+  <h3>一、網頁是由「區塊」疊起來的<span class="en" lang="en">1. A web page is a stack of blocks</span></h3>
+  <p>今天會做出下面這些區塊。每一步做一個，做完網頁就多一段。<span class="en" lang="en">Today you will build the blocks below. Each step adds one block to your page.</span></p>
+  <div class="blocks">
+    <div>導航欄 <span class="en-i" lang="en">Navigation bar</span> <small>步驟 6 <span class="en-i" lang="en">Step 6</span></small></div>
+    <div class="now">Hero 自我介紹 <span class="en-i" lang="en">Hero (introduction)</span> <small>步驟 2 <span class="en-i" lang="en">Step 2</span></small></div>
+    <div>專案展示 <span class="en-i" lang="en">Projects</span> <small>步驟 3 <span class="en-i" lang="en">Step 3</span></small></div>
+    <div>技能展示 <span class="en-i" lang="en">Skills</span> <small>步驟 4 <span class="en-i" lang="en">Step 4</span></small></div>
+    <div>關於我、金句橫幅、照片牆（選做） <span class="en-i" lang="en">About, quote banner, photo wall (optional)</span> <small>步驟 5 <span class="en-i" lang="en">Step 5</span></small></div>
+    <div>聯絡與頁尾 <span class="en-i" lang="en">Contact and footer</span> <small>步驟 7 <span class="en-i" lang="en">Step 7</span></small></div>
+  </div>
+  <div class="tip"><b>想先看做完的樣子？ <span class="en-i" lang="en">Want to see a finished one first?</span></b> <a href="shuge-portfolio.html" target="_blank" rel="noopener">樹哥的作品集</a>就是用這些區塊做出來的。<span class="en" lang="en"><a href="shuge-portfolio.html" target="_blank" rel="noopener">Shu-Ge's portfolio</a> is built from these same blocks.</span></div>
+  <h3>二、「指令」和「程式碼」不一樣<span class="en" lang="en">2. A prompt is not the same as code</span></h3>
+  <div class="tw"><table>
+    <tr><th></th><th>指令<span class="en" lang="en">Prompt</span></th><th>程式碼<span class="en" lang="en">Code</span></th></tr>
+    <tr><td><b>誰寫的<span class="en" lang="en">Who writes it</span></b></td><td>你（這一頁會幫你產生）<span class="en" lang="en">You (this page writes it for you)</span></td><td>AI<span class="en" lang="en">The AI</span></td></tr>
+    <tr><td><b>長什麼樣<span class="en" lang="en">What it looks like</span></b></td><td>「請設計一個…」<span class="en" lang="en">"Please design a..."</span></td><td><code>&lt;!DOCTYPE html&gt;…</code></td></tr>
+    <tr><td><b>拿來做什麼<span class="en" lang="en">What you do with it</span></b></td><td>貼給 AI<span class="en" lang="en">Paste it to the AI</span></td><td>存成 index.html<span class="en" lang="en">Save it as index.html</span></td></tr>
+  </table></div>
+  <h3>三、今天的做法只有四個動作，一直重複<span class="en" lang="en">3. Today is four actions, repeated</span></h3>
+  <ol>
+    <li>在這一頁填資料，按「複製指令」。<span class="en" lang="en">Fill in the form on this page and click Copy prompt.</span></li>
+    <li>貼到 AI（ChatGPT、Gemini、Claude 都可以），送出。<span class="en" lang="en">Paste it to an AI (ChatGPT, Gemini or Claude) and send.</span></li>
+    <li>把 AI 給的程式碼全部複製，貼進 index.html，存檔。<span class="en" lang="en">Copy all the code the AI gives you, paste it into index.html and save.</span></li>
+    <li>到瀏覽器按 <kbd>F5</kbd> 重新整理，看結果。<span class="en" lang="en">Press <kbd>F5</kbd> in the browser to refresh and see the result.</span></li>
+  </ol>
+  <div class="warn"><b>最重要的一件事： <span class="en-i" lang="en">The most important rule:</span></b> 整堂課都在「同一個」AI 對話裡做，不要開新對話。開了新對話，AI 就不記得前面做好的網頁。<span class="en" lang="en">Stay in the same AI conversation for the whole lesson. If you start a new chat, the AI forgets the page you already built.</span></div>
+  <label class="done-row"><input type="checkbox" data-done>我看懂了，開始做 <span class="en-i" lang="en">I understand. Let's start</span></label>
+</section>
+
+<section class="card" id="s1">
+  <h2><span class="no">1</span><span>準備兩樣材料：文案和照片<span class="en" lang="en">Prepare two things: your text and your photos</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <p>AI 很會做網頁，但它不認識你。網頁上要寫什麼、放哪張照片，要由你提供。材料準備得越具體，做出來的網頁越像你。<span class="en" lang="en">AI is good at building pages, but it does not know you. What the page says and which photos it shows must come from you. The more specific your material, the more the page looks like you.</span></p>
+  <h3>先做這件事：在桌面建立 web 資料夾<span class="en" lang="en">First: create a folder named web on the desktop</span></h3>
+  <p>在桌面按右鍵 →「新增」→「資料夾」，取名 <code>web</code>。今天的照片、文案和做出來的網頁，全部都放在這個資料夾裡。<span class="en" lang="en">Right-click the desktop → New → Folder, and name it <code>web</code>. Today's photos, text and the page you build all go into this one folder.</span></p>
+  <h3>材料一：文案。請 AI 用訪談的方式幫你寫<span class="en" lang="en">Material 1: your text. Let the AI interview you and write it</span></h3>
+  <p>不知道自我介紹怎麼寫？把下面的指令貼給 AI，它會一次問你一個問題，問完幫你整理成文案。<span class="en" lang="en">Not sure how to introduce yourself? Paste the prompt below to the AI. It asks you one question at a time, then turns your answers into text.</span></p>
+  <div data-out="p0"></div>
+  <ol>
+    <li>AI 寫好之後，把文案全部複製。<span class="en" lang="en">When the AI has finished, copy all of the text.</span></li>
+    <li>打開「記事本」貼上，另存新檔到桌面的 web 資料夾，檔名打 <code>copy.txt</code>。<span class="en" lang="en">Open Notepad, paste it, and save it into the web folder on the desktop as <code>copy.txt</code>.</span></li>
+    <li>之後每一步要填資料時，打開 copy.txt 複製貼上就可以。<span class="en" lang="en">In the later steps, open copy.txt and copy from it whenever you need to fill in a field.</span></li>
+  </ol>
+  <div class="tip"><b>文案要是真的。 <span class="en-i" lang="en">Your text must be true.</span></b> AI 寫出來的內容如果有你沒做過的事，請刪掉或改掉。<span class="en" lang="en">If the AI writes something you have not actually done, delete or change it.</span></div>
+  <h3>材料二：照片。放到桌面的 web 資料夾<span class="en" lang="en">Material 2: your photos. Put them in the web folder on the desktop</span></h3>
+  <ol>
+    <li>把要用的照片複製到桌面的 web 資料夾裡。<span class="en" lang="en">Copy the photos you want to use into the web folder on the desktop.</span></li>
+    <li>把檔名改成英文小寫，不要有中文和空格，例如 <code>me.jpg</code>、<code>photo1.jpg</code>。<span class="en" lang="en">Rename them in lowercase English with no Chinese characters or spaces, for example <code>me.jpg</code> and <code>photo1.jpg</code>.</span></li>
+  </ol>
+  <p>準備好之後，web 資料夾裡會有這些檔案：<span class="en" lang="en">When you are ready, the web folder contains these files:</span></p>
+  <div class="tree" aria-label="web 資料夾的內容 Contents of the web folder">
+    <div>📁 web</div>
+    <div class="in">📄 copy.txt <small>文案 <span class="en-i" lang="en">your text</span></small></div>
+    <div class="in">🖼️ me.jpg <small>頭像照片 <span class="en-i" lang="en">your photo</span></small></div>
+    <div class="in">🖼️ photo1.jpg、photo2.jpg … <small>其他照片（有的話） <span class="en-i" lang="en">other photos, if any</span></small></div>
+    <div class="in later">📄 index.html <small>步驟 2 才會出現 <span class="en-i" lang="en">appears in step 2</span></small></div>
+  </div>
+  <div class="warn"><b>AI 看不到你的照片。 <span class="en-i" lang="en">The AI cannot see your photos.</span></b> 它只會在程式碼裡寫上你告訴它的檔名。所以檔名要完全一樣（大小寫也要一樣），照片也要放在桌面的 web 資料夾裡，網頁才顯示得出來。AI 對話裡的預覽畫面看不到照片是正常的，存成 index.html 用瀏覽器打開才看得到。<span class="en" lang="en">It only writes the file names you give it into the code. The names must match exactly (including upper and lower case) and the photos must be in the web folder on the desktop, or the page cannot show them. It is normal that the preview inside the AI chat shows no photos. You will see them when you save index.html and open it in the browser.</span></div>
+  <ul>
+    <li>只用自己的照片。要用別人的照片，先得到對方同意。<span class="en" lang="en">Use only your own photos. To use someone else's, get their permission first.</span></li>
+    <li>今天沒有照片也沒關係，照片欄位留空，AI 會先用色塊代替，之後再換。<span class="en" lang="en">No photos today? Leave the photo fields empty. The AI uses a color block for now and you can replace it later.</span></li>
+  </ul>
+  <details class="demo">
+    <summary>老師示範用（學生不用點開） <span class="en-i" lang="en">For the teacher's demo (students can skip this)</span></summary>
+    <ol>
+      <li>把 <code>D:\web\lesson-demo-materials</code> 資料夾裡的 6 張照片和 copy.txt，複製到桌面的 web 資料夾。<span class="en" lang="en">Copy the 6 photos and copy.txt from <code>D:\web\lesson-demo-materials</code> into the web folder on the desktop.</span></li>
+      <li>按「填入樹哥的示範資料」，後面所有欄位會自動填好，指令也會跟著更新。<span class="en" lang="en">Click "Fill in Shu-Ge's demo data". Every field below is filled in and the prompts update.</span></li>
+      <li>照著步驟 2 到步驟 7 的指令依序貼給 AI（步驟 5 的 A、B、C 三個都做），做出來的網頁就會有和<a href="shuge-portfolio.html" target="_blank" rel="noopener">樹哥的作品集</a>一樣的區塊、文案和照片。示範完按「清空」。<span class="en" lang="en">Paste the prompts from step 2 to step 7 to the AI in order (do A, B and C in step 5). The page will have the same blocks, text and photos as <a href="shuge-portfolio.html" target="_blank" rel="noopener">Shu-Ge’s portfolio</a>. Click Clear when you finish.</span></li>
+    </ol>
+    <div class="chips"><button type="button" id="demoFill">填入樹哥的示範資料 <span class="en-i" lang="en">Fill in Shu-Ge's demo data</span></button><button type="button" id="demoClear">清空 <span class="en-i" lang="en">Clear</span></button></div>
+  </details>
+  <label class="done-row"><input type="checkbox" data-done>桌面的 web 資料夾裡有文案和照片了（或決定先不放照片） <span class="en-i" lang="en">The web folder on my desktop has my text and photos (or I will add photos later)</span></label>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="no">2</span><span>做第一個區塊：Hero 自我介紹<span class="en" lang="en">Build the first block: the Hero</span></span><span class="mins">20 分鐘 <span class="en-i" lang="en">20 min</span></span></h2>
+  <p>Hero 是訪客打開網頁第一眼看到的地方：你是誰、做什麼。<span class="en" lang="en">The Hero is the first thing visitors see: who you are and what you do.</span></p>
+  <div class="form">
+    <div class="row2">
+      <label>你的名字<span class="en" lang="en">Your name</span><input type="text" data-k="name" autocomplete="off" placeholder="王小明 / Alex Wang"></label>
+      <label>一句話介紹自己<span class="en" lang="en">One line about you</span><input type="text" data-k="tag" autocomplete="off" placeholder="喜歡做網頁的大一學生 / A first-year student who loves building websites"></label>
+    </div>
+    <label>自我介紹（兩三句）<span class="en" lang="en">About you (two or three sentences)</span><textarea data-k="intro" placeholder="用中文、英文或你自己的語言寫都可以。 Write in Chinese, English or your own language."></textarea></label>
+    <label>頭像照片的檔名（照片要在桌面的 web 資料夾裡；沒有就留空）<span class="en" lang="en">File name of your photo (it must be in the web folder on the desktop; leave empty if none)</span><input type="text" data-k="photo" autocomplete="off" placeholder="me.jpg"></label>
+    <div><div class="plabel" style="margin-top:0">網頁配色<span class="en" lang="en">Color theme</span></div><div class="chips" data-chips="theme"></div></div>
+    <div><div class="plabel" style="margin-top:0">網頁上的文字用什麼語言<span class="en" lang="en">Language of the text on your page</span></div><div class="chips" data-chips="lang"></div></div>
+  </div>
+  <div data-out="p1"></div>
+  <h3>把程式碼存成網頁（第一次要做這四步）<span class="en" lang="en">Save the code as a web page (four steps, first time only)</span></h3>
+  <ol>
+        <li>打開「記事本」（或 VS Code），把 AI 給的程式碼全部貼上。<span class="en" lang="en">Open Notepad (or VS Code) and paste all the code from the AI.</span></li>
+    <li>選「另存新檔」，存到桌面的 web 資料夾，檔名打 <code>index.html</code>。<span class="en" lang="en">Choose Save As, save into the web folder on the desktop, and type <code>index.html</code> as the file name.</span></li>
+    <li>用記事本的話，「存檔類型」選「所有檔案」，「編碼」選 UTF-8。<span class="en" lang="en">In Notepad, set "Save as type" to "All files" and "Encoding" to UTF-8.</span></li>
+    <li>到資料夾裡對 index.html 點兩下，瀏覽器會打開你的網頁。<span class="en" lang="en">Double-click index.html in the folder. Your page opens in the browser.</span></li>
+  </ol>
+  <div class="tip"><b>照片沒出現？ <span class="en-i" lang="en">Photo not showing?</span></b> 檢查三件事：照片在桌面的 web 資料夾裡嗎？檔名和你填的完全一樣嗎？index.html 也在同一個 web 資料夾裡嗎？沒填檔名的話，頭像是色塊，這是正常的。<span class="en" lang="en">Check three things: is the photo in the web folder on the desktop? Is the file name exactly what you typed? Is index.html in the same web folder? If you left the field empty, the avatar is a color block, which is normal.</span></div>
+  <label class="done-row"><input type="checkbox" data-done>我在瀏覽器看到自己的名字了 <span class="en-i" lang="en">I can see my name in the browser</span></label>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="no">3</span><span>加第二個區塊：專案展示<span class="en" lang="en">Add the second block: Projects</span></span><span class="mins">15 分鐘 <span class="en-i" lang="en">15 min</span></span></h2>
+  <p>放你做過的作品，建議三個或六個。這學期做過的練習、作業都可以。有網址的話寫在最後，卡片上的按鈕就能連過去。<span class="en" lang="en">Show things you have made. Three or six works best. Class exercises and homework from this term are fine. If a project has a link, add it at the end and the button on its card will open it.</span></p>
+  <div class="form">
+    <div><div class="plabel" style="margin-top:0">卡片樣式<span class="en" lang="en">Card style</span></div><div class="chips" data-chips="pstyle"></div></div>
+    <label>你的作品（一行一個，格式：名稱｜一句說明｜網址。網址可以不寫）<span class="en" lang="en">Your projects (one per line: name | one-line description | link. The link is optional)</span><textarea data-k="projs" rows="5" placeholder="個人名片網頁｜用 HTML 和 CSS 做的卡片
+Counter｜A JavaScript exercise
+My Suno song page｜A page about my AI song｜https://example.com"></textarea></label>
+  </div>
+  <div data-out="p2"></div>
+  <div class="tip"><b>從這一步開始，指令的第一句是「加到剛才的網頁裡」。 <span class="en-i" lang="en">From this step on, the prompt starts with "add this to the page you just made".</span></b> 這句話讓 AI 把新區塊接在後面，並回傳包含所有區塊的完整檔案。<span class="en" lang="en">This tells the AI to attach the new block and return one complete file with every block.</span></div>
+  <h3>拿到程式碼之後（之後每一步都這樣做）<span class="en" lang="en">After you get the code (do this in every later step)</span></h3>
+  <ol>
+    <li>打開 index.html，按 <kbd>Ctrl</kbd>+<kbd>A</kbd> 全選舊內容，貼上新的程式碼蓋掉。<span class="en" lang="en">Open index.html, press <kbd>Ctrl</kbd>+<kbd>A</kbd> to select the old content, and paste the new code over it.</span></li>
+    <li>按 <kbd>Ctrl</kbd>+<kbd>S</kbd> 存檔。<span class="en" lang="en">Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save.</span></li>
+    <li>到瀏覽器按 <kbd>F5</kbd>。<span class="en" lang="en">Press <kbd>F5</kbd> in the browser.</span></li>
+    <li>檢查：新區塊出現了嗎？前面做好的 Hero 還在嗎？<span class="en" lang="en">Check: is the new block there? Is the Hero you made earlier still there?</span></li>
+  </ol>
+  <label class="done-row"><input type="checkbox" data-done>網頁上有 Hero 和我的作品 <span class="en-i" lang="en">My page has the Hero and my projects</span></label>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="no">4</span><span>加第三個區塊：技能展示<span class="en" lang="en">Add the third block: Skills</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <div class="form">
+    <div><div class="plabel" style="margin-top:0">展示方式<span class="en" lang="en">Display style</span></div><div class="chips" data-chips="sstyle"></div></div>
+    <label>你會的技能（用逗號分開）<span class="en" lang="en">Your skills (separate with commas)</span><input type="text" data-k="skills" autocomplete="off" placeholder="HTML, CSS, JavaScript, Canva, Suno"></label>
+  </div>
+  <div data-out="p3"></div>
+  <label class="done-row"><input type="checkbox" data-done>技能區塊出現了，前面的區塊也都還在 <span class="en-i" lang="en">The Skills block is there and the earlier blocks are still there</span></label>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="no">5</span><span>加分區塊（選做，挑想要的做）<span class="en" lang="en">Bonus blocks (optional: pick the ones you want)</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <p>下面三個區塊會讓作品集更完整，<a href="shuge-portfolio.html" target="_blank" rel="noopener">樹哥的作品集</a>三個都有用到。每個區塊各有一個指令，想加哪個就複製哪個。時間不夠可以先跳到步驟 6。<span class="en" lang="en">These three blocks make a portfolio feel complete. <a href="shuge-portfolio.html" target="_blank" rel="noopener">Shu-Ge’s portfolio</a> uses all three. Each has its own prompt, so copy the ones you want. Short on time? Skip to step 6.</span></p>
+
+  <h3>A. 關於我（照片＋介紹＋特色）<span class="en" lang="en">A. About me (photo + text + highlights)</span></h3>
+  <div class="form">
+    <div class="row2"><label>照片檔名（可不填）<span class="en" lang="en">Photo file name (optional)</span><input type="text" data-k="abf" autocomplete="off" placeholder="about.jpg"></label><label>這一段的標題<span class="en" lang="en">Heading for this block</span><input type="text" data-k="abh" autocomplete="off" placeholder="關於我 / About me"></label></div>
+    <label>介紹文字（兩到四句）<span class="en" lang="en">Text (two to four sentences)</span><textarea data-k="abt" placeholder="用中文、英文或你自己的語言寫都可以。 Write in Chinese, English or your own language."></textarea></label>
+    <label>你的特色（一行一個，格式：特色｜一句說明）<span class="en" lang="en">Your highlights (one per line: highlight | one-line description)</span><textarea data-k="abp" rows="4" placeholder="細心｜交出去之前會再檢查一次
+Curious｜I like trying new tools"></textarea></label>
+    <label>數字亮點（選填，一行一個，格式：數字｜說明）<span class="en" lang="en">Numbers (optional, one per line: number | label)</span><textarea data-k="abn" rows="3" placeholder="3｜完成的作品 Projects
+12｜學過的單元 Lessons"></textarea></label>
+  </div>
+  <div data-out="p7"></div>
+
+  <h3>B. 金句橫幅（一張橫的大照片＋一句話）<span class="en" lang="en">B. Quote banner (one wide photo + one sentence)</span></h3>
+  <div class="form">
+    <div class="row2"><label>照片檔名（橫的照片比較適合）<span class="en" lang="en">Photo file name (a wide photo works best)</span><input type="text" data-k="bnf" autocomplete="off" placeholder="banner.jpg"></label><label>你最想說的一句話<span class="en" lang="en">The one sentence you most want to say</span><input type="text" data-k="bnq" autocomplete="off" placeholder="先做出來，再慢慢變好。 / Build it first, then make it better."></label></div>
+  </div>
+  <div data-out="p8"></div>
+
+  <h3>C. 照片牆（最多三張照片）<span class="en" lang="en">C. Photo wall (up to three photos)</span></h3>
+  <div class="form">
+    <div class="row2"><label>這一段的標題<span class="en" lang="en">Heading for this block</span><input type="text" data-k="gh" autocomplete="off" placeholder="生活照片 / Photos"></label><label>標題下面的一句說明（可不填）<span class="en" lang="en">One line under the heading (optional)</span><input type="text" data-k="gi" autocomplete="off" placeholder="課堂以外的我 / Me outside class"></label></div>
+    <div class="row2"><label>照片 1 檔名<span class="en" lang="en">Photo 1 file name</span><input type="text" data-k="g1f" autocomplete="off" placeholder="photo1.jpg"></label><label>照片 1 說明<span class="en" lang="en">Photo 1 caption</span><input type="text" data-k="g1c" autocomplete="off" placeholder="社團成果發表 / Club showcase"></label></div>
+    <div class="row2"><label>照片 2 檔名<span class="en" lang="en">Photo 2 file name</span><input type="text" data-k="g2f" autocomplete="off" placeholder="photo2.jpg"></label><label>照片 2 說明<span class="en" lang="en">Photo 2 caption</span><input type="text" data-k="g2c" autocomplete="off" placeholder="和同學做專題 / Working on a project"></label></div>
+    <div class="row2"><label>照片 3 檔名<span class="en" lang="en">Photo 3 file name</span><input type="text" data-k="g3f" autocomplete="off" placeholder="photo3.jpg"></label><label>照片 3 說明<span class="en" lang="en">Photo 3 caption</span><input type="text" data-k="g3c" autocomplete="off" placeholder="我的興趣 / My hobby"></label></div>
+  </div>
+  <div data-out="p6"></div>
+  <label class="done-row"><input type="checkbox" data-done>想加的區塊都加好了（或決定跳過） <span class="en-i" lang="en">I added the blocks I wanted (or I am skipping this step)</span></label>
+</section>
+
+<section class="card" id="s6">
+  <h2><span class="no">6</span><span>加導航欄（放在最上面）<span class="en" lang="en">Add the navigation bar (at the very top)</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <p>導航欄是網頁最上面那一條選單。這一步不用填資料，直接複製指令。<span class="en" lang="en">The navigation bar is the menu at the top of the page. Nothing to fill in here. Just copy the prompt.</span></p>
+  <div data-out="p4"></div>
+  <div class="tip"><b>檢查方法： <span class="en-i" lang="en">How to check:</span></b> 點選單上的「作品」，網頁應該會滑到作品區塊。<span class="en" lang="en">Click "Projects" in the menu. The page should scroll to the Projects block.</span></div>
+  <label class="done-row"><input type="checkbox" data-done>選單在最上面，點了會跳到對應的區塊 <span class="en-i" lang="en">The menu is at the top and its links jump to the right blocks</span></label>
+</section>
+
+<section class="card" id="s7">
+  <h2><span class="no">7</span><span>加聯絡區塊和頁尾<span class="en" lang="en">Add the Contact block and footer</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <div class="form">
+    <div class="row2">
+      <label>聯絡用的 Email<span class="en" lang="en">Contact email</span><input type="text" data-k="email" autocomplete="off" inputmode="email" placeholder="yourname@gmail.com"></label>
+      <label>社群連結（可不填）<span class="en" lang="en">Social links (optional)</span><input type="text" data-k="links" autocomplete="off" placeholder="GitHub, Instagram"></label>
+    </div>
+  </div>
+  <div class="warn"><b>網頁是公開的。 <span class="en-i" lang="en">A web page is public.</span></b> 不要放手機號碼、住址、學號。Email 建議用另外申請、專門給作品集用的信箱。<span class="en" lang="en">Do not put your phone number, home address or student ID on it. Use a separate email made just for your portfolio.</span></div>
+  <div data-out="p5"></div>
+  <label class="done-row"><input type="checkbox" data-done>所有區塊都完成了 <span class="en-i" lang="en">All the blocks are done</span></label>
+</section>
+
+<section class="card" id="s8">
+  <h2><span class="no">8</span><span>檢查手機版<span class="en" lang="en">Check the mobile view</span></span><span class="mins">10 分鐘 <span class="en-i" lang="en">10 min</span></span></h2>
+  <ol>
+    <li>在瀏覽器按 <kbd>F12</kbd> 打開開發者工具。<span class="en" lang="en">Press <kbd>F12</kbd> in the browser to open the developer tools.</span></li>
+    <li>按左上角的手機圖示（或按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）。<span class="en" lang="en">Click the phone icon at the top left (or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>).</span></li>
+    <li>上方的寬度選 iPhone 或輸入 375。<span class="en" lang="en">Choose an iPhone at the top, or type a width of 375.</span></li>
+    <li>從上滑到下，看有沒有文字被切掉、要左右滑才看得完的地方。<span class="en" lang="en">Scroll from top to bottom. Look for text that is cut off or anything you must scroll sideways to see.</span></li>
+  </ol>
+  <p>有問題就用下面「常用修改指令」裡的「手機版跑版」。<span class="en" lang="en">If something is wrong, use "The mobile view is broken" in the fix-up prompts below.</span></p>
+  <label class="done-row"><input type="checkbox" data-done>手機版看起來正常 <span class="en-i" lang="en">The mobile view looks right</span></label>
+</section>
+
+<section class="card" id="fix">
+  <h2><span class="no">🔧</span><span>常用修改指令<span class="en" lang="en">Useful fix-up prompts</span></span></h2>
+  <p>遇到狀況時，複製對應的指令，把 ○○ 改成實際的內容，貼到同一個 AI 對話。<span class="en" lang="en">When something goes wrong, copy the matching prompt, replace ○○ with the real details, and paste it into the same AI chat.</span></p>
+  <div class="fix" id="fixes"></div>
+</section>
+
+<section class="card" id="s9">
+  <h2><span class="no">9</span><span>下課前：存到 Google Drive<span class="en" lang="en">Before you leave: save to Google Drive</span></span><span class="mins">5 分鐘 <span class="en-i" lang="en">5 min</span></span></h2>
+  <div class="warn"><b>學校電腦重開機後，桌面的檔案會全部消失。 <span class="en-i" lang="en">School computers erase the desktop when they restart.</span></b> 沒有上傳就等於白做。<span class="en" lang="en">If you do not upload your work, it is gone.</span></div>
+  <ol>
+    <li>打開 <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>，登入自己的帳號。<span class="en" lang="en">Open <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a> and sign in to your own account.</span></li>
+    <li>把桌面的 <code>web</code> 資料夾整個拖進去（裡面有網頁、文案和照片）。<span class="en" lang="en">Drag the whole <code>web</code> folder from the desktop into it (it holds your page, text and photos).</span></li>
+    <li>確認 Drive 裡看得到 index.html。<span class="en" lang="en">Check that you can see index.html in Drive.</span></li>
+  </ol>
+  <h3>作業<span class="en" lang="en">Homework</span></h3>
+  <ul>
+    <li>把網頁上還沒換掉的範例文字，全部換成自己的內容。<span class="en" lang="en">Replace any sample text that is still on the page with your own content.</span></li>
+    <li>換上自己的照片或一張代表自己的圖片。<span class="en" lang="en">Add your own photo or an image that represents you.</span></li>
+  </ul>
+  <h3>還想做更多<span class="en" lang="en">Want to do more?</span></h3>
+  <ul>
+    <li><a href="portfolio-design-prompts.html">作品集設計指令庫</a>：23 種區塊樣式，可以換掉今天做的任何一段。<span class="en" lang="en"><a href="portfolio-design-prompts.html">Portfolio Design Prompts</a>: 23 block styles. Swap any block you made today.</span></li>
+    <li><a href="https://wuchishu60.github.io/github-guide/" target="_blank" rel="noopener">GitHub 新手教學</a>：把 index.html 放上網路，得到一個可以交作業的網址。<span class="en" lang="en"><a href="https://wuchishu60.github.io/github-guide/" target="_blank" rel="noopener">GitHub for Beginners</a>: put index.html online and get a link you can hand in.</span></li>
+  </ul>
+  <label class="done-row"><input type="checkbox" data-done>已經上傳到 Google Drive <span class="en-i" lang="en">Uploaded to Google Drive</span></label>
+</section>
+
+</div></main>
+<footer>樹哥學習天地 · 作品集實作課 © 2026</footer>
+<script>
+const BI = true;
+const TX = (z, e) => BI ? z + ' <span class="en-i" lang="en">' + e + '</span>' : z;
+const S = { name: '', tag: '', intro: '', theme: 0, lang: 0, pstyle: 0, sstyle: 0, projs: '', abf: '', abh: '', abt: '', abp: '', abn: '', bnf: '', bnq: '', gh: '', gi: '', skills: '', email: '', links: '', photo: '', g1f: '', g1c: '', g2f: '', g2c: '', g3f: '', g3c: '' };
+const THEMES = [
+  { z: '經典黃藍', e: 'Yellow & navy', bg: '#fafafa', main: '#1a1a2e', acc: '#f9d423', bz: '淺色', be: 'light' },
+  { z: '清新綠', e: 'Fresh green', bg: '#f6fbf8', main: '#14342b', acc: '#2fbf71', bz: '淺色', be: 'light' },
+  { z: '活力橘', e: 'Warm orange', bg: '#fffaf5', main: '#2b2118', acc: '#ff6b35', bz: '淺色', be: 'light' },
+  { z: '深色科技', e: 'Dark tech', bg: '#0f1220', main: '#e8eaf2', acc: '#00d9c0', bz: '深色', be: 'dark' }
+];
+const LANGS = [
+  { z: '繁體中文', e: 'Traditional Chinese', pz: '繁體中文', pe: 'Traditional Chinese' },
+  { z: '英文', e: 'English', pz: '英文', pe: 'English' },
+  { z: '跟我填的文字同一種語言', e: 'Same language as my text', pz: '跟我提供的文字相同的語言', pe: 'the same language as the text I provided' }
+];
+const PSTYLES = [
+  { z: '白底資訊卡片', e: 'White info cards' },
+  { z: '圖片背景卡片', e: 'Image-background cards' }
+];
+const SSTYLES = [
+  { z: '技能進度條', e: 'Progress bars' },
+  { z: '技能圖標牆', e: 'Icon wall' },
+  { z: '分類卡片', e: 'Category cards' }
+];
+const CH = { theme: THEMES, lang: LANGS, pstyle: PSTYLES, sstyle: SSTYLES };
+const v = (k, dz, de, L) => (S[k].trim() || (L === 'z' ? dz : de));
+
+const CONT = {
+  z: w => '請把下面這個區塊加到剛才的網頁裡，放在' + w + '，維持同樣的配色和字體。完成後請給我完整的 HTML 檔案，要包含前面已經做好的所有區塊。\n\n',
+  e: w => 'Please add the block below to the page you just made, ' + w + ', and keep the same colors and fonts. When you finish, give me the complete HTML file, including every block we have already built.\n\n'
+};
+
+function p1(L) {
+  const t = THEMES[S.theme], lg = LANGS[S.lang];
+  if (L === 'z') return `請設計一個作品集的個人介紹 Hero 區塊：
+
+【佈局】左側文字、右側頭像（Flexbox 左右排列）
+
+【左側內容】
+1. 小標籤：「👋 歡迎來到我的作品集」（帶背景色的 badge）
+2. 主標題：「Hi, I'm ${v('name', '[你的名字]', '', L)}」（大字體 48-56px）
+3. 副標題：「${v('tag', '[一句話介紹自己]', '', L)}」
+4. 自我介紹：「${v('intro', '[兩三句自我介紹]', '', L)}」
+5. 兩個按鈕：
+   - 「聯絡我」（主要按鈕，使用強調色）
+   - 「看作品」（次要按鈕，線框樣式）
+
+【右側內容】
+${S.photo.trim() ? `- 大型圓形頭像，顯示我的照片，檔名是 ${S.photo.trim()}
+- 圖片用 object-fit: cover 裁成圓形，alt 文字寫我的名字
+- 照片和 index.html 放在同一個資料夾裡，所以圖片路徑請直接寫檔名（src="${S.photo.trim()}"），前面不要加資料夾名稱，也不要改檔名` : `- 大型圓形頭像區域，先用色塊加一個 emoji 佔位
+- 在程式碼裡用註解標明：之後要換成自己的照片`}
+- 加入裝飾元素（虛線圓圈、小圖標等）
+
+【設計風格】
+- 背景：${t.bz}（${t.bg}）
+- 文字主色：${t.main}
+- 強調色：${t.acc}
+- 字體清晰、層次分明
+
+【響應式】
+- 手機版變成上下排列（頭像在上）
+- 文字置中對齊
+
+【文字語言】
+- 網頁上的文字請使用${lg.pz}，我提供的內容請照原樣放上去
+
+請用 HTML + CSS 製作成單一 HTML 檔案，不需要 JavaScript。請給我完整的程式碼。`;
+  return `Please design a personal intro Hero section for a portfolio:
+
+[Layout] Text on the left, avatar on the right (Flexbox, side by side)
+
+[Left side]
+1. Small label: "👋 Welcome to my portfolio" (a badge with a background color)
+2. Main heading: "Hi, I'm ${v('name', '', '[Your name]', L)}" (large, 48-56px)
+3. Subheading: "${v('tag', '', '[One line about you]', L)}"
+4. Introduction: "${v('intro', '', '[Two or three sentences about you]', L)}"
+5. Two buttons:
+   - "Contact Me" (primary button, in the accent color)
+   - "View Projects" (secondary button, outline style)
+
+[Right side]
+${S.photo.trim() ? `- A large circular avatar showing my photo. The file name is ${S.photo.trim()}
+- Crop the image to a circle with object-fit: cover, and use my name as the alt text
+- The photo is in the same folder as index.html, so write the file name alone as the image path (src="${S.photo.trim()}"). Do not add a folder name and do not change the file name` : `- A large circular avatar area. Use a color block with an emoji as a placeholder for now
+- Add a comment in the code saying it should be replaced with my own photo later`}
+- Add decorative elements (dashed circles, small icons, etc.)
+
+[Design style]
+- Background: ${t.be} (${t.bg})
+- Main text color: ${t.main}
+- Accent color: ${t.acc}
+- Clear fonts with a clear visual hierarchy
+
+[Responsive]
+- On mobile, stack vertically (avatar on top)
+- Center the text
+
+[Text language]
+- Write the text on the page in ${lg.pe}, and use the content I provided exactly as written
+
+Please build it as a single HTML file using HTML + CSS; no JavaScript needed. Give me the complete code.`;
+}
+const lines = k => S[k].split('\n').map(x => x.split(/[｜|]/).map(y => y.trim())).filter(a => a[0]);
+function projLines(L) {
+  const ps = lines('projs');
+  if (!ps.length) return [1, 2, 3].map(i => (L === 'z' ? `${i}. 「[作品 ${i} 名稱]」：[一句說明]` : `${i}. "[Project ${i} name]": [one-line description]`)).join('\n');
+  return ps.map((a, i) => {
+    const d = a[1] || (L === 'z' ? '[一句說明]' : '[one-line description]');
+    const u = a[2] ? (L === 'z' ? `（連結：${a.slice(2).join('|')}）` : ` (link: ${a.slice(2).join('|')})`) : '';
+    return L === 'z' ? `${i + 1}. 「${a[0]}」：${d}${u}` : `${i + 1}. "${a[0]}": ${d}${u}`;
+  }).join('\n');
+}
+const projCount = (L) => { const n = lines('projs').length || 3; return L === 'z' ? (['', '一', '兩', '三', '四', '五', '六', '七', '八', '九'][n] || n) + '張' : n; };
+function p2(L) {
+  const white = S.pstyle === 0;
+  if (L === 'z') return CONT.z('Hero 區塊的下面') + `【區塊】專案展示（id 設為 projects）
+
+【區塊標題】
+- 「我的作品」
+
+【卡片網格】
+- 使用 CSS Grid
+- 桌面 3 欄、平板 2 欄、手機 1 欄
+- 間距 20-25px
+
+【${projCount(L)}卡片的內容】
+${projLines(L)}
+
+【單張卡片結構】
+` + (white ? `- 上方：作品截圖（高度約 180-200px，先用不同顏色的漸層色塊佔位）
+- 下方白底區域：作品名稱、一句說明、技術標籤（HTML、CSS、JavaScript）、一個「查看作品」按鈕
+
+【樣式】
+- 白色背景、圓角 12-16px、淡陰影
+- hover 時整張卡片上移、陰影加深` : `- 整張卡片是作品截圖背景（高度約 250-300px，先用不同顏色的漸層色塊佔位）
+- 左下角：作品名稱、一句說明、技術標籤
+- 右上角：一個「查看作品」圖示連結
+
+【樣式】
+- 圓角 12-16px
+- 加上由下往上的深色漸層，確保文字清楚
+- hover 時背景微微放大`) + `
+
+【連結】
+- 有提供連結的作品，「查看作品」按鈕連到那個網址，並在新分頁開啟
+- 沒有提供連結的作品，連結先用 # 佔位，並用註解標明之後要換成作品的網址`;
+  return CONT.e('below the Hero section') + `[Block] Projects (set its id to "projects")
+
+[Section heading]
+- "My Projects"
+
+[Card grid]
+- Use CSS Grid
+- 3 columns on desktop, 2 on tablet, 1 on mobile
+- Gap of 20-25px
+
+[Content of the ${projCount(L)} cards]
+${projLines(L)}
+
+[Single card structure]
+` + (white ? `- Top: project screenshot (about 180-200px high; use gradient color blocks in different colors as placeholders)
+- Bottom white area: project name, one-line description, tech tags (HTML, CSS, JavaScript), and a "View project" button
+
+[Style]
+- White background, rounded corners of 12-16px, light shadow
+- On hover, the whole card lifts and the shadow gets deeper` : `- The whole card is a project screenshot background (about 250-300px high; use gradient color blocks in different colors as placeholders)
+- Bottom left: project name, one-line description, tech tags
+- Top right: a "View project" icon link
+
+[Style]
+- Rounded corners of 12-16px
+- Add a dark gradient from the bottom so the text stays readable
+- On hover, the background zooms in slightly`) + `
+
+[Links]
+- For a project with a link, make its "View project" button open that address in a new tab
+- For a project without a link, use # as a placeholder and add a comment saying to replace it with the project's address later`;
+}
+function p3(L) {
+  const sk = v('skills', 'HTML, CSS, JavaScript', 'HTML, CSS, JavaScript', L), k = S.sstyle;
+  if (L === 'z') return CONT.z('專案展示區塊的下面') + `【區塊】技能展示（id 設為 skills）
+
+【區塊標題】
+- 「我的技能」
+
+【技能清單】
+${sk}
+
+` + [`【展示方式】技能進度條
+- 每個技能一列：技能名稱（左）、百分比數字（右）、下方是進度條
+- 百分比先填 60% 到 90% 之間的數字，並用註解標明可以自己修改
+- 進度條：淺灰色軌道、強調色填充、圓角、高度約 8-12px
+- 頁面載入時進度條從 0 填充到目標值`, `【展示方式】技能圖標牆
+- 網格排列，每個技能一格
+- 每格：一個代表圖示（用 emoji 或簡單的文字縮寫圓形圖示）加上技能名稱
+- hover 時放大並加上陰影
+- 響應式調整欄數（桌面 5 欄、手機 2 欄）`, `【展示方式】分類卡片
+- 把上面的技能分成 2 到 3 類（例如：網頁技術、設計工具、其他），每一類一張卡片
+- 每張卡片：類別標題加圖示、技能標籤列表
+- 不同類別用不同的淡色背景
+- 卡片網格排列，手機版改成單欄`][k];
+  return CONT.e('below the Projects section') + `[Block] Skills (set its id to "skills")
+
+[Section heading]
+- "My Skills"
+
+[Skill list]
+${sk}
+
+` + [`[Display style] Progress bars
+- One row per skill: skill name (left), percentage (right), and a progress bar below
+- Use percentages between 60% and 90% for now, and add a comment saying I can change them
+- Bar: light gray track, accent-color fill, rounded corners, about 8-12px high
+- On page load, the bars fill from 0 to their target value`, `[Display style] Icon wall
+- A grid with one cell per skill
+- Each cell: an icon (an emoji or a round badge with a short abbreviation) plus the skill name
+- On hover, enlarge it and add a shadow
+- Responsive columns (5 on desktop, 2 on mobile)`, `[Display style] Category cards
+- Group the skills above into 2 or 3 categories (for example: Web, Design tools, Other), one card per category
+- Each card: category title with an icon, and a list of skill tags
+- Use a different light background for each category
+- Lay the cards out in a grid; a single column on mobile`][k];
+}
+function p4(L) {
+  if (L === 'z') return CONT.z('網頁的最上面（所有區塊的上方）') + `【區塊】導航欄
+
+【結構】
+- 固定在頂部（position: fixed），高度約 60-70px
+- 左側：我的名字「${v('name', '[你的名字]', '', L)}」當作 Logo
+- 右側：連結「作品」「技能」「聯絡」；如果網頁裡有「關於我」區塊，在最前面再加一個「關於」連結
+
+【連結】
+- 「作品」連到 #projects、「技能」連到 #skills、「聯絡」連到 #contact、「關於」連到 #about
+- 點擊後平滑滾動到對應的區塊
+- 因為導航欄固定在頂部，請讓各區塊的標題不要被導航欄擋住
+
+【樣式】
+- 背景和文字顏色配合目前的網頁配色
+- 底部加細線或淡陰影
+- 連結有 hover 效果
+
+【響應式】
+- 768px 以下顯示漢堡選單按鈕，點擊後選單從下方展開
+
+這個區塊需要一點 JavaScript，請寫在同一個 HTML 檔案裡。`;
+  return CONT.e('at the very top of the page (above every other block)') + `[Block] Navigation bar
+
+[Structure]
+- Fixed at the top (position: fixed), about 60-70px high
+- Left: my name "${v('name', '', '[Your name]', L)}" as the logo
+- Right: the links "Projects", "Skills" and "Contact"; if the page has an About block, add an "About" link first
+
+[Links]
+- "Projects" goes to #projects, "Skills" goes to #skills, "Contact" goes to #contact, "About" goes to #about
+- Scroll smoothly to the matching block when clicked
+- Because the bar is fixed at the top, make sure the section headings are not hidden behind it
+
+[Style]
+- Background and text colors that match the current page
+- A thin line or light shadow at the bottom
+- Hover effect on the links
+
+[Responsive]
+- Below 768px, show a hamburger button; the menu opens below it when clicked
+
+This block needs a little JavaScript. Please write it inside the same HTML file.`;
+}
+function p5(L) {
+  const em = v('email', '[你的 Email]', '[your email]', L), lk = S.links.trim();
+  if (L === 'z') return CONT.z('網頁的最下方（目前所有區塊的下面）') + `【區塊】聯絡區塊（id 設為 contact）和頁尾
+
+【聯絡區塊】
+- 標題：「聯絡我」
+- 一句說明：歡迎和我聯絡、交流作品
+- 一個明顯的 Email 按鈕，點擊後會開啟寄信（mailto:${em}）
+- 在按鈕下方顯示 Email 文字：${em}
+` + (lk ? `- 社群連結：${lk}（用圖示或文字按鈕排成一列，連結先用 # 佔位，並用註解標明之後要換成自己的網址）
+` : '') + `- 不要放聯絡表單（表單需要伺服器才能使用）
+
+【頁尾】
+- 內容置中
+- 版權聲明：© [今年年份] ${v('name', '[你的名字]', '', L)}
+- 一個「回到最上面」的連結
+
+【樣式】
+- 聯絡區塊用和其他區塊不同的背景色做出區隔
+- 頁尾用深色背景、淺色文字`;
+  return CONT.e('at the bottom of the page (below every block we have so far)') + `[Block] Contact section (set its id to "contact") and footer
+
+[Contact section]
+- Heading: "Contact Me"
+- One line of text: an invitation to get in touch and talk about my work
+- A clear email button that opens a new email when clicked (mailto:${em})
+- Show the email address as text below the button: ${em}
+` + (lk ? `- Social links: ${lk} (a row of icon or text buttons; use # as a placeholder and add a comment saying to replace it with my own addresses later)
+` : '') + `- Do not add a contact form (a form needs a server to work)
+
+[Footer]
+- Centered content
+- Copyright: © [current year] ${v('name', '', '[Your name]', L)}
+- A "Back to top" link
+
+[Style]
+- Give the Contact section a different background color from the other blocks
+- Use a dark background and light text for the footer`;
+}
+function p0(L) {
+  if (L === 'z') return `我要做一個個人作品集網頁，請你當我的文案顧問，用訪談的方式幫我把文案寫出來。
+
+【規則】
+1. 一次只問我一個問題，等我回答後再問下一個，總共問 5 個問題。
+2. 問題依序是：
+   (1) 我的名字和身分（學校、科系或工作）
+   (2) 我喜歡做什麼、擅長什麼
+   (3) 我做過的三個作品或練習
+   (4) 我會使用哪些工具或技能
+   (5) 我希望別人看完網頁後記得我什麼
+3. 我的回答很短也沒關係。請不要編造我沒說過的經歷、獎項或數字。
+4. 請用我回答時使用的語言來寫。
+
+【問完後，請照下面的格式一次給我】
+- 一句話介紹自己（20 字以內）
+- 自我介紹（兩到三句）
+- 作品 1 名稱｜一句說明
+- 作品 2 名稱｜一句說明
+- 作品 3 名稱｜一句說明
+- 技能清單（用逗號分開）
+
+現在請問第一個問題。`;
+  return `I am making a personal portfolio web page. Please act as my copywriting coach and interview me to write the text.
+
+[Rules]
+1. Ask me only one question at a time. Wait for my answer before the next one. Ask 5 questions in total.
+2. Ask them in this order:
+   (1) My name and who I am (school, major or job)
+   (2) What I like to do and what I am good at
+   (3) Three things I have made or practiced
+   (4) The tools or skills I can use
+   (5) What I want people to remember about me after they see the page
+3. Short answers are fine. Do not invent experience, awards or numbers that I did not mention.
+4. Write in the language I answer in.
+
+[When the interview is over, give me all of this at once, in this format]
+- One line about me (under 12 words)
+- Introduction (two or three sentences)
+- Project 1 name | one-line description
+- Project 2 name | one-line description
+- Project 3 name | one-line description
+- Skill list (separated by commas)
+
+Now ask the first question.`;
+}
+function p6(L) {
+  const rows = [1, 2, 3].map(i => [S['g' + i + 'f'].trim(), S['g' + i + 'c'].trim()]).filter(r => r[0]);
+  const list = rows.length ? rows.map((r, i) => (L === 'z' ? `${i + 1}. ${r[0]}：${r[1] || '[一句說明]'}` : `${i + 1}. ${r[0]}: ${r[1] || '[caption]'}`)).join('\n')
+    : (L === 'z' ? '1. [照片檔名]：[一句說明]' : '1. [photo file name]: [caption]');
+  const gi = S.gi.trim();
+  if (L === 'z') return CONT.z('專案展示區塊的後面、技能展示區塊的前面（如果已經有金句橫幅，就放在橫幅的下面）') + `【區塊】照片牆（id 設為 photos）
+
+【區塊標題】
+- 「${S.gh.trim() || '生活照片'}」${gi ? `
+- 標題下方的說明：「${gi}」` : ''}
+
+【照片和說明】
+${list}
+
+【佈局】
+- 照片並排成一列（桌面最多 3 欄、手機 1 欄），間距 16-20px
+- 每張照片固定比例 4:5，用 object-fit: cover 裁切，圓角 16px
+- 說明文字放在照片下方
+- hover 時照片微微放大
+
+【注意】
+- 照片和 index.html 放在同一個資料夾裡，所以圖片路徑請直接寫上面的檔名，前面不要加資料夾名稱，也不要改檔名
+- 每張圖的 alt 文字用它的說明`;
+  return CONT.e('after the Projects section and before the Skills section (if there is already a quote banner, put it below the banner)') + `[Block] Photo wall (set its id to "photos")
+
+[Section heading]
+- "${S.gh.trim() || 'Photos'}"${gi ? `
+- Line under the heading: "${gi}"` : ''}
+
+[Photos and captions]
+${list}
+
+[Layout]
+- Photos side by side in a row (up to 3 columns on desktop, 1 on mobile), with a gap of 16-20px
+- Each photo has a fixed 4:5 ratio, cropped with object-fit: cover, with 16px rounded corners
+- The caption goes below the photo
+- On hover, the photo zooms in slightly
+
+[Important]
+- The photos are in the same folder as index.html, so write the file names above alone as the image paths. Do not add a folder name and do not change the file names
+- Use each caption as the alt text of its image`;
+}
+function p7(L) {
+  const f = S.abf.trim(), pts = lines('abp'), ns = lines('abn');
+  const h = S.abh.trim() || (L === 'z' ? '關於我' : 'About me'), t = S.abt.trim() || (L === 'z' ? '[兩到四句介紹文字]' : '[two to four sentences]');
+  const pl = pts.length ? pts.map((a, i) => `${i + 1}. ${a[0]}${a[1] ? (L === 'z' ? '：' : ': ') + a[1] : ''}`).join('\n') : (L === 'z' ? '1. [特色]：[一句說明]' : '1. [highlight]: [one-line description]');
+  const nl = ns.map(a => (L === 'z' ? `- 大數字「${a[0]}」，下方小字「${a[1] || ''}」` : `- Big number "${a[0]}" with the small label "${a[1] || ''}" below it`)).join('\n');
+  if (L === 'z') return CONT.z('Hero 區塊的下面、專案展示區塊的上面') + (ns.length ? `【區塊一】數字亮點橫條（放在 Hero 的正下方）
+- 深色背景、橫跨整個頁面寬度，數字用強調色、大字體
+- 桌面排成一列，手機排成兩欄
+${nl}
+
+` : '') + `【區塊${ns.length ? '二' : ''}】關於我（id 設為 about）
+
+【佈局】
+- 左右兩欄：左邊照片、右邊文字；手機版改成上下排列（照片在上）
+${f ? `- 照片檔名是 ${f}，和 index.html 放在同一個資料夾，圖片路徑直接寫檔名（src="${f}"），不要改檔名
+- 照片用圓角 20px、淡陰影，object-fit: cover` : `- 照片先用色塊佔位，並用註解標明之後要換成自己的照片`}
+
+【右邊的內容】
+- 小標籤：「${h}」
+- 介紹文字：「${t}」
+- 特色小卡片（排成兩欄，每張有粗體標題和一句說明，前面配一個合適的 emoji）：
+${pl}`;
+  return CONT.e('below the Hero section and above the Projects section') + (ns.length ? `[Block 1] A strip of numbers (right below the Hero)
+- Dark background across the full page width; numbers in the accent color and a large font
+- One row on desktop, two columns on mobile
+${nl}
+
+` : '') + `[Block${ns.length ? ' 2' : ''}] About me (set its id to "about")
+
+[Layout]
+- Two columns: photo on the left, text on the right; on mobile, stack them (photo on top)
+${f ? `- The photo file name is ${f}. It is in the same folder as index.html, so write the file name alone as the image path (src="${f}") and do not change it
+- Give the photo 20px rounded corners and a light shadow, with object-fit: cover` : `- Use a color block as a placeholder for the photo, and add a comment saying to replace it with my own photo later`}
+
+[Right side]
+- Small label: "${h}"
+- Text: "${t}"
+- Small highlight cards (two columns; each has a bold title and a one-line description, with a fitting emoji in front):
+${pl}`;
+}
+function p8(L) {
+  const f = S.bnf.trim(), q = S.bnq.trim() || (L === 'z' ? '[你最想說的一句話]' : '[the one sentence you most want to say]'), nm = v('name', '[你的名字]', '[Your name]', L);
+  if (L === 'z') return CONT.z('專案展示區塊的下面') + `【區塊】金句橫幅
+
+【佈局】
+- 橫跨整個頁面寬度的大照片，高度約 60-70vh
+${f ? `- 照片檔名是 ${f}，和 index.html 放在同一個資料夾，圖片路徑直接寫檔名（src="${f}"），不要改檔名
+- 用 object-fit: cover 填滿，人物盡量不要被文字擋到` : `- 照片先用深色漸層佔位，並用註解標明之後要換成自己的照片`}
+- 照片上疊一層由左到右、由深到透明的漸層，讓文字清楚
+
+【文字】（疊在照片的左側）
+- 一句話：「${q}」（白色、粗體、大字體 28-36px）
+- 署名：${nm}（用強調色）
+
+【響應式】
+- 手機版文字改放在照片下半部，漸層改成由下往上`;
+  return CONT.e('below the Projects section') + `[Block] Quote banner
+
+[Layout]
+- A large photo across the full page width, about 60-70vh high
+${f ? `- The photo file name is ${f}. It is in the same folder as index.html, so write the file name alone as the image path (src="${f}") and do not change it
+- Fill the area with object-fit: cover, and try not to cover the person with the text` : `- Use a dark gradient as a placeholder for the photo, and add a comment saying to replace it with my own photo later`}
+- Put a gradient over the photo, dark on the left fading to transparent on the right, so the text is readable
+
+[Text] (over the left side of the photo)
+- One sentence: "${q}" (white, bold, large, 28-36px)
+- Signed: ${nm} (in the accent color)
+
+[Responsive]
+- On mobile, move the text to the lower half of the photo and make the gradient run from bottom to top`;
+}
+const P = { p0, p1, p2, p3, p4, p5, p6, p7, p8 };
+
+const FIXES = [
+  ['程式碼只有一半', 'The code stopped halfway', '請繼續，並給我完整的 HTML 檔案。', 'Please continue, and give me the complete HTML file.'],
+  ['前面做好的區塊不見了', 'A block I made earlier is missing', '前面做好的 ○○ 區塊不見了。請給我完整的 HTML 檔案，要包含目前為止做好的所有區塊。', 'The ○○ block we made earlier is missing. Please give me the complete HTML file with every block we have built so far.'],
+  ['手機版跑版', 'The mobile view is broken', '手機寬度 375px 時，○○ 區塊超出畫面（或排版亂掉）。請修正，並給我完整的 HTML 檔案。', 'At a mobile width of 375px, the ○○ block overflows the screen (or its layout breaks). Please fix it and give me the complete HTML file.'],
+  ['想換顏色', 'I want a different color', '請把強調色換成 ○○（可以寫顏色名稱或色碼，例如 #ff6b35），其他都不要變，並給我完整的 HTML 檔案。', 'Please change the accent color to ○○ (a color name or a code such as #ff6b35), keep everything else the same, and give me the complete HTML file.'],
+  ['想換成自己的照片', 'I want to use my own photo', '我把一張 me.jpg 放在和 index.html 同一個資料夾裡。請把 Hero 的頭像區域改成顯示這張照片（圖片路徑直接寫 me.jpg，圓形裁切），並給我完整的 HTML 檔案。', 'I put a file called me.jpg in the same folder as index.html. Please make the Hero avatar show this photo (write me.jpg alone as the image path, cropped to a circle) and give me the complete HTML file.'],
+  ['想改某一段文字', 'I want to change some text', '請把「○○」這段文字改成「○○」，其他都不要變，並給我完整的 HTML 檔案。', 'Please change the text "○○" to "○○", keep everything else the same, and give me the complete HTML file.'],
+  ['想讓整體更一致、更有設計感', 'I want it to look more consistent and polished', '請檢查整個網頁，讓所有區塊的配色、字體大小、間距和圓角風格一致，區塊之間留足夠的空白，並確認手機版每個區塊都正常。內容文字和照片都不要改，並給我完整的 HTML 檔案。', 'Please review the whole page. Make the colors, font sizes, spacing and corner style consistent across every block, leave enough space between blocks, and make sure every block works on mobile. Do not change the text or the photos, and give me the complete HTML file.'],
+  ['想看懂程式碼', 'I want to understand the code', '請用初學者聽得懂的話，說明這個網頁的 HTML 結構：有哪些區塊、每個區塊是做什麼的。不用修改程式碼。', 'In words a beginner can follow, please explain the HTML structure of this page: which blocks it has and what each one does. Do not change the code.']
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function box(id, L) {
+  const lab = L === 'z' ? TX('給 AI 的指令', 'Prompt for the AI') : 'English prompt';
+  const btn = L === 'z' ? TX('複製指令', 'Copy prompt') : 'Copy English prompt';
+  return `<div class="plabel">${lab}</div><div class="pbox"><button type="button" class="copy" data-copy="${id}-${L}">${btn}</button><pre id="${id}-${L}"${L === 'e' ? ' lang="en"' : ''} tabindex="0"></pre></div>`;
+}
+document.querySelectorAll('[data-out]').forEach(el => { const id = el.dataset.out; el.innerHTML = box(id, 'z') + (BI ? box(id, 'e') : ''); });
+function render() {
+  Object.keys(P).forEach(id => { document.getElementById(id + '-z').textContent = P[id]('z'); if (BI) document.getElementById(id + '-e').textContent = P[id]('e'); });
+}
+document.querySelectorAll('[data-chips]').forEach(el => {
+  const k = el.dataset.chips;
+  el.innerHTML = CH[k].map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === S[k]}">${k === 'theme' ? `<span class="sw" style="background:${o.acc}"></span>` : ''}${TX(o.z, o.e)}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = +b.dataset.i; el.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', i === S[k])); render(); });
+});
+document.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { S[el.dataset.k] = el.value; render(); }));
+document.getElementById('fixes').innerHTML = FIXES.map((f, i) => `<div class="it"><div class="q">${TX(f[0], f[1])}</div><pre id="fx${i}-z">${esc(f[2])}</pre><button type="button" class="copy" data-copy="fx${i}-z">${TX('複製', 'Copy')}</button>` + (BI ? `<pre id="fx${i}-e" lang="en" style="margin-top:10px">${esc(f[3])}</pre><button type="button" class="copy" data-copy="fx${i}-e">Copy English</button>` : '') + '</div>').join('');
+function copyText(text, done) {
+  const fb = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) done(); } catch (e) {} ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fb); else fb();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const old = b.innerHTML;
+  copyText(document.getElementById(b.dataset.copy).textContent, () => { if (b.classList.contains('done')) return; b.classList.add('done'); b.innerHTML = '✓ ' + (b.dataset.copy.endsWith('-e') ? 'Copied' : TX('已複製', 'Copied')); setTimeout(() => { b.classList.remove('done'); b.innerHTML = old; }, 1800); });
+});
+
+const DEMO = { name: '樹哥', tag: '把網頁設計教到每個人都做得出來', intro: '我是吳季樹，在僑光科技大學教網頁設計。我把 HTML、CSS、JavaScript 和 AI 工具做成一步一步的教材，中文和英文對照，讓本地生和外籍生都能照著做出自己的網頁。', photo: 'shuge-portrait.jpg',
+  projs: 'CSS 課程 36 講｜左邊寫程式、右邊看結果，一頁只加一件事。每一講都有投影片和範例檔。｜https://wuchishu60.github.io/css-course/\nJavaScript 基礎課程｜每一課都有教學影片、可以直接執行的練習和小測驗。｜https://wuchishu60.github.io/js-course/\nGitHub 新手教學｜六部配音動畫，教學生把自己的網頁放上網路。｜https://wuchishu60.github.io/github-guide/\n作品集實作課｜填入自己的資料，指令自動產生，用 AI 一段一段做出作品集。｜https://wuchishu60.github.io/js-course/web/portfolio-lesson.html\n作品集設計指令庫｜23 種作品集區塊的設計指令，複製就能貼給 AI。｜https://wuchishu60.github.io/js-course/web/portfolio-design-prompts.html\nJavaScript 實戰專案｜數位時鐘、待辦清單等 18 個附完整程式碼的專案。｜https://wuchishu60.github.io/js-course/web/js-projects-learning.html',
+  skills: 'HTML, CSS, JavaScript, 響應式設計, GitHub Pages, Claude, ChatGPT, Gemini, Suno, NotebookLM, 中英對照教材, 教學動畫',
+  abf: 'shuge-talk.jpg', abh: '關於我', abt: '我熱愛教學，更喜歡看學生做出自己的網站。我相信每個人都有創造力，只要有好的引導和足夠的練習，沒有程式背景的人也能做出像樣的網頁。',
+  abp: '簡單易懂｜用最白話的方式解釋複雜的概念\n動手實作｜每個概念都搭配可以馬上做的練習\n循序漸進｜一頁只加一件事，從基礎走到進階\n中英對照｜外籍生和本地生用同一份教材',
+  abn: '31｜HTML 課程\n36｜CSS 課程\n6｜JavaScript 課程\n100+｜JS 專案練習指令',
+  bnf: 'shuge-stage.jpg', bnq: '學會的標準不是看得懂，是做得出來。',
+  gh: '我把 AI 當成教學的夥伴', gi: '我自己先玩過、踩過坑，再把做法整理成學生複製就能用的指令。',
+  g1f: 'shuge-campus.jpg', g1c: '校園裡的樹哥', g2f: 'shuge-cartoon.jpg', g2c: '卡通版樹哥', g3f: 'shuge-style.jpg', g3c: '換個造型的樹哥', email: '', links: 'GitHub' };
+function setAll(d) {
+  document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; S[k] = d[k] || ''; el.value = S[k]; });
+  ['theme', 'lang', 'pstyle', 'sstyle'].forEach(k => { S[k] = 0; document.querySelectorAll('[data-chips="' + k + '"] button').forEach((x, i) => x.setAttribute('aria-pressed', i === 0)); });
+  render();
+}
+document.getElementById('demoFill').addEventListener('click', () => setAll(DEMO));
+document.getElementById('demoClear').addEventListener('click', () => setAll({}));
+const dones = [...document.querySelectorAll('[data-done]')];
+const prog = () => { document.getElementById('bar').style.width = (dones.filter(x => x.checked).length / dones.length * 100) + '%'; };
+dones.forEach(x => x.addEventListener('change', prog));
+render(); prog();
+
+</script>
+</body>
+</html>
