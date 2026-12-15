@@ -1,0 +1,168 @@
+1
+00:00:00,600 --> 00:00:02,233
+JavaScript, lesson one.
+
+2
+00:00:02,383 --> 00:00:03,462
+What is JavaScript?
+
+3
+00:00:03,612 --> 00:00:07,052
+After this lesson, you will know what JavaScript does in a web page.
+
+4
+00:00:07,752 --> 00:00:09,843
+JavaScript is a programming language.
+
+5
+00:00:09,993 --> 00:00:11,598
+People call it JS for short.
+
+6
+00:00:11,748 --> 00:00:14,090
+Its job is to make web pages interactive.
+
+7
+00:00:14,790 --> 00:00:15,978
+Think of a theme park.
+
+8
+00:00:16,128 --> 00:00:19,970
+HTML is the rides, like the carousel and the roller coaster.
+
+9
+00:00:20,120 --> 00:00:24,002
+CSS is how the rides look, like their colors and decoration.
+
+10
+00:00:24,152 --> 00:00:27,209
+JavaScript is the electricity that makes the rides move.
+
+11
+00:00:27,359 --> 00:00:31,437
+Without JavaScript, the rides are only decoration that stands still.
+
+12
+00:00:32,137 --> 00:00:33,917
+Among the three brothers of the web,
+
+13
+00:00:34,067 --> 00:00:35,664
+JavaScript is the youngest.
+
+14
+00:00:35,814 --> 00:00:38,414
+He is like a programmer who brings the page to life.
+
+15
+00:00:38,564 --> 00:00:41,882
+Button clicks, animations and data handling all depend on him.
+
+16
+00:00:42,582 --> 00:00:44,462
+JavaScript can do four things.
+
+17
+00:00:44,612 --> 00:00:46,437
+It responds to what the user does,
+
+18
+00:00:46,587 --> 00:00:49,098
+such as clicking a button or moving the mouse.
+
+19
+00:00:49,248 --> 00:00:51,400
+It changes the content of the page,
+
+20
+00:00:51,550 --> 00:00:54,667
+such as updating text, or showing and hiding elements.
+
+21
+00:00:54,817 --> 00:00:56,593
+It creates interactive effects,
+
+22
+00:00:56,743 --> 00:00:59,639
+such as animations, games and form checks.
+
+23
+00:00:59,789 --> 00:01:01,362
+It can also talk to a server,
+
+24
+00:01:01,512 --> 00:01:03,170
+to load data or send a form.
+
+25
+00:01:03,870 --> 00:01:06,332
+JavaScript works with the user through events.
+
+26
+00:01:06,482 --> 00:01:08,227
+An event is something the user does,
+
+27
+00:01:08,377 --> 00:01:11,333
+like a click, a mouse move, or a key press.
+
+28
+00:01:11,483 --> 00:01:12,632
+When an event happens,
+
+29
+00:01:12,782 --> 00:01:14,647
+JavaScript does the matching job.
+
+30
+00:01:15,347 --> 00:01:17,664
+First, meet four basic ideas.
+
+31
+00:01:17,814 --> 00:01:20,418
+A variable is a container that stores data,
+
+32
+00:01:20,568 --> 00:01:21,394
+like a box.
+
+33
+00:01:21,544 --> 00:01:23,617
+A function wraps up a piece of code,
+
+34
+00:01:23,767 --> 00:01:25,744
+so you can use it again and again.
+
+35
+00:01:25,894 --> 00:01:28,780
+A condition decides what to do, based on a test.
+
+36
+00:01:28,930 --> 00:01:31,399
+A loop runs a piece of code again and again.
+
+37
+00:01:32,099 --> 00:01:32,881
+Let's review.
+
+38
+00:01:33,031 --> 00:01:36,186
+HTML is the rides, and CSS is the look.
+
+39
+00:01:36,336 --> 00:01:38,146
+JavaScript is the electricity.
+
+40
+00:01:38,296 --> 00:01:40,758
+JavaScript works with the user through events.
+
+41
+00:01:40,908 --> 00:01:45,150
+The four basic ideas are variable, function, condition and loop.
+
+42
+00:01:45,300 --> 00:01:48,078
+In the next lesson, we write our first program.
+

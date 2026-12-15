@@ -1,0 +1,180 @@
+1
+00:00:00,600 --> 00:00:02,353
+JavaScript, lesson two.
+
+2
+00:00:02,503 --> 00:00:03,746
+Your first program.
+
+3
+00:00:03,896 --> 00:00:06,747
+In this lesson, you learn three ways to show text.
+
+4
+00:00:07,447 --> 00:00:08,811
+Where do you write JavaScript?
+
+5
+00:00:08,961 --> 00:00:11,287
+Inside the script tag in your HTML.
+
+6
+00:00:11,437 --> 00:00:14,654
+When the browser reads this part, it runs the code inside.
+
+7
+00:00:15,354 --> 00:00:17,113
+Method one: use alert.
+
+8
+00:00:17,263 --> 00:00:19,333
+Put some text inside the parentheses.
+
+9
+00:00:19,483 --> 00:00:21,387
+The text must be wrapped in quotes.
+
+10
+00:00:21,537 --> 00:00:24,492
+When the page opens, a dialog box pops up.
+
+11
+00:00:25,192 --> 00:00:27,847
+Method two: use console.log.
+
+12
+00:00:27,997 --> 00:00:29,594
+It does not interrupt the user.
+
+13
+00:00:29,744 --> 00:00:32,605
+The text appears in the console of the developer tools.
+
+14
+00:00:32,755 --> 00:00:35,269
+Programmers often use it to check their results.
+
+15
+00:00:35,969 --> 00:00:37,256
+How do you see the console?
+
+16
+00:00:37,406 --> 00:00:40,468
+Press F12 in the browser to open the developer tools.
+
+17
+00:00:40,618 --> 00:00:42,255
+Then switch to the Console tab.
+
+18
+00:00:42,405 --> 00:00:43,237
+And there it is.
+
+19
+00:00:43,937 --> 00:00:47,091
+Method three: change the page content directly.
+
+20
+00:00:47,241 --> 00:00:49,905
+First, put a paragraph in your HTML.
+
+21
+00:00:50,055 --> 00:00:51,693
+Give it an id called demo.
+
+22
+00:00:52,393 --> 00:00:53,611
+Then use JavaScript,
+
+23
+00:00:53,761 --> 00:00:55,253
+to find it by this id,
+
+24
+00:00:55,403 --> 00:00:57,547
+and replace its content with new text.
+
+25
+00:00:57,697 --> 00:00:59,361
+The words on the page change.
+
+26
+00:01:00,061 --> 00:01:01,651
+This line has three parts.
+
+27
+00:01:01,801 --> 00:01:03,780
+document means the whole web page.
+
+28
+00:01:03,930 --> 00:01:05,338
+getElementById
+
+29
+00:01:05,488 --> 00:01:07,207
+finds an element by its id.
+
+30
+00:01:07,357 --> 00:01:08,434
+innerHTML
+
+31
+00:01:08,584 --> 00:01:10,440
+is the content inside that element.
+
+32
+00:01:11,140 --> 00:01:12,744
+Let's compare the three methods.
+
+33
+00:01:12,894 --> 00:01:14,579
+alert pops up a dialog.
+
+34
+00:01:14,729 --> 00:01:16,463
+It is good for reminding the user.
+
+35
+00:01:16,613 --> 00:01:19,252
+console.log shows text in the console.
+
+36
+00:01:19,402 --> 00:01:21,253
+It is good for checking your own work.
+
+37
+00:01:21,403 --> 00:01:22,827
+Changing the page content,
+
+38
+00:01:22,977 --> 00:01:25,054
+is the result that users really see.
+
+39
+00:01:25,754 --> 00:01:26,536
+Let's review.
+
+40
+00:01:26,686 --> 00:01:29,043
+JavaScript goes inside the script tag.
+
+41
+00:01:29,193 --> 00:01:30,878
+alert pops up a dialog.
+
+42
+00:01:31,028 --> 00:01:33,667
+console.log shows text in the console.
+
+43
+00:01:33,817 --> 00:01:35,016
+Press F12 to see it.
+
+44
+00:01:35,166 --> 00:01:38,524
+Find an element by its id, and you can change its content.
+
+45
+00:01:38,674 --> 00:01:41,797
+In the next lesson, we learn variables and data types.
+
