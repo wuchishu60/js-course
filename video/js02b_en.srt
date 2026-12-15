@@ -1,0 +1,180 @@
+1
+00:00:00,600 --> 00:00:02,505
+JavaScript, lesson two B.
+
+2
+00:00:02,655 --> 00:00:04,311
+Three ways to add JavaScript.
+
+3
+00:00:04,461 --> 00:00:08,200
+In this lesson, you learn the three places where you can write JavaScript.
+
+4
+00:00:08,900 --> 00:00:12,529
+Just like CSS, JavaScript can be written in three ways.
+
+5
+00:00:12,679 --> 00:00:14,834
+The only difference is where the code lives.
+
+6
+00:00:14,984 --> 00:00:17,804
+Inline: inside a tag's onclick attribute.
+
+7
+00:00:17,954 --> 00:00:21,043
+Internal: inside a script tag on the same page.
+
+8
+00:00:21,193 --> 00:00:23,564
+External: in a separate .js file.
+
+9
+00:00:24,264 --> 00:00:25,711
+Way one: inline.
+
+10
+00:00:25,860 --> 00:00:29,268
+Write the code directly inside the tag's onclick attribute.
+
+11
+00:00:29,418 --> 00:00:32,052
+Click the button, and the code in the quotes runs.
+
+12
+00:00:32,202 --> 00:00:34,676
+Inline is only good for very short code.
+
+13
+00:00:34,826 --> 00:00:38,119
+When the code gets long, the HTML becomes messy.
+
+14
+00:00:38,819 --> 00:00:40,343
+Way two: internal.
+
+15
+00:00:40,493 --> 00:00:43,669
+Put the code together inside a script tag on the same page.
+
+16
+00:00:43,819 --> 00:00:46,555
+The button's onclick only needs the function name.
+
+17
+00:00:46,705 --> 00:00:50,670
+It does the same thing, but the HTML and the code are now separate.
+
+18
+00:00:50,820 --> 00:00:53,437
+This is good for one-page practice and homework.
+
+19
+00:00:54,137 --> 00:00:55,727
+Way three: external.
+
+20
+00:00:55,877 --> 00:00:58,480
+Save the JavaScript in a separate .js file.
+
+21
+00:00:58,630 --> 00:01:02,282
+Then link it to the page with the src attribute of a script tag.
+
+22
+00:01:02,432 --> 00:01:07,231
+The .js file contains only JavaScript. No <script> tags inside it.
+
+23
+00:01:07,381 --> 00:01:09,551
+Many pages can share the same file.
+
+24
+00:01:09,701 --> 00:01:12,278
+Change it once, and every page is updated.
+
+25
+00:01:12,978 --> 00:01:14,515
+Let's compare the three ways.
+
+26
+00:01:14,665 --> 00:01:18,112
+Inline is the fastest. Use it for a one-line test.
+
+27
+00:01:18,262 --> 00:01:22,622
+Internal keeps everything in one file. Use it for one-page practice.
+
+28
+00:01:22,772 --> 00:01:27,119
+External can be shared by many pages. Use it for real websites.
+
+29
+00:01:27,819 --> 00:01:29,326
+Where should the script tag go?
+
+30
+00:01:29,476 --> 00:01:31,648
+Put it just before </body>.
+
+31
+00:01:31,798 --> 00:01:33,707
+The browser reads from top to bottom.
+
+32
+00:01:33,857 --> 00:01:38,254
+At the top, the elements do not exist yet, so the script cannot find them.
+
+33
+00:01:38,404 --> 00:01:42,151
+At the end, every element is already there, so it can find them.
+
+34
+00:01:42,851 --> 00:01:44,466
+There are four common mistakes.
+
+35
+00:01:44,616 --> 00:01:50,318
+One: a <script> with src also has code inside. That code does not run.
+
+36
+00:01:50,468 --> 00:01:53,489
+Two: writing <script> tags inside the .js file.
+
+37
+00:01:53,639 --> 00:01:58,077
+Three: a wrong file name or path. The button does nothing.
+
+38
+00:01:58,227 --> 00:02:03,140
+Press F12 and look at the Console. You will see a "file not found" message.
+
+39
+00:02:03,290 --> 00:02:05,747
+Four: forgetting the closing </script>.
+
+40
+00:02:06,447 --> 00:02:07,229
+Let's review.
+
+41
+00:02:07,379 --> 00:02:11,329
+Inline goes inside onclick, and is only for very short code.
+
+42
+00:02:11,479 --> 00:02:14,558
+Internal goes inside a script tag on the same page.
+
+43
+00:02:14,708 --> 00:02:18,683
+External is saved as a .js file and linked with <script src>.
+
+44
+00:02:18,833 --> 00:02:21,748
+Put <script> just before </body>.
+
+45
+00:02:21,898 --> 00:02:25,910
+In the next lesson, we learn variables, functions and data types.
+
