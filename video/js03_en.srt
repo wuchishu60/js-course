@@ -1,0 +1,160 @@
+1
+00:00:00,600 --> 00:00:02,370
+JavaScript, lesson three.
+
+2
+00:00:02,520 --> 00:00:05,024
+Variables, functions and data types.
+
+3
+00:00:05,174 --> 00:00:07,598
+In this lesson, you learn how to store data,
+
+4
+00:00:07,748 --> 00:00:09,135
+and how to wrap up your code.
+
+5
+00:00:09,835 --> 00:00:12,358
+A variable is like a box that stores data.
+
+6
+00:00:12,508 --> 00:00:15,155
+There are three keywords for declaring a variable.
+
+7
+00:00:15,305 --> 00:00:17,638
+With let, the value can change later.
+
+8
+00:00:17,788 --> 00:00:20,940
+With const, the value cannot change after you set it.
+
+9
+00:00:21,090 --> 00:00:22,796
+var is the older way to write it.
+
+10
+00:00:23,496 --> 00:00:24,641
+Here is a simple rule.
+
+11
+00:00:24,791 --> 00:00:26,482
+Use let for data that changes.
+
+12
+00:00:26,632 --> 00:00:28,801
+Use const for data that does not change.
+
+13
+00:00:28,951 --> 00:00:31,257
+For var, it is enough to be able to read it.
+
+14
+00:00:31,957 --> 00:00:35,019
+A function wraps up a piece of code and gives it a name.
+
+15
+00:00:35,169 --> 00:00:37,138
+This function is called sayHello.
+
+16
+00:00:37,288 --> 00:00:39,738
+The name in the parentheses is the data it needs.
+
+17
+00:00:39,888 --> 00:00:41,660
+return sends the result back.
+
+18
+00:00:42,360 --> 00:00:45,059
+After you write a function, you must call it to run it.
+
+19
+00:00:45,209 --> 00:00:46,344
+Give "Amy" to sayHello,
+
+20
+00:00:46,494 --> 00:00:47,919
+and it returns a sentence.
+
+21
+00:00:48,069 --> 00:00:49,953
+Then print it with console.log.
+
+22
+00:00:50,104 --> 00:00:52,466
+The console shows: Hello, Amy!
+
+23
+00:00:53,166 --> 00:00:54,820
+Data comes in different types.
+
+24
+00:00:54,970 --> 00:00:57,370
+A string is text, wrapped in quotes.
+
+25
+00:00:57,520 --> 00:01:01,999
+A number is a numeric value, like 42 or 3.14.
+
+26
+00:01:02,149 --> 00:01:04,270
+A boolean has only two values,
+
+27
+00:01:04,420 --> 00:01:05,426
+true and false.
+
+28
+00:01:05,576 --> 00:01:06,897
+They mean yes and no.
+
+29
+00:01:07,597 --> 00:01:08,639
+There are three more.
+
+30
+00:01:08,789 --> 00:01:12,343
+An array is a collection of data, written in square brackets.
+
+31
+00:01:12,493 --> 00:01:16,616
+An object is a structure with named data, written in curly braces.
+
+32
+00:01:16,766 --> 00:01:20,845
+A function is also a kind of data: a reusable piece of work.
+
+33
+00:01:21,545 --> 00:01:22,327
+Let's review.
+
+34
+00:01:22,477 --> 00:01:24,168
+Use let for data that changes.
+
+35
+00:01:24,318 --> 00:01:26,487
+Use const for data that does not change.
+
+36
+00:01:26,637 --> 00:01:28,724
+Define a function with the word function,
+
+37
+00:01:28,874 --> 00:01:30,733
+and send back the result with return.
+
+38
+00:01:30,883 --> 00:01:32,896
+A function runs only when you call it.
+
+39
+00:01:33,046 --> 00:01:38,256
+The data types are string, number, boolean, array, object and function.
+
+40
+00:01:38,406 --> 00:01:41,222
+In the next lesson, we learn conditions and loops.
+

@@ -1,0 +1,160 @@
+1
+00:00:00,600 --> 00:00:02,349
+JavaScript, lesson four.
+
+2
+00:00:02,499 --> 00:00:03,772
+Conditions and loops.
+
+3
+00:00:03,922 --> 00:00:07,504
+In this lesson, you learn how a program makes its own decisions,
+
+4
+00:00:07,654 --> 00:00:08,980
+and how it repeats work.
+
+5
+00:00:09,680 --> 00:00:13,052
+A condition means: if something is true, do something.
+
+6
+00:00:13,202 --> 00:00:14,718
+The keywords are if and else.
+
+7
+00:00:14,868 --> 00:00:17,217
+if means if, and else means otherwise.
+
+8
+00:00:17,917 --> 00:00:18,994
+Look at this example.
+
+9
+00:00:19,144 --> 00:00:23,219
+If age is 18 or more, show: you are an adult.
+
+10
+00:00:23,368 --> 00:00:25,766
+Otherwise, if it is 13 or more,
+
+11
+00:00:25,916 --> 00:00:27,768
+show: you are a teenager.
+
+12
+00:00:27,918 --> 00:00:30,851
+In every other case, show: you are a child.
+
+13
+00:00:31,551 --> 00:00:32,710
+Now age is 16.
+
+14
+00:00:32,860 --> 00:00:34,767
+The first condition is not true,
+
+15
+00:00:34,917 --> 00:00:37,233
+because 16 is not 18 or more.
+
+16
+00:00:37,383 --> 00:00:39,067
+The second condition is true.
+
+17
+00:00:39,217 --> 00:00:41,799
+So the console shows: You are a teenager.
+
+18
+00:00:42,499 --> 00:00:45,145
+A loop makes the program repeat the same job.
+
+19
+00:00:45,295 --> 00:00:47,103
+The most common one is the for loop.
+
+20
+00:00:47,253 --> 00:00:49,337
+The parentheses hold three parts.
+
+21
+00:00:49,487 --> 00:00:50,223
+Where to start.
+
+22
+00:00:50,373 --> 00:00:51,106
+When to stop.
+
+23
+00:00:51,256 --> 00:00:52,430
+How much to add each time.
+
+24
+00:00:53,130 --> 00:00:56,976
+This loop starts at 1, goes up to 5, and adds 1 each time.
+
+25
+00:00:57,126 --> 00:00:59,995
+So the code in the curly braces runs five times.
+
+26
+00:01:00,145 --> 00:01:02,520
+The console shows round 1 to round 5.
+
+27
+00:01:03,220 --> 00:01:05,109
+A loop can also work with an array.
+
+28
+00:01:05,259 --> 00:01:07,459
+This array holds three kinds of fruit.
+
+29
+00:01:07,609 --> 00:01:08,441
+Use forEach,
+
+30
+00:01:08,591 --> 00:01:11,367
+to take out each fruit and do the job once for each.
+
+31
+00:01:11,517 --> 00:01:13,429
+The console shows three lines.
+
+32
+00:01:14,129 --> 00:01:14,912
+Let's review.
+
+33
+00:01:15,062 --> 00:01:16,526
+Conditions use if and else.
+
+34
+00:01:16,676 --> 00:01:18,969
+They let the program make its own decisions.
+
+35
+00:01:19,119 --> 00:01:20,720
+A for loop has three parts:
+
+36
+00:01:20,870 --> 00:01:23,939
+the start, the condition, and the change each time.
+
+37
+00:01:24,089 --> 00:01:25,538
+An array can use forEach,
+
+38
+00:01:25,688 --> 00:01:27,325
+to handle the items one by one.
+
+39
+00:01:27,475 --> 00:01:28,435
+In the next lesson,
+
+40
+00:01:28,585 --> 00:01:31,235
+we learn to control the web page with JavaScript.
+

@@ -1,0 +1,200 @@
+1
+00:00:00,600 --> 00:00:02,477
+JavaScript, lesson five.
+
+2
+00:00:02,627 --> 00:00:03,348
+The DOM.
+
+3
+00:00:03,498 --> 00:00:07,337
+In this lesson, you learn to control elements on the page with JavaScript,
+
+4
+00:00:07,487 --> 00:00:09,355
+and build a button and a counter.
+
+5
+00:00:10,055 --> 00:00:12,392
+DOM stands for Document Object Model.
+
+6
+00:00:12,542 --> 00:00:15,609
+It is the key way for JavaScript to control a web page.
+
+7
+00:00:15,759 --> 00:00:19,145
+With the DOM, you can select elements and change their content,
+
+8
+00:00:19,295 --> 00:00:20,463
+and change their style.
+
+9
+00:00:21,163 --> 00:00:23,038
+Step one: select an element.
+
+10
+00:00:23,188 --> 00:00:26,615
+Find it by its id. This finds one element at a time.
+
+11
+00:00:26,765 --> 00:00:29,367
+After you select it, store it in a variable.
+
+12
+00:00:29,517 --> 00:00:30,766
+Then you can keep using it.
+
+13
+00:00:31,466 --> 00:00:33,004
+Step two: change it.
+
+14
+00:00:33,154 --> 00:00:34,628
+Change innerHTML,
+
+15
+00:00:34,778 --> 00:00:36,616
+to replace the content inside.
+
+16
+00:00:36,766 --> 00:00:38,840
+Change style to replace how it looks.
+
+17
+00:00:38,990 --> 00:00:40,915
+For example, turn the text red.
+
+18
+00:00:41,615 --> 00:00:42,934
+Let's make a greeting button.
+
+19
+00:00:43,084 --> 00:00:44,355
+In the HTML,
+
+20
+00:00:44,505 --> 00:00:45,895
+write onclick on the button.
+
+21
+00:00:46,045 --> 00:00:48,024
+It means: when the button is clicked,
+
+22
+00:00:48,174 --> 00:00:50,051
+run the function called sayHello.
+
+23
+00:00:50,201 --> 00:00:52,525
+Below it, add a paragraph to show the result.
+
+24
+00:00:53,225 --> 00:00:54,322
+In the JavaScript,
+
+25
+00:00:54,472 --> 00:00:55,954
+write the sayHello function.
+
+26
+00:00:56,104 --> 00:00:58,414
+It finds the paragraph that shows the result,
+
+27
+00:00:58,564 --> 00:01:00,775
+and replaces its content with a greeting.
+
+28
+00:01:00,925 --> 00:01:03,146
+Click the button, and the text changes.
+
+29
+00:01:03,846 --> 00:01:05,054
+Now let's make a counter.
+
+30
+00:01:05,204 --> 00:01:07,569
+First, declare a variable called count.
+
+31
+00:01:07,719 --> 00:01:09,254
+It remembers the current number.
+
+32
+00:01:09,404 --> 00:01:10,587
+It starts at zero.
+
+33
+00:01:10,737 --> 00:01:12,736
+The increase function does two things.
+
+34
+00:01:12,886 --> 00:01:14,588
+First, it adds 1 to count.
+
+35
+00:01:14,738 --> 00:01:16,824
+Then it shows the new number on the page.
+
+36
+00:01:16,974 --> 00:01:20,639
+The decrease function is the same, but it subtracts 1 instead.
+
+37
+00:01:21,339 --> 00:01:22,958
+Here is the flow of an interaction.
+
+38
+00:01:23,108 --> 00:01:24,441
+The user clicks a button.
+
+39
+00:01:24,591 --> 00:01:25,984
+onclick calls a function.
+
+40
+00:01:26,134 --> 00:01:27,854
+The function changes the data.
+
+41
+00:01:28,004 --> 00:01:30,558
+Finally, the content on the page is updated.
+
+42
+00:01:30,708 --> 00:01:33,078
+Most interactions follow these four steps.
+
+43
+00:01:33,778 --> 00:01:34,560
+Let's review.
+
+44
+00:01:34,710 --> 00:01:38,180
+The DOM is the key way for JavaScript to control a web page.
+
+45
+00:01:38,330 --> 00:01:40,787
+First, select an element by its id.
+
+46
+00:01:40,937 --> 00:01:43,159
+Then change its content or its style.
+
+47
+00:01:43,309 --> 00:01:45,581
+A button uses onclick to call a function.
+
+48
+00:01:45,731 --> 00:01:48,551
+A counter uses a variable to remember its number.
+
+49
+00:01:48,701 --> 00:01:49,918
+Congratulations!
+
+50
+00:01:50,068 --> 00:01:52,087
+You have finished JavaScript Basics.
+
